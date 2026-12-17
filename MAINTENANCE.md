@@ -207,6 +207,8 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 5. Then normal rounds: news (primary sources), events, more place text, scores.
 
 ## Change log
+- 18 Dec 01:39 – QA home: "Важното днес" no double emoji.
+- 18 Dec 01:35 – Events: search box (title, place, area, description).
 - 18 Dec 01:31 – Events: "🎄 Коледна седмица" period chip (21–27 Dec), auto-hides after 27 Dec. GitHub synced.
 - 18 Dec 01:27 – Quiz pool +3 verified questions (Епископска базилика IV век, Тримонциум 8 проекта, въздух 2 дни).
 - 18 Dec 01:19 – QA: related-news list no longer shows a double emoji when the title starts with one.

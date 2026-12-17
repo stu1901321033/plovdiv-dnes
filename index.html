@@ -282,6 +282,7 @@ a.ev{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
 .evc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 12px}.evc div{text-align:center;padding:10px 4px;border-radius:14px;color:#fff;background:linear-gradient(135deg,#7a5cc7,#d6453d)}.evc div:nth-child(2){background:linear-gradient(135deg,#e07a2e,#e9a63b)}.evc div:nth-child(3){background:linear-gradient(135deg,#2e9e6b,#8fc93a)}.evc div:nth-child(4){background:linear-gradient(135deg,#2b7bb9,#7a5cc7)}.evc b{display:block;font-size:22px;line-height:1.1}.evc span{font-size:12px;font-weight:700;opacity:.92}
 .evt{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}.evt button{flex:none;font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.evt button[aria-pressed=true]{background:#7a5cc7;border-color:#7a5cc7;color:#fff}
 .ev .d i{display:block;font-style:normal;font-size:11px;font-weight:800;margin-top:2px;opacity:.9}
+.evq{width:100%;min-height:46px;font:inherit;font-size:16px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:0 0 10px}
 .evv{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:var(--card);border:1px solid var(--line);margin:0 0 12px}.evv button{font:inherit;font-weight:700;font-size:14px;min-height:38px;padding:0 16px;border:0;border-radius:99px;background:none;color:var(--ink);cursor:pointer}.evv button[aria-pressed=true]{background:#7a5cc7;color:#fff}
 .cal{margin:0 0 14px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line)}.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.calh button{font:inherit;font-size:22px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calg .dn{text-align:center;font-size:12px;font-weight:700;color:var(--soft)}.calg button{position:relative;aspect-ratio:1;font:inherit;font-size:14px;border-radius:10px;border:0;background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}.calg button.has{background:color-mix(in srgb,#7a5cc7 22%,var(--card));font-weight:800;cursor:pointer}.calg button.has small{position:absolute;right:3px;bottom:2px;font-size:10px;color:#7a5cc7}.calg button.past{opacity:.45}.calg button.tod{outline:2px solid var(--terra)}.calg button.sel{background:#7a5cc7;color:#fff}.calg button.sel small{color:#fff}
 #evList[data-day]:not([data-day=""])::before{content:attr(data-day);display:inline-block;margin:0 0 10px;padding:4px 12px;border-radius:99px;background:#7a5cc7;color:#fff;font-weight:800}
@@ -304,6 +305,7 @@ a.ev{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
     <h2>🎉 Предстоящи събития</h2>
     <p class="lead">Отминалите събития изчезват сами. Часовете може да се променят — проверете при организатора.</p>
     <div class="evc" id="evCount"></div>
+    <input class="evq" id="evQ" type="search" placeholder="🔍 Търсене на събития, места…" aria-label="Търсене на събития">
     <div class="evt" id="evT" role="group" aria-label="Период"></div>
     <div class="cats" id="evF" role="group" aria-label="Категория"></div>
     <button type="button" id="evRand" class="rnd">🎲 Изненадай ме — какво да правим тази седмица?</button>
@@ -1163,7 +1165,7 @@ const drawEvChips = () => {
   $("evF").innerHTML = [`<button type="button" data-f="" aria-pressed="${!evC}">Всички</button>`, ...Object.entries(EVF).map(([k,[n,fn]]) => { const c = evs.filter(e => inR(e, EVT[evT][1]) && fn(e)).length; return c ? `<button type="button" data-f="${k}" aria-pressed="${k === evC}">${n} <small>${c}</small></button>` : ""; })].join("");
   const cnt = r => evs.filter(e => inR(e, r)).length;
   $("evCount").innerHTML = [[cnt(EVT.today[1]), "днес"], [cnt(EVT.week[1]), "седмица"], [cnt(EVT.month[1]), "месец"], [evs.length, "общо"]].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join(""); };
-const drawEv = () => { const l = evs.filter(e => (evDay ? inR(e, [evDay, evDay]) : inR(e, EVT[evT][1])) && (!evC || EVF[evC][1](e)));
+const drawEv = () => { const q = ($("evQ").value || "").trim().toLowerCase(); const l = evs.filter(e => (!q || (e.t + " " + e.place + " " + (e.hood || "") + " " + e.info).toLowerCase().includes(q)) && (evDay ? inR(e, [evDay, evDay]) : inR(e, EVT[evT][1])) && (!evC || EVF[evC][1](e)));
 $("evList").dataset.day = evDay ? `📅 ${evDay.getDate()} ${MN[evDay.getMonth()]}` : "";
 $("evList").innerHTML = l.length ? l.map(e => {
   const f = parse(e.from), on = e.to && f <= today;
@@ -1187,6 +1189,7 @@ $("evCal").addEventListener("click", ev => { const b = ev.target.closest("button
   if (b.dataset.m) { calM = new Date(calM.getFullYear(), calM.getMonth() + +b.dataset.m, 1); drawCal(); return; }
   const d = new Date(calM.getFullYear(), calM.getMonth(), +b.dataset.d); evDay = evDay && +evDay === +d ? null : d; drawCal(); drawEv(); });
 drawEvChips(); drawEv();
+$("evQ").addEventListener("input", drawEv);
 $("evRand").addEventListener("click", () => { const wk = new Date(today); wk.setDate(wk.getDate() + 7); const pool = evs.filter(e => parse(e.from) <= wk); const l = pool.length ? pool : evs; if (l.length) location.hash = l[Math.floor(Math.random() * l.length)].id; });
 $("evT").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; evT = b.dataset.t; if (evC && !evs.some(e => inR(e, EVT[evT][1]) && EVF[evC][1](e))) evC = ""; drawEvChips(); drawEv(); });
 $("evF").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; evC = b.dataset.f; drawEvChips(); drawEv(); if (!$("evCal").hidden) drawCal(); });
@@ -1288,7 +1291,7 @@ document.querySelectorAll(".flip").forEach(f => f.addEventListener("click", () =
 
 /* начална страница */
 $("today").textContent = new Intl.DateTimeFormat("bg-BG",{weekday:"long", day:"numeric", month:"long"}).format(now) + " · новини, събития и места";
-$("topList").innerHTML = freshNews.slice(0,5).map(n => `<a class="row" href="#${n.id}"><b>${TOPIC_EMOJI[n.k] || "📰"} ${esc(n.t)}</b><span>${esc(agoN(n))}</span></a>`).join("");
+$("topList").innerHTML = freshNews.slice(0,5).map(n => `<a class="row" href="#${n.id}"><b>${/^\p{Extended_Pictographic}/u.test(n.t) ? "" : (TOPIC_EMOJI[n.k] || "📰") + " "}${esc(n.t)}</b><span>${esc(agoN(n))}</span></a>`).join("");
 const cnt = k => freshNews.filter(n => n.k === k).length;
 const pc = c => PLACES.filter(p => p.c === c).length;
 const nextEv = evs[0];
