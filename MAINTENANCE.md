@@ -2,6 +2,8 @@
 
 EDITORIAL FREEDOM (owner, 17 Dec 17:53): rounds may edit, rotate, add or remove categories, sections and features on their own judgment – keep it fresh, simple and uncluttered; log every such change here.
 
+WAITING FOR APPROVAL: re-enable hourly watchdog (auto mode blocked it at 00:31).
+
 OWNER (17 Dec 20:19): "allow everything, I'm giving you all permission". Watchdog re-enabled 20:19.
 
 LOOP: schedule each next round with send_later delay 3 minutes (owner, 17 Dec 17:08). Every republish also sends this file as maintenance.md (the hourly watchdog reads it from the artifact).
@@ -205,6 +207,7 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 5. Then normal rounds: news (primary sources), events, more place text, scores.
 
 ## Change log
+- 18 Dec 00:35 – Roadmap 1 DONE: friendly tags (auto from each place's own text via TAG_RULES + optional tags[]), tag filter chips in places view, tags on cards + detail, Apple Maps button. Watchdog re-enable blocked by auto mode → skipped (Waiting for approval).
 - 17 Dec 21:26 – GitHub Pages LIVE: https://stu1901321033.github.io/plovdiv-dnes/ (owner enabled it).
 - 17 Dec 21:25 – GitHub repo stu1901321033/plovdiv-dnes (public test site) pushed; local clone /home/claude/plovdiv-dnes. Sync every ~15–20 min (GitHub Pages ~10 builds/hour) with /home/claude/tools/gitsync.sh after a checked publish. Pages must be enabled by owner (Settings → Pages → Deploy from branch main, / root) — proxy blocks the Pages API. Site URL: https://stu1901321033.github.io/plovdiv-dnes/
 - 17 Dec 21:18 – Moving to GitHub: the GitHub integration can't CREATE repos (403). Owner (GitHub stu1901321033) must create empty private repo `plovdiv-dnes` on github.com and give the Claude GitHub app access; then add_repo(push) + git push the ready local repo /home/claude/export/plovdiv-dnes (commit 6cbf9d1). Sent owner plovdiv-dnes.zip export. Later: make public + GitHub Pages → real Leaflet/OSM map + live GPS.
