@@ -1049,12 +1049,12 @@ const showReader = () => {
   if (!n) { if (r.classList.contains("on")) { r.classList.remove("on"); document.body.style.overflow = ""; } return; }
   if (!r.classList.contains("on")) openFrom.y = window.scrollY;
   const srcs = [{src:n.src, url:n.url}, ...(n.more || [])];
-  const others = freshNews.filter(x => x !== n).slice(0, 4);
+  const rel = freshNews.filter(x => x !== n && x.k === n.k).slice(0, 3), others = [...rel, ...freshNews.filter(x => x !== n && !rel.includes(x))].slice(0, 5);
   $("rBody").innerHTML = `${n.g ? gfx(n) : (scene(n.sc || n.k) || `<div class="banner k-${esc(n.k)}"><span>${TOPIC_EMOJI[n.k] || "📰"}</span><i></i><i></i></div>`)}<span class="k k-${esc(n.k)}">${esc(NEWS_TOPICS[n.k])}</span> <span class="note">${esc(agoN(n))}</span>
     <h1>${esc(n.t)}</h1><p class="lede">${esc(n.s)}</p>
     ${(n.b || []).map(x => `<p class="bd">${esc(x)}</p>`).join("")}
     <div class="srcs">Източници: ${srcs.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>`).join(", ")}</div>
-    <div class="more"><h2>Още новини</h2>${others.map(x => `<a href="#${x.id}">${esc(x.t)}</a>`).join("")}</div>`;
+    <div class="more"><h2>${rel.length ? "📎 Свързани и още новини" : "Още новини"}</h2>${others.map(x => `<a href="#${x.id}">${/^\p{Extended_Pictographic}/u.test(x.t) ? "" : (TOPIC_EMOJI[x.k] || "📰") + " "}${esc(x.t)} <small>· ${esc(agoN(x))}</small></a>`).join("")}<a href="#news">Всички новини →</a></div>`;
   r.classList.add("on"); r.scrollTop = 0; document.body.style.overflow = "hidden";
 };
 let moved = false;

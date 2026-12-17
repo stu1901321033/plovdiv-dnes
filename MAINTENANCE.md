@@ -207,6 +207,8 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 5. Then normal rounds: news (primary sources), events, more place text, scores.
 
 ## Change log
+- 18 Dec 01:19 – QA: related-news list no longer shows a double emoji when the title starts with one.
+- 18 Dec 01:15 – Articles: "📎 Свързани и още новини" — up to 3 same-topic first, then latest; with emoji + time.
 - 18 Dec 01:10 – Events: for today's timed one-day events "🕒 Започва след X ч. Y мин." / "🔴 Тече сега" (2 h after start). GitHub synced.
 - 18 Dec 01:06 – Places: 🟢 Отворено сега / 🔴 Затворено сега chip — only for simple daily hours ("Всеки ден 9:00–23:00"), viewer's clock; on cards + detail.
 - 18 Dec 01:02 – Places: sort menu (Препоръчани = featured→photo→score, Най-висока оценка, Със снимка първо, По име).
