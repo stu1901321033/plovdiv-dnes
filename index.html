@@ -278,6 +278,12 @@ header+.lights+#drawer+section .hero,.hero{margin-top:0}
 .evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
 a.ev{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}a.ev:hover{transform:translateY(-2px);box-shadow:0 6px 18px #0002}.ev .go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--terra)}
 .evd{display:grid;gap:10px;margin:18px 0}.evd .t{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--c,#e9a63b) 14%,var(--card));border:1px solid color-mix(in srgb,var(--c,#e9a63b) 40%,var(--line))}.evd .t>span{flex:0 0 32px;font-size:26px;line-height:1;text-align:center}.evd b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}.evd p{margin:2px 0 0;font-size:16px;line-height:1.5}.evd .tip{font-size:12px;font-weight:700;color:var(--terra);margin-left:6px;text-transform:none;letter-spacing:0}.evb{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.evb a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;font-size:14px}.evb a.alt{background:var(--card);color:var(--terra);border:2px solid var(--terra)}
+.evc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 12px}.evc div{text-align:center;padding:10px 4px;border-radius:14px;color:#fff;background:linear-gradient(135deg,#7a5cc7,#d6453d)}.evc div:nth-child(2){background:linear-gradient(135deg,#e07a2e,#e9a63b)}.evc div:nth-child(3){background:linear-gradient(135deg,#2e9e6b,#8fc93a)}.evc div:nth-child(4){background:linear-gradient(135deg,#2b7bb9,#7a5cc7)}.evc b{display:block;font-size:22px;line-height:1.1}.evc span{font-size:12px;font-weight:700;opacity:.92}
+.evt{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}.evt button{flex:none;font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.evt button[aria-pressed=true]{background:#7a5cc7;border-color:#7a5cc7;color:#fff}
+.ev .d i{display:block;font-style:normal;font-size:11px;font-weight:800;margin-top:2px;opacity:.9}
+.evv{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:var(--card);border:1px solid var(--line);margin:0 0 12px}.evv button{font:inherit;font-weight:700;font-size:14px;min-height:38px;padding:0 16px;border:0;border-radius:99px;background:none;color:var(--ink);cursor:pointer}.evv button[aria-pressed=true]{background:#7a5cc7;color:#fff}
+.cal{margin:0 0 14px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line)}.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.calh button{font:inherit;font-size:22px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calg .dn{text-align:center;font-size:12px;font-weight:700;color:var(--soft)}.calg button{position:relative;aspect-ratio:1;font:inherit;font-size:14px;border-radius:10px;border:0;background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}.calg button.has{background:color-mix(in srgb,#7a5cc7 22%,var(--card));font-weight:800;cursor:pointer}.calg button.has small{position:absolute;right:3px;bottom:2px;font-size:10px;color:#7a5cc7}.calg button.past{opacity:.45}.calg button.tod{outline:2px solid var(--terra)}.calg button.sel{background:#7a5cc7;color:#fff}.calg button.sel small{color:#fff}
+#evList[data-day]:not([data-day=""])::before{content:attr(data-day);display:inline-block;margin:0 0 10px;padding:4px 12px;border-radius:99px;background:#7a5cc7;color:#fff;font-weight:800}
 .rnd{display:block;width:100%;min-height:48px;margin:6px 0 14px;border:0;border-radius:14px;font:inherit;font-weight:700;font-size:15px;color:#fff;cursor:pointer;background:linear-gradient(90deg,#7a5cc7,#d6453d,#e9a63b);box-shadow:0 4px 14px #0002}.rnd:active{transform:scale(.98)}
 .ev{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .ev .d{flex:none;width:62px;text-align:center;background:var(--terra);color:#fff;border-radius:10px;padding:8px 0;align-self:start}
@@ -296,8 +302,12 @@ a.ev{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
     <div class="vh" aria-hidden="true"><svg viewBox="0 0 800 160" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="evg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3b3f"/><stop offset="1" stop-color="#5b2a6e"/></linearGradient></defs><rect width="800" height="160" fill="url(#evg)"/><g fill="#fff"><circle class="a-twk" cx="60" cy="30" r="2"/><circle class="a-twk" cx="190" cy="55" r="1.6"/><circle class="a-twk" cx="330" cy="22" r="2"/><circle class="a-twk" cx="520" cy="40" r="1.6"/><circle class="a-twk" cx="700" cy="28" r="2"/><circle class="a-twk" cx="760" cy="70" r="1.6"/><circle class="a-twk" cx="250" cy="80" r="1.4"/></g><path d="M0 12 Q100 42 200 12 Q300 42 400 12 Q500 42 600 12 Q700 42 800 12" fill="none" stroke="#e9a63b" stroke-width="2"/><g><path class="a-sway" d="M36 24 L64 24 L50 46Z" fill="#ff5e5b"/><path class="a-sway" d="M136 24 L164 24 L150 46Z" fill="#ffd23f"/><path class="a-sway" d="M236 24 L264 24 L250 46Z" fill="#3ecf6e"/><path class="a-sway" d="M336 24 L364 24 L350 46Z" fill="#4f8ef7"/><path class="a-sway" d="M436 24 L464 24 L450 46Z" fill="#ff5e5b"/><path class="a-sway" d="M536 24 L564 24 L550 46Z" fill="#ffd23f"/><path class="a-sway" d="M636 24 L664 24 L650 46Z" fill="#3ecf6e"/><path class="a-sway" d="M736 24 L764 24 L750 46Z" fill="#4f8ef7"/></g><path d="M500 160 L500 112 Q600 92 700 112 L700 160Z" fill="#b4472a"/><rect x="490" y="104" width="220" height="10" rx="5" fill="#e9a63b"/><g fill="#ffd58a"><circle class="a-twk" cx="530" cy="96" r="5"/><circle class="a-twk" cx="600" cy="90" r="5"/><circle class="a-twk" cx="670" cy="96" r="5"/></g><path d="M120 160 L160 70 L200 160Z" fill="#2f7a43"/><path d="M130 130 L160 60 L190 130Z" fill="#3ecf6e"/><polygon class="a-glow" points="160,48 164,58 175,58 166,64 170,75 160,68 150,75 154,64 145,58 156,58" fill="#ffd23f"/><g fill="#ff5e5b"><circle cx="150" cy="110" r="4"/><circle cx="172" cy="125" r="4"/><circle cx="158" cy="140" r="4"/></g><g fill="#fff"><text class="a-bob" x="300" y="120" font-size="44">♪</text><text class="a-bob" style="animation-delay:.8s" x="370" y="90" font-size="34">♫</text><text class="a-bob" style="animation-delay:1.4s" x="420" y="135" font-size="28">♪</text></g></svg></div>
     <h2>🎉 Предстоящи събития</h2>
     <p class="lead">Отминалите събития изчезват сами. Часовете може да се променят — проверете при организатора.</p>
-    <div class="cats" id="evF" role="group" aria-label="Филтър"><button type="button" data-f="" aria-pressed="true">Всички</button><button type="button" data-f="free" aria-pressed="false">🆓 Безплатно</button><button type="button" data-f="kids" aria-pressed="false">🧸 За деца</button><button type="button" data-f="music" aria-pressed="false">🎵 Музика</button></div>
+    <div class="evc" id="evCount"></div>
+    <div class="evt" id="evT" role="group" aria-label="Период"></div>
+    <div class="cats" id="evF" role="group" aria-label="Категория"></div>
     <button type="button" id="evRand" class="rnd">🎲 Изненадай ме — какво да правим тази седмица?</button>
+    <div class="evv" id="evV" role="group" aria-label="Изглед"><button type="button" data-v="list" aria-pressed="true">☰ Списък</button><button type="button" data-v="cal" aria-pressed="false">📅 Календар</button></div>
+    <div class="cal" id="evCal" hidden></div>
     <div class="evs" id="evList"></div>
     <p class="note" id="evNote">Последна проверка: 17.12.2026.</p>
   </div>
@@ -514,7 +524,7 @@ const TOPIC_EMOJI = {orig:"💡", roads:"🚗", city:"🏙️", pol:"🇧🇬", 
 const NEWS_TOPICS = {orig:"Наши анализи", roads:"Пътища и транспорт", city:"Пловдив", pol:"България", show:"Шоу и ТВ", sport:"Спорт"};
 /* keep: показва се и след 21 дни (махнете, когато стане неактуално). d: дата, k: тема, t: заглавие, s: кратко резюме (свои думи), src/url: източник */
 const NEWS = [
-  {d:"2026-12-17", k:"city", t:"🏠 Съветниците отказаха да продадат общинския дял от имот под Бунарджика",
+  {d:"2026-12-17", k:"city", tm:"17:39", t:"🏠 Съветниците отказаха да продадат общинския дял от имот под Бунарджика",
    s:"Частният съсобственик предлагаше около 78 000 евро за общинската част. Спорът продължава в съда — следващото заседание е на 18 януари.",
    b:["Общинският съвет на Пловдив не даде съгласие за извънсъдебно споразумение за един имот в подножието на Бунарджика. Така делото за него продължава в съда.",
       "📍 За какъв имот става дума. Парцел от 344 кв. м на ул. „Никола Обретенов“ 2, на който има законно построена сграда. Имотът е съсобствен: частно лице притежава 285 от 344 идеални части, а общината — останалите 59.",
@@ -679,7 +689,7 @@ const NEWS = [
       "Пързалката работи всеки ден до 17 януари 2027 г. Цените за сезона са обявени от организаторите — проверете ги на място преди да отидете."],
    src:"Bgonair", url:"https://www.bgonair.bg/a/2-bulgaria/439391-moderni-ledeni-parzalki-sa-otkriti-v-plovdiv-i-sofiya",
    more:[{src:"Novinata.bg", url:"https://novinata.bg/regiona/ledena-magiq-v-plovdiv-ice-park-otvarq-vrati-s-grandiozno-shou-i-rekordno-ledeno-pole/"},{src:"Newspoint", url:"https://newspoint.bg/ledenata-parzalka-v-plovdiv-otvarya-dnes-vizhte-tsenite-za-sezon-2026-2027/"},{src:"Пловдив Прес", url:"https://www.plovdiv-press.bg/"}]},
-  {d:"2026-12-17", k:"city", t:"Делото за онколекарствата: освободени са шефовете на двете големи болници, съдът решава утре за ареста",
+  {d:"2026-12-17", k:"city", tm:"16:47", t:"Делото за онколекарствата: освободени са шефовете на двете големи болници, съдът решава утре за ареста",
    s:"Разпоредени са проверки на всички болнични аптеки. Петима са обвинени, сред тях бившият шеф на НЗОК Момчил Мавров. Според разследването са засегнати около 200 пациенти.",
    b:["Разследването за схема с лекарства за онкоболни в Пловдив е най-голямата тема в града тази седмица. Обвинения са повдигнати на петима души, сред които Момчил Мавров и Червенкова, ръководителката на болничната аптека на УМБАЛ „Свети Георги“, както и още три фармацевтки. Само една от обвинените е извън ареста.",
       "Ново тази вечер: ръководителите на УМБАЛ „Свети Георги“ и на УМБАЛ – Пловдив са освободени от постовете си, а в цялата страна са разпоредени проверки на всички болнични аптеки, съобщи Катя Ивкова. Междувременно ръководителката на болничната аптека, една от обвинените, е настанена в болница под полицейска охрана.",
@@ -877,12 +887,13 @@ PLACES.forEach(p => p.id = "p" + hid(p.n + p.c).slice(1));
 EVENTS.forEach(e => e.id = "e" + hid(e.t + e.from).slice(1));
 let topic = "";
 const ago = d => { const n = Math.round((today - parse(d)) / 864e5); return n <= 0 ? "Днес" : n === 1 ? "Вчера" : full.format(parse(d)); };
+const agoN = n => ago(n.d) + (n.tm ? ", " + n.tm : "");
 const freshNews = NEWS.filter(n => n.keep || (today - parse(n.d)) / 864e5 <= 21).sort((a,b) => parse(b.d) - parse(a.d));
 const drawNews = () => {
   $("ncats").innerHTML = [["","Всички"], ...Object.entries(NEWS_TOPICS)].map(([k,v]) => `<button type="button" data-k="${k}" aria-pressed="${k===topic}">${esc(v)}</button>`).join("");
   const l = freshNews.filter(n => !topic || n.k === topic);
   $("nTitle").textContent = topic ? NEWS_TOPICS[topic] : "Новини";
-  $("nList").innerHTML = l.length ? l.map(n => `<article class="ni"><span class="k k-${esc(n.k)}">${TOPIC_EMOJI[n.k] || ""} ${esc(NEWS_TOPICS[n.k])}</span><span class="m">${esc(ago(n.d))}</span>
+  $("nList").innerHTML = l.length ? l.map(n => `<article class="ni"><span class="k k-${esc(n.k)}">${TOPIC_EMOJI[n.k] || ""} ${esc(NEWS_TOPICS[n.k])}</span><span class="m">${esc(agoN(n))}</span>
     <h3><a href="#${n.id}">${esc(n.t)}</a></h3><p class="sm">${esc(n.s)}</p></article>`).join("")
     : '<div class="empty">Няма новини в тази тема.</div>';
 };
@@ -1013,7 +1024,7 @@ const showReader = () => {
   if (!r.classList.contains("on")) openFrom.y = window.scrollY;
   const srcs = [{src:n.src, url:n.url}, ...(n.more || [])];
   const others = freshNews.filter(x => x !== n).slice(0, 4);
-  $("rBody").innerHTML = `${n.g ? gfx(n) : (scene(n.sc || n.k) || `<div class="banner k-${esc(n.k)}"><span>${TOPIC_EMOJI[n.k] || "📰"}</span><i></i><i></i></div>`)}<span class="k k-${esc(n.k)}">${esc(NEWS_TOPICS[n.k])}</span> <span class="note">${esc(ago(n.d))}</span>
+  $("rBody").innerHTML = `${n.g ? gfx(n) : (scene(n.sc || n.k) || `<div class="banner k-${esc(n.k)}"><span>${TOPIC_EMOJI[n.k] || "📰"}</span><i></i><i></i></div>`)}<span class="k k-${esc(n.k)}">${esc(NEWS_TOPICS[n.k])}</span> <span class="note">${esc(agoN(n))}</span>
     <h1>${esc(n.t)}</h1><p class="lede">${esc(n.s)}</p>
     ${(n.b || []).map(x => `<p class="bd">${esc(x)}</p>`).join("")}
     <div class="srcs">Източници: ${srcs.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>`).join(", ")}</div>
@@ -1056,18 +1067,50 @@ const evEmoji = e => { const x = (e.t + " " + e.place + " " + e.info).toLowerCas
 const evs = EVENTS.filter(e => parse(e.to || e.from) >= today)
   .sort((a,b) => Math.max(parse(a.from), today) - Math.max(parse(b.from), today));
 const isFree = e => /вход свободен|базар|фест/i.test(e.t + " " + e.info);
-const EVF = {free:isFree, kids:e => evEmoji(e) === "🧸" || /деца|детск/i.test(e.info + e.t), music:e => evEmoji(e) === "🎵" || /концерт|опера/i.test(e.t + e.info)};
-const drawEv = f => { const l = f ? evs.filter(EVF[f]) : evs;
+const EVF = {
+  music:["🎵 Музика", e => evEmoji(e) === "🎵" || /концерт|опера|джаз|рок|музика|оркест|хор/i.test(e.t + e.info)],
+  theatre:["🎭 Театър", e => /театър|постановк|спектакъл|мюзикъл|опера|балет/i.test(e.t + e.place + e.info)],
+  kids:["🧸 За деца", e => evEmoji(e) === "🧸" || /деца|детск|куклен/i.test(e.info + e.t + e.place)],
+  xmas:["🎄 Празници", e => /коледа|нова година|празни|базар|дядо коледа/i.test(e.t + e.info)],
+  art:["🖼️ Изложби", e => /изложб|галерия|експозиц/i.test(e.t + e.place + e.info)],
+  sport:["🏃 Спорт", e => /крос|бяган|мач|турнир|спорт|пързал|ice park/i.test(e.t + e.info)],
+  free:["🆓 Безплатно", isFree]};
+const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const EVT = {"":["Всички", null], today:["📍 Днес", [today, today]], tmrw:["📅 Утре", [addD(today,1), addD(today,1)]], week:["🗓️ Седмица", [today, addD(today,6)]], month:["📆 Месец", [today, addD(today,30)]]};
+const inR = (e, r) => !r || (parse(e.from) <= r[1] && parse(e.to || e.from) >= r[0]);
+let evT = "", evC = "", evDay = null, calM = new Date(today.getFullYear(), today.getMonth(), 1);
+const drawEvChips = () => {
+  $("evT").innerHTML = Object.entries(EVT).map(([k,[n]]) => `<button type="button" data-t="${k}" aria-pressed="${k === evT}">${n}</button>`).join("");
+  $("evF").innerHTML = [`<button type="button" data-f="" aria-pressed="${!evC}">Всички</button>`, ...Object.entries(EVF).map(([k,[n,fn]]) => { const c = evs.filter(e => inR(e, EVT[evT][1]) && fn(e)).length; return c ? `<button type="button" data-f="${k}" aria-pressed="${k === evC}">${n} <small>${c}</small></button>` : ""; })].join("");
+  const cnt = r => evs.filter(e => inR(e, r)).length;
+  $("evCount").innerHTML = [[cnt(EVT.today[1]), "днес"], [cnt(EVT.week[1]), "седмица"], [cnt(EVT.month[1]), "месец"], [evs.length, "общо"]].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join(""); };
+const drawEv = () => { const l = evs.filter(e => (evDay ? inR(e, [evDay, evDay]) : inR(e, EVT[evT][1])) && (!evC || EVF[evC][1](e)));
+$("evList").dataset.day = evDay ? `📅 ${evDay.getDate()} ${MN[evDay.getMonth()]}` : "";
 $("evList").innerHTML = l.length ? l.map(e => {
   const f = parse(e.from), on = e.to && f <= today;
   const shown = on ? today : f;
-  const when = e.to ? `${full.format(f)} – ${full.format(parse(e.to))}` : full.format(f) + (e.time ? `, ${e.time} ч.` : "");
-  return `<a class="ev" href="#${e.id}"><div class="d"><b>${shown.getDate()}</b><small>${esc(MN[shown.getMonth()])}</small></div>
-  <div><h3>${evEmoji(e)} ${esc(e.t)}</h3><p>${esc(when)} · ${esc(e.place)}</p><p>${esc(e.info)}</p>${isFree(e) ? '<span class="free">🆓 Безплатно</span>' : ""}${on ? '<span class="on">Тече в момента</span>' : ""}<span class="go">Подробности →</span></div></a>`;
-}).join("") : '<div class="empty">Няма събития по този филтър.</div>'; };
-drawEv("");
+  const when = e.to ? `${full.format(f)} – ${full.format(parse(e.to))}` : full.format(f);
+  return `<a class="ev" href="#${e.id}"><div class="d"><b>${shown.getDate()}</b><small>${esc(MN[shown.getMonth()])}</small>${e.time ? `<i>${esc(e.time)}</i>` : ""}</div>
+  <div><h3>${evEmoji(e)} ${esc(e.t)}</h3><p>${e.time ? `🕒 ${esc(e.time)} ч. · ` : ""}${esc(when)} · ${esc(e.place)}</p><p>${esc(e.info)}</p>${isFree(e) ? '<span class="free">🆓 Безплатно</span>' : ""}${on ? '<span class="on">Тече в момента</span>' : ""}<span class="go">Подробности →</span></div></a>`;
+}).join("") : '<div class="empty">Няма събития за този период и категория. Опитайте „Месец“ или „Всички“.</div>'; };
+const DN = ["пн","вт","ср","чт","пт","сб","нд"];
+const MF = ["Януари","Февруари","Март","Април","Май","Юни","Юли","Август","Септември","Октомври","Ноември","Декември"];
+const drawCal = () => { const y = calM.getFullYear(), m = calM.getMonth(), first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+  let h = `<div class="calh"><button type="button" data-m="-1" aria-label="Предишен месец">‹</button><b>${MF[m]} ${y}</b><button type="button" data-m="1" aria-label="Следващ месец">›</button></div><div class="calg">${DN.map(d => `<span class="dn">${d}</span>`).join("")}`;
+  for (let i = 0; i < first; i++) h += "<span></span>";
+  for (let d = 1; d <= days; d++) { const dt = new Date(y, m, d), n = EVENTS.filter(e => inR(e, [dt, dt]) && (!evC || EVF[evC][1](e))).length;
+    const cls = [dt < today ? "past" : "", +dt === +today ? "tod" : "", n ? "has" : "", evDay && +dt === +evDay ? "sel" : ""].join(" ");
+    h += `<button type="button" class="${cls}" data-d="${d}" ${n ? "" : "disabled"}>${d}${n ? `<small>${n}</small>` : ""}</button>`; }
+  $("evCal").innerHTML = h + "</div>"; };
+$("evV").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const cal = b.dataset.v === "cal";
+  $("evV").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("evCal").hidden = !cal; if (cal) drawCal(); else { evDay = null; drawEv(); } });
+$("evCal").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.m) { calM = new Date(calM.getFullYear(), calM.getMonth() + +b.dataset.m, 1); drawCal(); return; }
+  const d = new Date(calM.getFullYear(), calM.getMonth(), +b.dataset.d); evDay = evDay && +evDay === +d ? null : d; drawCal(); drawEv(); });
+drawEvChips(); drawEv();
 $("evRand").addEventListener("click", () => { const wk = new Date(today); wk.setDate(wk.getDate() + 7); const pool = evs.filter(e => parse(e.from) <= wk); const l = pool.length ? pool : evs; if (l.length) location.hash = l[Math.floor(Math.random() * l.length)].id; });
-$("evF").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; $("evF").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); drawEv(b.dataset.f); });
+$("evT").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; evT = b.dataset.t; if (evC && !evs.some(e => inR(e, EVT[evT][1]) && EVF[evC][1](e))) evC = ""; drawEvChips(); drawEv(); });
+$("evF").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; evC = b.dataset.f; drawEvChips(); drawEv(); if (!$("evCal").hidden) drawCal(); });
 
 /* приятелски етикети — само по текста на самото място */
 const TAG_RULES = [
@@ -1156,7 +1199,7 @@ document.querySelectorAll(".flip").forEach(f => f.addEventListener("click", () =
 
 /* начална страница */
 $("today").textContent = new Intl.DateTimeFormat("bg-BG",{weekday:"long", day:"numeric", month:"long"}).format(now) + " · новини, събития и места";
-$("topList").innerHTML = freshNews.slice(0,5).map(n => `<a class="row" href="#${n.id}"><b>${TOPIC_EMOJI[n.k] || "📰"} ${esc(n.t)}</b><span>${esc(ago(n.d))}</span></a>`).join("");
+$("topList").innerHTML = freshNews.slice(0,5).map(n => `<a class="row" href="#${n.id}"><b>${TOPIC_EMOJI[n.k] || "📰"} ${esc(n.t)}</b><span>${esc(agoN(n))}</span></a>`).join("");
 const cnt = k => freshNews.filter(n => n.k === k).length;
 const pc = c => PLACES.filter(p => p.c === c).length;
 const nextEv = evs[0];

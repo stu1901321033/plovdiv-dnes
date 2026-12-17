@@ -207,6 +207,9 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 5. Then normal rounds: news (primary sources), events, more place text, scores.
 
 ## Change log
+- 18 Dec 00:48 – Roadmap 3 DONE: news show time when known (field tm:"HH:MM", e.g. "Днес, 17:39") on cards, top list and article. RULE: every new news item gets tm from the source's publish/update time when available.
+- 18 Dec 00:44 – Roadmap 2b DONE: events List/Календар toggle — month grid (пн–нд), counts per day, today outlined, tap a day → that day's events, ‹ › months, respects category chip.
+- 18 Dec 00:39 – Roadmap 2a DONE: events counters (днес/седмица/месец/общо), period chips Всички/Днес/Утре/Седмица/Месец, category chips with counts (Музика, Театър, За деца, Празници, Изложби, Спорт, Безплатно), start time on every card. NEXT 2b: List/Календар toggle (month grid).
 - 18 Dec 00:35 – Roadmap 1 DONE: friendly tags (auto from each place's own text via TAG_RULES + optional tags[]), tag filter chips in places view, tags on cards + detail, Apple Maps button. Watchdog re-enable blocked by auto mode → skipped (Waiting for approval).
 - 17 Dec 21:26 – GitHub Pages LIVE: https://stu1901321033.github.io/plovdiv-dnes/ (owner enabled it).
 - 17 Dec 21:25 – GitHub repo stu1901321033/plovdiv-dnes (public test site) pushed; local clone /home/claude/plovdiv-dnes. Sync every ~15–20 min (GitHub Pages ~10 builds/hour) with /home/claude/tools/gitsync.sh after a checked publish. Pages must be enabled by owner (Settings → Pages → Deploy from branch main, / root) — proxy blocks the Pages API. Site URL: https://stu1901321033.github.io/plovdiv-dnes/
