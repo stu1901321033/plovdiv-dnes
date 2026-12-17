@@ -196,6 +196,7 @@ Do ONE item per round, alongside content work. Similar, not identical. Keep our 
 ## NIGHT PLAN from 00:31 18 Dec (owner 21:12) — 3-minute rounds, owner AWAY
 RULE: do only things that need NO permission prompts. Never use the cloud browser (each action prompts). If anything asks for permission or is refused → skip it, note it under "Waiting for approval", continue. Helper agents allowed only with WebSearch/WebFetch/Bash/file tools (no browser).
 Owner sent 3 Bourbs screenshots (events page with Today/Tmrw/Week/Month chips, List/Cal/Map toggle, city + category filters, counters; restaurants list with cuisine badges, $$ price, friendly tags like Family-Friendly/Takeout, Google+Apple Maps buttons, "View details →").
+GITHUB: run /home/claude/tools/gitsync.sh about every 5th round (~15 min). If push needs permission or fails, skip.
 ROADMAP (in this order, a piece per round, test each with a headless screenshot):
 1. FRIENDLY TAGS on every place: field tags[] (Bulgarian, emoji): e.g. 👨‍👩‍👧 За семейства, 🐶 С домашни любимци, 🌱 Веган опции, 🌇 Гледка, ☀️ Тераса, 🆓 Безплатно, 💸 Евтино, 🎶 Музика на живо, 🍷 Вино, ☕ Специално кафе, ♿ Достъпно, 🅿️ Паркинг, 🥡 За вкъщи, 💑 Романтично, 🧒 За деца, 📸 За снимки. Derive only from the place's own text/sources; show chips on cards + detail page; tag filter chips in places view. Price level badge (€/€€/€€€) when known. Add an Apple Maps button next to Google.
 2. EVENTS like Bourbs: counters (Днес/Седмица/Месец/Общо), time chips Днес/Утре/Седмица/Месец, category filter (Музика, Театър, За деца, Празници, Изложби, Спорт, Безплатно), List / Календар (month grid) toggle. Show start time HH:MM on every card; end time where known.
@@ -204,6 +205,8 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 5. Then normal rounds: news (primary sources), events, more place text, scores.
 
 ## Change log
+- 17 Dec 21:25 – GitHub repo stu1901321033/plovdiv-dnes (public test site) pushed; local clone /home/claude/plovdiv-dnes. Sync every ~15–20 min (GitHub Pages ~10 builds/hour) with /home/claude/tools/gitsync.sh after a checked publish. Pages must be enabled by owner (Settings → Pages → Deploy from branch main, / root) — proxy blocks the Pages API. Site URL: https://stu1901321033.github.io/plovdiv-dnes/
+- 17 Dec 21:18 – Moving to GitHub: the GitHub integration can't CREATE repos (403). Owner (GitHub stu1901321033) must create empty private repo `plovdiv-dnes` on github.com and give the Claude GitHub app access; then add_repo(push) + git push the ready local repo /home/claude/export/plovdiv-dnes (commit 6cbf9d1). Sent owner plovdiv-dnes.zip export. Later: make public + GitHub Pages → real Leaflet/OSM map + live GPS.
 - 17 Dec 21:15 – Owner: resume at 00:31 with no-permission work only; NIGHT PLAN + roadmap written above.
 - 17 Dec 20:58 – OWNER: "finish and stop". Loop stopped: next round + hourly watchdog switched OFF, photo helper stopped. To resume: re-enable watchdog or start a round manually.
 - 17 Dec 20:58 – Home: "⭐ Топ места" strip — highest-scored places that have a photo (top 10, 6 shown, rotates daily).
