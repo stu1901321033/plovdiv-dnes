@@ -207,6 +207,7 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 5. Then normal rounds: news (primary sources), events, more place text, scores.
 
 ## Change log
+- 18 Dec 01:54 – Night idea list exhausted (no news at night, coords helper still waiting for permission). To save the owner's allowance, idle 3-min rounds paused 01:54–06:00; 3-min rounds resume at 06:00 with fresh news.
 - 18 Dec 01:47 – True/False pool +3 verified statements (печки, Браниполе, Тримонциум награда).
 - 18 Dec 01:39 – QA home: "Важното днес" no double emoji.
 - 18 Dec 01:35 – Events: search box (title, place, area, description).
