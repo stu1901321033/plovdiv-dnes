@@ -207,6 +207,7 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 5. Then normal rounds: news (primary sources), events, more place text, scores.
 
 ## Change log
+- 18 Dec 00:58 – Roadmap 4a: "🗺️ Карта" view (#map, nav link): Leaflet 1.9.4 (cdnjs, lazy) + OSM tiles, circle pins coloured by category (+ events in next 30 days at their venue), category chips, "📍 Къде съм" geolocation + nearest-8 list with distances; in Claude artifact → note linking to public map. Coordinates: helper agent collecting into work/coords.json → tools/coords.py fills const COORDS. Couldn't test Leaflet locally (cdnjs blocked in workspace) — CHECK on GitHub Pages.
 - 18 Dec 00:48 – Roadmap 3 DONE: news show time when known (field tm:"HH:MM", e.g. "Днес, 17:39") on cards, top list and article. RULE: every new news item gets tm from the source's publish/update time when available.
 - 18 Dec 00:44 – Roadmap 2b DONE: events List/Календар toggle — month grid (пн–нд), counts per day, today outlined, tap a day → that day's events, ‹ › months, respects category chip.
 - 18 Dec 00:39 – Roadmap 2a DONE: events counters (днес/седмица/месец/общо), period chips Всички/Днес/Утре/Седмица/Месец, category chips with counts (Музика, Театър, За деца, Празници, Изложби, Спорт, Безплатно), start time on every card. NEXT 2b: List/Календар toggle (month grid).

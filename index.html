@@ -93,6 +93,7 @@ header nav a:hover{background:var(--terra2)}
       <a href="#news">Новини</a>
       <a href="#events">Събития</a>
       <a href="#places">Места</a>
+      <a href="#map">Карта</a>
       <a href="#guide">За новодошли</a>
     </nav>
     <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span></button>
@@ -398,6 +399,28 @@ a.pl{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
 #faq summary{cursor:pointer;font-weight:600;font-size:17px;min-height:30px}
 #faq details p{margin:8px 0 0;color:var(--soft);max-width:70ch}
 </style>
+<style>
+#map .mapw{position:relative;height:min(62vh,560px);border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#dfe9e4;margin:0 0 12px}
+#mapEl{position:absolute;inset:0}
+.mapnote{position:absolute;inset:auto 10px 10px 10px;z-index:500;padding:10px 12px;border-radius:12px;background:var(--card);box-shadow:0 4px 16px #0003;font-size:14px}
+.mapnote a{font-weight:800;color:var(--terra)}
+.mapbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.mapbar button{font:inherit;font-weight:800;min-height:44px;padding:0 16px;border-radius:99px;border:0;background:#2b7bb9;color:#fff;cursor:pointer}
+.near{display:grid;gap:8px}.near a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit}.near a b{flex:1}.near a small{color:var(--soft);font-weight:700}
+.leaflet-popup-content a{font-weight:800;color:#b4472a}
+</style>
+<section id="map" data-view="map">
+  <div class="wrap">
+    <a class="sback" href="#" data-back>← Назад</a>
+    <h2>🗺️ Карта на Пловдив</h2>
+    <p class="lead">Всички места и събития на една карта. Изберете категория, за да виждате само нея, или натиснете „Къде съм“, за да видите какво има около вас.</p>
+    <div class="cats" id="mapF" role="group" aria-label="Категории на картата"></div>
+    <div class="mapbar"><button type="button" id="mapMe">📍 Къде съм</button></div>
+    <div class="mapw"><div id="mapEl" role="application" aria-label="Карта"></div><div class="mapnote" id="mapNote" hidden></div></div>
+    <h3 id="nearH">📍 Най-близо до центъра</h3>
+    <div class="near" id="nearL"></div>
+  </div>
+</section>
 <section id="faq" data-view="faq">
   <div class="wrap">
     <a class="sback" href="#" data-back>← Назад</a>
@@ -1042,6 +1065,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && $("reader").classLi
 
 /* изгледи: начало и отделни раздели */
 let lastView = "";
+const COORDS = {};
 const PLACE_ROUTES = {restaurants:"Ресторанти", cafes:"Кафенета и барове", sights:"Забележителности", museums:"Музеи", parks:"Паркове", kids:"За деца", fitness:"Спорт", shopping:"Пазаруване"};
 const route = () => {
   const h = location.hash.slice(1);
@@ -1060,6 +1084,52 @@ const route = () => {
   $("hb").classList.toggle("off", v !== "home");
 };
 addEventListener("hashchange", () => { moved = true; route(); });
+
+/* карта — Leaflet + OpenStreetMap; в Claude плочките и местоположението са блокирани, тогава показваме бележка */
+const PUBLIC_URL = "https://stu1901321033.github.io/plovdiv-dnes/";
+const CAT_COL = {"Ресторанти":"#d6453d","Кафенета и барове":"#7a4a2e","Забележителности":"#b4472a","Музеи":"#7a5cc7","Паркове":"#2e9e6b","За деца":"#e07a2e","Спорт":"#2b7bb9","Пазаруване":"#c2417a","Събития":"#e8b923"};
+let mapCat = "", lmap = null, mlayer = null, meLL = null, meMk = null;
+const llOf = name => (typeof COORDS !== "undefined" && COORDS[name]) ? COORDS[name].slice(0, 2) : null;
+const mapItems = () => {
+  const pl = PLACES.filter(p => !p.closed && llOf(p.n)).map(p => ({n:p.n, c:p.c, ll:llOf(p.n), href:"#" + p.id, sub:p.d}));
+  const ev = evs.filter(e => inR(e, [today, addD(today, 30)])).map(e => { const v = llOf(e.place) || (PLACES.find(x => e.place.includes(x.n.split(" — ")[0])) ? llOf(PLACES.find(x => e.place.includes(x.n.split(" — ")[0])).n) : null);
+    return v ? {n:evEmoji(e) + " " + e.t, c:"Събития", ll:v, href:"#" + e.id, sub:full.format(parse(e.from)) + (e.time ? ", " + e.time + " ч." : "") + " · " + e.place} : null; }).filter(Boolean);
+  return [...pl, ...ev].filter(x => !mapCat || x.c === mapCat); };
+const dist = (a, b) => { const R = 6371, r = Math.PI / 180, dl = (b[0] - a[0]) * r, dn = (b[1] - a[1]) * r, q = Math.sin(dl / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(q)); };
+const fmtKm = k => k < 1 ? Math.round(k * 1000 / 10) * 10 + " м" : k.toFixed(1).replace(".", ",") + " км";
+const drawNear = () => { const from = meLL || [42.1442, 24.7498];
+  $("nearH").textContent = meLL ? "📍 Най-близо до вас" : "📍 Най-близо до центъра (пл. „Централен“)";
+  $("nearL").innerHTML = mapItems().map(x => [x, dist(from, x.ll)]).sort((a, b) => a[1] - b[1]).slice(0, 8).map(([x, d]) => `<a href="${x.href}"><span style="color:${CAT_COL[x.c] || "#b4472a"}">●</span><b>${esc(x.n)}</b><small>${fmtKm(d)}</small></a>`).join("") || '<div class="empty">Няма места с координати в тази категория.</div>'; };
+const drawMapF = () => { const cats = ["", ...CATS, "Събития"];
+  $("mapF").innerHTML = cats.map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === mapCat}">${c ? (c === "Събития" ? "🎉" : CAT_EMOJI[c] || "") + " " + esc(c) : "Всички"}</button>`).join(""); };
+const drawPins = () => { if (!lmap) return; mlayer.clearLayers();
+  mapItems().forEach(x => L.circleMarker(x.ll, {radius: x.c === "Събития" ? 9 : 8, color:"#fff", weight:2, fillColor: CAT_COL[x.c] || "#b4472a", fillOpacity:.95})
+    .bindPopup(`<b>${esc(x.n)}</b><br>${esc((x.sub || "").slice(0, 110))}<br><a href="${x.href}">Подробности →</a>`).addTo(mlayer)); };
+const mapNote = html => { $("mapNote").innerHTML = html; $("mapNote").hidden = false; };
+const blockedNote = () => mapNote(`Тук картата не може да се зареди — интерактивната карта с вашето местоположение работи на публичния сайт: <a href="${PUBLIC_URL}#map" target="_blank" rel="noopener">отвори картата →</a> Списъкът по-долу работи навсякъде.`);
+const initMap = () => { drawMapF(); drawNear(); if (lmap) { setTimeout(() => lmap.invalidateSize(), 50); return; }
+  const go = () => { try {
+      lmap = L.map("mapEl", {zoomControl:true}).setView([42.1442, 24.7498], 14);
+      let ok = false, bad = 0;
+      const t = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(lmap);
+      t.on("tileload", () => { ok = true; }); t.on("tileerror", () => { if (!ok && ++bad > 3) blockedNote(); });
+      setTimeout(() => { if (!ok) blockedNote(); }, 6000);
+      mlayer = L.layerGroup().addTo(lmap); drawPins();
+    } catch (e) { blockedNote(); } };
+  if (window.L) return go();
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"; document.head.appendChild(css);
+  const js = document.createElement("script"); js.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"; js.onload = go; js.onerror = blockedNote; document.head.appendChild(js); };
+$("mapF").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mapCat = b.dataset.c; drawMapF(); drawPins(); drawNear(); });
+$("mapMe").addEventListener("click", () => {
+  if (!navigator.geolocation) return mapNote(`Устройството не дава местоположение. <a href="${PUBLIC_URL}#map" target="_blank" rel="noopener">Отвори публичната карта →</a>`);
+  $("mapMe").textContent = "⏳ Търся…";
+  navigator.geolocation.getCurrentPosition(pos => { meLL = [pos.coords.latitude, pos.coords.longitude]; $("mapMe").textContent = "📍 Къде съм";
+      if (lmap) { if (meMk) meMk.remove(); meMk = L.circleMarker(meLL, {radius:10, color:"#fff", weight:3, fillColor:"#1a73e8", fillOpacity:1}).addTo(lmap).bindPopup("Вие сте тук"); lmap.setView(meLL, 15); }
+      drawNear(); },
+    () => { $("mapMe").textContent = "📍 Къде съм"; mapNote(`Местоположението не е разрешено тук. На публичния сайт браузърът ще ви попита: <a href="${PUBLIC_URL}#map" target="_blank" rel="noopener">отвори картата →</a>`); },
+    {enableHighAccuracy:true, timeout:10000, maximumAge:60000}); });
+addEventListener("hashchange", () => { if (location.hash === "#map") initMap(); });
+if (location.hash === "#map") setTimeout(initMap, 0);
 
 /* събития */
 const evEmoji = e => { const x = (e.t + " " + e.place + " " + e.info).toLowerCase();
