@@ -207,6 +207,10 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 5. Then normal rounds: news (primary sources), events, more place text, scores.
 
 ## Change log
+- 18 Dec 01:10 – Events: for today's timed one-day events "🕒 Започва след X ч. Y мин." / "🔴 Тече сега" (2 h after start). GitHub synced.
+- 18 Dec 01:06 – Places: 🟢 Отворено сега / 🔴 Затворено сега chip — only for simple daily hours ("Всеки ден 9:00–23:00"), viewer's clock; on cards + detail.
+- 18 Dec 01:02 – Places: sort menu (Препоръчани = featured→photo→score, Най-висока оценка, Със снимка първо, По име).
+- 18 Dec 00:59 – Home tile "🗺️ Карта" (replaced "За новодошли", still in menu) + map link in the ☰ menu. GitHub synced 00:56. Coords helper waiting for WebFetch permission (owner away). Night news search: nothing new yet.
 - 18 Dec 00:58 – Roadmap 4a: "🗺️ Карта" view (#map, nav link): Leaflet 1.9.4 (cdnjs, lazy) + OSM tiles, circle pins coloured by category (+ events in next 30 days at their venue), category chips, "📍 Къде съм" geolocation + nearest-8 list with distances; in Claude artifact → note linking to public map. Coordinates: helper agent collecting into work/coords.json → tools/coords.py fills const COORDS. Couldn't test Leaflet locally (cdnjs blocked in workspace) — CHECK on GitHub Pages.
 - 18 Dec 00:48 – Roadmap 3 DONE: news show time when known (field tm:"HH:MM", e.g. "Днес, 17:39") on cards, top list and article. RULE: every new news item gets tm from the source's publish/update time when available.
 - 18 Dec 00:44 – Roadmap 2b DONE: events List/Календар toggle — month grid (пн–нд), counts per day, today outlined, tap a day → that day's events, ‹ › months, respects category chip.
