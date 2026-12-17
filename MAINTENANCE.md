@@ -1,0 +1,262 @@
+# Пловдив Днес – what needs maintenance
+
+EDITORIAL FREEDOM (owner, 17 Dec 17:53): rounds may edit, rotate, add or remove categories, sections and features on their own judgment – keep it fresh, simple and uncluttered; log every such change here.
+
+OWNER (17 Dec 20:19): "allow everything, I'm giving you all permission". Watchdog re-enabled 20:19.
+
+LOOP: schedule each next round with send_later delay 3 minutes (owner, 17 Dec 17:08). Every republish also sends this file as maintenance.md (the hourly watchdog reads it from the artifact).
+
+This file lists everything on the site that goes out of date and has to be checked regularly.
+Rule: every new feature that needs regular upkeep gets added here when it is built.
+
+Last updated: 2026-12-17 (version 1 built)
+
+Where the data lives: all listings and events are in the EVENTS and PLACES lists at the bottom of index.html. Updates only touch those lists. Each place can have its own `checked` date; otherwise the global CHECKED date is shown.
+
+---
+
+## News articles (in-site) – DAILY
+- OWNER REQUEST (17 Dec): every story should read as a FULL article, not a summary. Target 6–10 paragraphs (~400–700 words) for main stories, at least 3–4 paragraphs for small ones.
+- How: WebFetch the source article(s) to get all the facts, quotes in short form (<15 words, max one per source), numbers, background, what happens next, then write the full story in our own words. Never paste the source's text.
+- Clicking a news item opens our own article page (never copy source text; write it ourselves from several sources)
+- Big stories get a full article (field `b`: 3–5 paragraphs) + extra sources (`more`); small items show the summary only
+- Ongoing stories: UPDATE the article when there is news (e.g. court decision in the oncology-drugs case on 18 Dec)
+- Crime/court stories: always keep the "presumed innocent" line
+
+## ORIGINAL CONTENT – at least 1 piece every few rounds (owner request 17 Dec)
+- Hot topics & public mood: what people are talking about (e.g. Топлофикация). Sources I can read: public posts/pages that show in search, forums (bg-mamma Пловдив), Reddit r/bulgaria, polls, petitions, comment trends that media report. Facebook groups mostly need login – say so, don't guess.
+- Formats: explainers ("Какво означава X за вас"), practical guides ("Какво да правим, ако спре парното"), timelines of a long story, comparisons with numbers, weekend picks, "5 неща, които да знаете днес", neighbourhood spotlights.
+- Mark opinion/mood pieces clearly; politics stays neutral; never invent quotes or "people say" without a source.
+
+## Primary sources – check FIRST every round (faster than other media, meant for publishing)
+- Община Пловдив press releases (plovdiv.bg)
+- ОДМВР Пловдив (police: accidents, arrests, road closures)
+- Окръжна / Районна прокуратура Пловдив (court and prosecution news)
+- АПИ – road works and restrictions (api.bg); ОП „Организация и контрол на транспорта“ (city traffic, bus routes)
+- ВиК Пловдив and EVN (water and power outages – very useful for readers)
+- Общински съвет Пловдив (council decisions)
+- Then national: Министерски съвет decisions (gov.bg), БТА
+- Rule: official announcements can be written up fully; still write in our own words, add context.
+
+## NEW: News (Новини накратко) – DAILY
+- Add 5–15 new items a day across topics: roads/transport, Plovdiv, politics, TV/shows, sport
+- Each item: date, topic, own-words headline + 1–2 sentence summary, link to the source (never copy text)
+- Items older than 21 days hide automatically; items marked `keep:true` stay until removed by hand – review those WEEKLY
+- Politics: neutral wording only, facts and who said what, no opinions
+- Sources used so far: plovdiv24.bg, 24plovdiv.bg, podtepeto.com, trafficnews.bg, plovdiv-online.com, newspoint.bg, dnevnik.bg, dnes.bg, taralej.bg, webcafe.bg, darik.bg, bgonair.bg, mediamall.info
+- Roads: check API (АПИ) notices for АМ „Тракия“ and Plovdiv closures (ОП „Организация и контрол на транспорта“)
+
+## NEW: Roads box (Пътна обстановка) – automatic
+- Shows the 3 newest "roads" news items; stays current as long as roads news is added DAILY
+
+## NEW: FAQ – EVERY 3 MONTHS
+- Re-read answers; the "how often we update" answer must match reality
+- One answer promises a way to report wrong info – build it or reword it
+
+## Theatre/opera programmes – MONTHLY (around the 25th)
+- Drama Theatre: tickets.dtp.bg; Opera: operaplovdiv.bg; also visitplovdiv.com culture calendar, plovdiv24 events
+
+## NEW: Shopping (Пазаруване) – EVERY 3 MONTHS
+- Malls: shop count, cinema, opening hours; Kapana shops change often
+
+## NEW: Sport news – after every match day
+- Botev (botevplovdiv.bg), Lokomotiv (lokomotivpd.com), basketball НБЛ; winter break ~late Dec–Feb
+
+## Layout (owner request 17 Dec: less clutter)
+- Home = "Важното днес" (top 5 headlines, automatic) + tiles to each section. Each section is its own view (#news, #events, #places, #guide, #faq; topics #roads #city #pol #show #sport #orig).
+- News lists are compact (topic, date, headline only). Keep it that way — no summaries in lists.
+- Tiles update automatically from the data; a new section needs a new tile in the T list.
+
+## UI ROADMAP (owner sent 7 screenshots of The Bourbs, 17 Dec – saved in /home/claude/design-ref/)
+Do ONE item per round, alongside content work. Similar, not identical. Keep our terracotta/teal identity.
+1. ✅ DONE 17 Dec – Header: clean white sticky bar, round logo badge (drawn SVG: tepeta + sun), title, hamburger button on the right.
+2. ✅ DONE 17 Dec – Hamburger drawer: search box at top + accordion groups with emoji (📰 Новини, 📅 Какво да правим, 🍔 Храна и пазаруване, 🏠 Живот в Пловдив) and "Твоят квартал" chips (Център, Капана, Старият град, Тракия, Кършияка, Каменица, Смирненски, Южен, Западен…). Dark teal variant like their dark menu.
+3. ✅ DONE 17 Dec (shows 1 Dec–7 Jan) – Christmas lights strip under the header (seasonal: only in winter holidays).
+4. ✅ DONE 17 Dec (1 Dec–7 Jan, links to the 🎄 article; after 20 Dec point it to a new holiday article) – Holiday banner at top (dismissible): "🎄 Коледа в Пловдив: базари, концерти, пързалка → Отвори празничния гайд" linking to an original holiday guide article.
+5. "Разгледай по категория" cards: 2 columns, big emoji in tinted rounded square, title, short subtitle ("Къде да хапнем"), coloured count ("16 места").
+6. ✅ PARTLY DONE 17 Dec (2-line summary in lists) – News cards: bold headline + 1–2 line summary + "Прочети още →" + small "по данни на …" line; a "Виж всички новини →" pill button.
+7. ✅ DONE 17 Dec (field `g` on a news item: kick, big, unit, title, bars[[label,value,highlight]]; graphic shows only inside the article – owner REMOVED '📊 Анализ на деня' from home on 17 Dec: too cluttered, do not bring it back) – Feature/"investigation" cards with a big data graphic header (drawn bars, big numbers like "70,93 €/MWh") for our original analyses — e.g. heating price comparison, inflation.
+8. ✅ DONE 17 Dec (swipeable strip of next 6 events) – "Какво се случва тази седмица" section on home with next 5 events.
+9. ✅ DONE (basic, in drawer) – Search over news, events and places.
+10. (Later, needs owner) Add-to-home-screen / app feel; newsletter – owner said NO for now.
+
+## Design rules (owner request 17 Dec)
+- Owner dislikes bland/black areas: keep every section coloured (tinted cards, vivid category colours, warm gradients). Dark theme = deep teal (#13292b), never plain black. Check BOTH themes with a screenshot after visual changes.
+- Emoji on every category, topic, event and place (maps: TOPIC_EMOJI, CAT_EMOJI, evEmoji()). New categories need an emoji + a card in C list.
+- Seasonal theme is automatic by month: winter ❄ snow + lights, spring 🌸, summer sun, autumn 🍂. Add holiday touches when relevant (Easter, Baba Marta 1 March, Christmas).
+- ALIVE & INTERACTIVE (owner 17 Dec): every section header is an animated drawn SVG (classes a-sway, a-twk, a-bob, a-rise, a-drive, a-spin, a-glow, a-blink); every article opens with an animated topic scene (SCENE map per topic) or a data graphic; reading progress bar in articles; cards press/lift. DONE: '🎲 Играта на деня' – 5 rotating formats (doy%5): 0 🧠 quiz, 1 🃏 памет (find 6 pairs), 2 🤔 вярно/невярно, 3 ❄️ хвани снежинките (30-sec tap game, seasonal: 🌸/☀️/🍂), 4 🔍 емоджи, 5 🔤 разбъркани думи (3 Plovdiv words, tap letters; W list 8 words), 6 ⏳ кое е по-старо (5 pairs from 8 dated landmarks). Rotation is doy%7 – one per weekday. Owner: not always a quiz – mix in little 1–2 minute games; ideas to add: 'подреди по години', puzzle of the theatre, 'намери на картата', word scramble of Plovdiv places. Older note: 🧠 quiz (QUIZ) / 🤔 вярно или невярно (TF) / 🔍 познай мястото по емоджи (EMO); 5 questions, progress bar, score, finish screen, 🔥 daily streak (localStorage). Pools: QUIZ 10, TF 9, EMO 9 – ADD 3+ verified items to each pool EVERY FEW DAYS; new game formats welcome (e.g. 'подреди по години', 'кое е по-старо'), countdown chip in hero (Christmas → New Year). DONE: tap-to-flip guide cards (6). Next ideas: mini illustrated map of the Old Town, 'Днес в историята'.
+- Visual over text: guides, fun facts and original pieces should get an illustration (emoji banner or drawn SVG). No photos from other sites.
+- "Знаете ли?" = carousel of 3 facts from the FACTS pool, the set changes every 3 days, auto-advances every 30 s, swipeable, loops. Pool has 13 facts – add 3+ new verified facts EVERY FEW DAYS so sets keep changing.
+
+## How often to check
+
+| How often | What                                              |
+|-----------|---------------------------------------------------|
+| Weekly    | Events, "this weekend" section, the homepage digest |
+| Monthly   | Restaurants, cafés and bars (closed? new? hours)  |
+| Every 3 months | Services, gyms, kids' places, shops           |
+| Every 6 months | Sights, museums, parks (hours, ticket prices) |
+| Once a year | The guide for newcomers, the FAQ, dead links across the whole site |
+
+---
+
+## By category
+
+### 1. Events (Събития) – WEEKLY
+- Add events for the next 2–3 weeks
+- Past events are hidden automatically by date (no manual work needed)
+- Check for cancelled or moved events
+- Candidate sources (to confirm when building): visitplovdiv.com, plovdiv.bg, eventim.bg, ticketstation.bg, the Drama Theatre, the Opera, the Roman Theatre programme, Kapana events
+
+### 2. Homepage "this week" digest – WEEKLY
+- Pick 5–8 highlights from Events
+- Update the date range in the heading
+
+### 3. Restaurants (Ресторанти) – MONTHLY
+- Remove places that have closed
+- Add new openings
+- Check opening hours, phone numbers and links
+- Update the "проверено на" (last checked) date on each listing
+
+### 4. Cafés and bars (Кафенета и барове) – MONTHLY
+- Same as restaurants
+
+### 5. Sights (Забележителности) – EVERY 6 MONTHS
+- Opening hours (summer and winter hours differ)
+- Ticket prices
+- Closures for restoration
+
+### 6. Museums and galleries (Музеи и галерии) – EVERY 6 MONTHS
+- Hours, prices, free days
+- Major exhibitions: these are events, so they go in category 1
+
+### 7. Parks and playgrounds (Паркове и площадки) – EVERY 6 MONTHS
+- New or renovated playgrounds
+- Closures
+
+### 8. Kids and family (За деца) – EVERY 3 MONTHS
+- Activities, kids' centres, classes
+
+### 9. Sport and fitness (Спорт и фитнес) – EVERY 3 MONTHS
+- Gyms, pools (summer pools open and close seasonally), courts
+
+### 10. Map links – checked along with each listing
+- Each listing links to Google Maps, so there is no map to maintain
+- Check only that the link still points to the right place
+
+### 11. Guide for newcomers and FAQ – ONCE A YEAR
+- Transport, ticket prices, useful phone numbers, municipal services
+
+### 12. Whole site – ONCE A YEAR
+- Check every link for dead ones
+
+---
+
+## Planned later (add a maintenance schedule when built)
+- - English version – every change has to be made twice
+- Featured (paid) listings – check who has paid each MONTH
+- Embedded map
+
+---
+
+## Not planned (removed by owner)
+- Newsletter, emails, logins, scheduled automatic updates
+
+## Things to confirm on the next check (unverified at launch)
+- Exact neighbourhood for: Memory, Smokini, Le Petit Paris, Barber & Cat, Multi Culti, Sladkarnitsa Molle, Bee Bop Café (currently set to "Център")
+- Times for the Big Band concert (25 Dec) and the folklore show (28 Dec)
+- Children's Railway: is it running this season?
+- Old Town combined ticket: current price and which sites it includes
+
+## Pending dates to watch
+- Crime/court stories: don't name accused private people (use age/role); convicted can be named only if the court report does
+- Heating explainer (Наши анализи): update if EVN Plovdiv has outages or KEVR changes prices; Sofia compensations payable after 21 Dec
+- 17 Jan 2027: ICE PARK closes – remove the place card and the `keep` news item
+- Puppet theatre programme for January – pptheatre.com (check ~25 Dec)
+- 7 Jan 2027: remove keep from holiday guide; turn off banner (automatic) 
+- 4 Jan 2027: ул. „Иван Вазов“ closes for repair – update the news item and add to the guide
+- 3 Jan 2027: „Коледа в Пловдив“ ends
+- „Ергенът: Марс и Венера“ start date – not announced yet
+
+## Event pages (owner request 17 Dec 19:31) – with every event added
+- Every event in EVENTS opens its own page (#e…id) with: when, where + Google Maps button, entry/price, busiest times ("наш съвет"), who it's for, how to get there.
+- Price: shown as free ONLY if info says "вход свободен" (or it's a базар/фест). Otherwise "не сме потвърдили цената". When a real price is verified, add it to the event's info text (or add a price field and show it).
+- Crowd tips and transport are editorial tips by event type (evKind / EV_TIPS) and are labelled "наш съвет". Never present them as organiser info.
+- VENUES table in the code: verified addresses (17 Dec) — Куклен театър ул. „Христо Г. Данов“ 14; Драматичен театър ул. „Княз Александър I“ 38 (dtp.bg); Дом на културата „Борис Христов“ ул. „Гладстон“ 15 (domborishristov.com). Recheck yearly.
+- TODO: verified ticket prices; addresses for Bee Bop, Rock Bar Download, Епископска базилика, Градска художествена галерия.
+
+## Place pages (OWNER: VERY IMPORTANT, 17 Dec 20:14) – fill ALL places, a few per round
+- Every place opens its own page (#p…). Fields: more (longer description), addr, url, price (only verified, in EUR), like[] (what visitors praise), meh[] (common complaints), tip ("наш съвет"), src[] (where we read it).
+- Visitor opinions: SUMMARISE in our own words from public reviews (Tripadvisor, Wanderlog, Foursquare, In Your Pocket, blogs). Never copy review text; never invent opinions. If no reviews found, leave like/meh out.
+- Google Maps star ratings and review text are NOT copied onto the site (Google's terms + copyright); every page has "⭐ Виж отзивите" button to Google Maps instead. Owner was told.
+- PHOTOS: only freely licensed Wikimedia Commons photos, saved as artifact files img/<slug>.jpg (remote images are blocked by the page's security policy) with author+licence credit. Pipeline in /home/claude/work/AGENT_BRIEF.md (browser screenshot of Special:FilePath?width=800 → /home/claude/tools/cropimg.py). Businesses without free photos keep the illustrated banner.
+- DATA: rich place data lives in /home/claude/work/batch*.json + px_base.json → merged into `const PX` by /home/claude/tools/mergepx.py. EVERY publish must include all img/* files (publish_files patch mode keeps old ones).
+- Done 17 Dec: Античен театър, Небет тепе, Епископска базилика, Малката базилика, Античен стадион, Сахат тепе. NEXT: Старият град, Капана, Джумая джамия, Римски одеон, museums, then restaurants/cafés, parks, kids, shopping, sport. Also event venues → link events to place pages where the venue exists.
+
+## NIGHT PLAN from 00:31 18 Dec (owner 21:12) — 3-minute rounds, owner AWAY
+RULE: do only things that need NO permission prompts. Never use the cloud browser (each action prompts). If anything asks for permission or is refused → skip it, note it under "Waiting for approval", continue. Helper agents allowed only with WebSearch/WebFetch/Bash/file tools (no browser).
+Owner sent 3 Bourbs screenshots (events page with Today/Tmrw/Week/Month chips, List/Cal/Map toggle, city + category filters, counters; restaurants list with cuisine badges, $$ price, friendly tags like Family-Friendly/Takeout, Google+Apple Maps buttons, "View details →").
+ROADMAP (in this order, a piece per round, test each with a headless screenshot):
+1. FRIENDLY TAGS on every place: field tags[] (Bulgarian, emoji): e.g. 👨‍👩‍👧 За семейства, 🐶 С домашни любимци, 🌱 Веган опции, 🌇 Гледка, ☀️ Тераса, 🆓 Безплатно, 💸 Евтино, 🎶 Музика на живо, 🍷 Вино, ☕ Специално кафе, ♿ Достъпно, 🅿️ Паркинг, 🥡 За вкъщи, 💑 Романтично, 🧒 За деца, 📸 За снимки. Derive only from the place's own text/sources; show chips on cards + detail page; tag filter chips in places view. Price level badge (€/€€/€€€) when known. Add an Apple Maps button next to Google.
+2. EVENTS like Bourbs: counters (Днес/Седмица/Месец/Общо), time chips Днес/Утре/Седмица/Месец, category filter (Музика, Театър, За деца, Празници, Изложби, Спорт, Безплатно), List / Календар (month grid) toggle. Show start time HH:MM on every card; end time where known.
+3. NEWS TIMES: add optional field tm:"HH:MM" to NEWS items (published time from the source) and show "днес, 17:24" / "вчера"; keep for new items going forward.
+4. MAP ("Карта"): remote map tiles AND geolocation are BLOCKED inside the artifact (security policy) — so build our own SVG map of Plovdiv: Maritsa river, the hills (тепета), main boulevards, neighbourhood labels; pins from lat/lon for every place and event venue (collect coordinates: Wikipedia/official sites/addresses — field ll:[lat,lon]; mark approximate ones). Category filter chips so only that category shows; tap pin → card → detail page. "Около мен": pick a neighbourhood or a place → list nearest by distance. Button "Отвори моето местоположение в Google Maps" for real live location. Tell owner live GPS inside the page isn't possible.
+5. Then normal rounds: news (primary sources), events, more place text, scores.
+
+## Change log
+- 17 Dec 21:15 – Owner: resume at 00:31 with no-permission work only; NIGHT PLAN + roadmap written above.
+- 17 Dec 20:58 – OWNER: "finish and stop". Loop stopped: next round + hourly watchdog switched OFF, photo helper stopped. To resume: re-enable watchdog or start a round manually.
+- 17 Dec 20:58 – Home: "⭐ Топ места" strip — highest-scored places that have a photo (top 10, 6 shown, rotates daily).
+- 17 Dec 20:55 – News: council refused out-of-court sale of municipal share of plot under Бунарджика (court hearing 18 Jan 2027 — follow up; private co-owner not named).
+- 17 Dec 20:44 – Photo helper stopped early (browser request rejected); 14 gallery photos in (Театър, Старият град, Капана, Небет тепе, Стадион). Owner asked to allowlist hosts: told him to add upload.wikimedia.org + commons.wikimedia.org in claude.ai Settings > Capabilities — then photos download from the shell with NO browser pop-ups (use API + curl in a NEW chat if this one doesn't pick up the setting). Helper scripts: /home/claude/work/scripts/turl.py, addp.py.
+- 17 Dec 20:41 – +20 new places (Хисар капия, Римски форум, Альоша, Пеещите фонтани, Мильо, Къща Хиндлиян, Крумово, Айлякрия, галерии, църкви, Пловдив Плаза, Колежа…) → 80 places. Galleries for Театър, Капана, Небет тепе, Старият град.
+- 17 Dec 20:38 – OWNER: more photos. Place pages now support a swipeable photo gallery (field gallery[]). Photo helper agent collects main + 2–4 gallery photos per place (batchP.json).
+- 17 Dec 20:35 – OWNER: full freedom, agents + browser allowed, Claude decides ideas. New helper adds ~20 NEW places (newplaces1.json → tools/addplaces.py adds base entries + merges rich data).
+- 17 Dec 20:36 – OWNER score scale: public 5-pt rating mapped to a stricter 10-pt scale (SC_PTS: 3→4.5, 4→7, 4.5→8.6, 5→10). Colours: ≥8 green, 6–8 orange→green, 4–6 red→orange, <4 red "⛔ Не препоръчваме" + why (from meh). Labels: Препоръчваме / Добро / Смесени мнения / Не препоръчваме. Don't be afraid of low scores.
+- 17 Dec 20:31 – Event pages link to the venue's place page ("📍 За мястото") when the venue is in PLACES. 60 places merged, 6 photos.
+- 17 Dec 20:32 – Place pages: score circle + bar (0–10) averaged from public NON-Google ratings (Tripadvisor, Foursquare…, sources named), "💬 Какво казват хората" verdict, score badge on cards; Map and Reviews merged into one "🗺️ Карта и отзиви" button (owner: clutter). Owner asked to convert Google ratings — NOT done (Google terms / would be misleading); scores come only from other sites' public ratings. 34 places merged.
+- 17 Dec 20:25 – Merged helper data: 13 places with full descriptions.
+- 17 Dec 20:30 – Place pages: real photos (first: Античен театър), photo thumbnails on place cards, 'closed' warning. 4 helper research agents started (sights/museums, restaurants, cafés, parks/kids/shops/sport) — merge their batch files as they land.
+- 17 Dec 20:25 – Places are now tappable with their own pages; first 6 sights filled with description + visitor opinions + tips.
+- 17 Dec 20:11 – 4 new "Знаете ли?" facts from this week's verified articles (air forecast, heater swap, external PM share, Тримонциум contest). Searched Марица 2030 forum + ОДМВР holiday measures: nothing Plovdiv-specific yet. REMOVE the Семирамида-in-Sofia fact after 21 Dec.
+- 17 Dec 20:07 – News: air-pollution 2-day forecast system (Община Пловдив). Спортист на Пловдив 2026 already covered (no retry needed). vikpd.bg not fetchable (robots) — use search/news for water outages.
+- 17 Dec 20:03 – Event pages: "📌 Добави в календара" (Google Calendar link; timed events 2 h, others all-day). Checked ВиК/EVN for 18 Dec outages: nothing found via search — check vikpd.bg / evn.bg directly next time.
+- 17 Dec 19:59 – Events: "🎲 Изненадай ме" button opens a random event from the next 7 days. Searched: Спортист на Пловдив 2026 and Културен календар 2027 — no confirmed details yet, retry later.
+- 17 Dec 19:55 – Drugs-case article: БСП declaration + extraordinary council health commission to hear КОЦ leadership on Mon 21 Dec. FOLLOW 21 Dec. Lead: council approved IVF funding for residents (44 votes, unanimous) — write when rules/amounts are published; Александра Начева = Спортист №1 на Пловдив 2026; Културен календар 2027 adopted.
+- 17 Dec 19:50 – News: air-conditioner ("Чист въздух") lawsuit won, €1.24m still owed; drugs-case article: PP-DB councillors ask council to hear КОЦ manager (follow: did the hearing happen 17 Dec? council vote on loan extension).
+- 17 Dec 19:46 – News: Тримонциум underpass competition results (lead done; exhibition in Дом на културата foyer from 17 Dec, end date unknown — add as event if a date is announced). Events: 2 free Christmas plays at „Ирини“ (19 & 20 Dec, 16:30). Event pages: free-until-full crowd tip.
+- 17 Dec 19:40 – Event pages: verified addresses + organiser buttons for the 3 main venues; colourful gradient banners per event type.
+- 17 Dec 19:35 – Events are now tappable: each event has its own detail page (location + map, date/time, entry, busy times, audience, transport), "Подробности →" on cards, home "Тази седмица" cards and search results open the specific event. Watchdog re-enable was BLOCKED by auto-mode – owner must approve.
+- 2026-12-17: File created; categories 1–12 planned.
+- 2026-12-17: Round – practical guide '🏛️ Кои музеи работят по празниците' (keep:true – remove after 4 Jan); 3 TF items. Archaeological museum + art gallery holiday hours still unknown – add when published.
+- 2026-12-17: Round – drugs case: protest, patient complaints, ombudsman, КОЦ statement, uniform drug prices proposal; Loko parted with Жулиан Лами; jobs item (219 vacancies); fact #22 (540 km grid). Leads to follow: Plovdiv scientists' laser landslide warning system, Liminal competition for Тримонциум underpass.
+- 2026-12-17: Round – 7th game '⏳ Кое е по-старо?'.
+- 2026-12-17: Round – full articles: 'Игри на волята' 8 (merged the Черешката item into it), 'Биг Брадър' frozen; 3 specialty cafés (Family Coffee Roasters, Dealicious, Dwell – neighbourhood of first two to confirm); 3 TF items. Rule: skip places whose only source is years old.
+- 2026-12-17: Round (clutter review) – home category grid cut from 18 to 12 cards (removed news-topic cards Пловдив/Спорт/Шоу/България/Анализи + Въпроси; all still reachable via Новини chips and the ☰ menu). 3 QUIZ items. Home order now: banner → hero+countdown → Важното днес → Тази седмица → Разгледай (12) → Знаете ли? → Играта на деня.
+- 2026-12-17: Round – holiday guide '🎄 Коледа в Пловдив 2026' (11 parts, animated xmas scene via field sc:'xmas', keep:true until 7 Jan); banner now points to it; facts 19–21; fixed invisible logo text in the article bar.
+- 2026-12-17: Owner – removed '📊 Анализ на деня' block from home (clutter).
+- 2026-12-17: Round – Events filter chips (🆓 Безплатно / 🧸 За деца / 🎵 Музика) + green 'Безплатно' badge (auto: 'вход свободен', базар, фест); evening updates folded into existing articles (Cultural calendar 3,3 млн €, Math school debate, Loko owner from Pernik, parliament hearing + export tracking, truck >1h on Trakia); 3 EMO riddles. Editorial: prefer updating existing stories over adding near-duplicates.
+- 2026-12-17: Owner – back buttons: round ← in the header on every non-home view + '← Назад' pill at the top of each section; holiday banner shows on home only (less clutter).
+- 2026-12-17: Round – word-scramble game (6th format), 3 TF items; topic 'Политика' renamed '🇧🇬 България' (covers national politics + economy) – editorial decision.
+- 2026-12-17: Owner request – mini games (memory, catch-the-snowflakes) added to the daily rotation; flip cards in the guide; 2 quiz questions.
+- 2026-12-17: Owner request – daily game with 3 rotating formats + streak.
+- 2026-12-17: Round – quiz on home, countdown to Christmas/New Year, facts 17–18.
+- 2026-12-17: Owner request – animated headers (events, places, news, guide), animated topic scenes in articles, reading progress bar, card press effects.
+- 2026-12-17: Round – council session article with spending graphic; drawn SVG headers for Events and Places; Cat & Mouse bar.
+- 2026-12-17: Round – weather-to-Christmas article with graphic (update daily until 28 Dec), facts 15–16, coloured counts on category cards.
+- 2026-12-17: Round – 'Тази седмица' strip on home, fact #14 (stadium/Delphi), drugs case: 11 detained, КОЦ says treatment continues.
+- 2026-12-17: Owner request – fun-fact carousel (3 at a time, 30 s, swipe, infinite), pool grown to 13.
+- 2026-12-17: Round – data-graphic cards (heating prices, inflation), 'Анализ на деня' on home, 2 places (Сахат тепе, Малката базилика).
+- 2026-12-17: Round – Младежки хълм case article (8 paras, no minors' names), news lists show 2-line summary, Episcopal Basilica place + event; colourful lower page/dark teal theme.
+- 2026-12-17: Round – holiday banner; drugs-case article updated (hospital heads dismissed, all hospital pharmacies to be checked).
+- 2026-12-17: Round – white header + logo badge, hamburger drawer (search, emoji groups, neighbourhood chips), lights strip, search view, weekend guide 19–20 Dec (orig, keep:true – remove after 20 Dec).
+- 2026-12-17: Design round – emoji category grid (18 cards), daily fun fact, seasonal snow/lights, emoji in news, events, places, article banners.
+- 2026-12-17: Redesign – home page with tiles, separate section views, compact news lists.
+- 2026-12-17: Round 8 – full articles: two court rulings on fatal crashes (7 paras, no names of accused), original guide on January power bills (7 paras). Primary-source check: vik.bg pages stale in search; EVN planned outages via bg-spirane.com/er-yug work.
+- 2026-12-17: Round 7 – first original piece (heating: Sofia vs Plovdiv, 9 paragraphs), new topic 'Наши анализи', drugs-case article extended to 8 paragraphs.
+- 2026-12-17: Round 6 – ICE PARK (article, event, kids place), 3 puppet shows, 8 restaurants (traditional, vegan, pizza, sushi).
+- 2026-12-17: Round 5 – news now opens inside the site; 5 full articles (oncology case, inflation, football, Ivan Vazov, bus station); mobile menu fixed.
+- 2026-12-17: Round 4 – 11 news items (national, sport), 4 events (Капана Фест, Стенли, Hayes & Y), new Shopping category with 4 places; Big Band time 12:00.
+- 2026-12-17: Round 3 – FAQ, roads box, 8 news items, 11 events (theatre Jan 2027, opera 18 Dec), 3 restaurants/cafés; Multi Culti moved to Капана.
+- 2026-12-17: Round 2 – added the News section (20 items, 5 topics) and 6 events (concerts 19 Dec – 8 Jan).
+- 2026-12-17: Version 1 built with 11 events and 37 places in 7 categories. There is no separate "Kids and family" or "Sport" schedule change. The "Guide for newcomers" section on the site = category 11.
