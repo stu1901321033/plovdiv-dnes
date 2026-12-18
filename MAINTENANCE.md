@@ -189,7 +189,7 @@ Do ONE item per round, alongside content work. Similar, not identical. Keep our 
 
 ## SCORE RULES (owner)
 - ~4/5 → 6–8 orange→green; ~3/5 → 4–5 orange→red; ≤2 red „не препоръчваме“ with reasons.
-- 10/10 only with proven:true (many reviews, near-zero complaints). Perfect score but few reviews → few:true → shown 9,0* with note. Otherwise cap 9,4.
+- 10/10 only with proven:true (many reviews, near-zero complaints). Perfect score but few reviews → few:true + cap (Claude picks ~8.5–9.3 from the review tone) → shown with * and note. Otherwise cap 9,4.
 
 ## Place pages (OWNER: VERY IMPORTANT, 17 Dec 20:14) – fill ALL places, a few per round
 - Every place opens its own page (#p…). Fields: more (longer description), addr, url, price (only verified, in EUR), like[] (what visitors praise), meh[] (common complaints), tip ("наш съвет"), src[] (where we read it).
@@ -311,3 +311,4 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 - 18 Dec 08:46 – Event: Candlelight „Коледна класика“, Военен клуб, 19 Dec 21:00, from €45 (Fever).
 - 18 Dec 08:50b – few-review scores: card badge gets *, place page notes „на база малко отзиви“. No court news yet.
 - 18 Dec 08:55 – OWNER RULE (08:50): 10/10 only for proven-perfect places (field proven:true: many reviews, ~no complaints). Perfect score from few reviews → 9,0* (few:true). All other scores capped at 9,4. Central function scOf(p) used for badges, place pages, map ranking and sorting. Currently no place has proven:true (the four former 10s had complaints in their summaries). Applied to our non-Google sources (Google numbers are still not copied).
+- 18 Dec 08:54 – Few-review cap is now per place (field cap); Bar The Post 8,8* (praise for cocktails/atmosphere, price complaints).
