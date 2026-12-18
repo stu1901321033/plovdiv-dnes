@@ -207,6 +207,9 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 5. Then normal rounds: news (primary sources), events, more place text, scores.
 
 ## Change log
+- 18 Dec 06:12 – Drugs article: ombudsman Велислава Делчева's letter (patients' health checks, full digital traceability, checks in children's onco-haematology clinics in Sofia & Varna). GitHub synced.
+- 18 Dec 06:07 – News: budget re-cut 7.5 mln € + Math gymnasium (TrafficNews). Follow: tech design early Jan, 2027 budget early Feb.
+- 18 Dec 06:02 – Morning rounds resumed. Event: „Форум за река Марица 2026“ today 9:30, Дом на културата, free. Leads: council budget re-cut by 7.5 mln € (trafficnews 17 Dec 18:00, debate on new Math gymnasium); ombudsman wants checks in all onco-haematology wards; head of УМБАЛ Пловдив is son of the arrested hospital pharmacist (plovdiv-online — handle carefully: no names of accused, presumption of innocence); exhibition „Дядо Коледа и приятели“ at Градска художествена галерия.
 - 18 Dec 01:54 – Night idea list exhausted (no news at night, coords helper still waiting for permission). To save the owner's allowance, idle 3-min rounds paused 01:54–06:00; 3-min rounds resume at 06:00 with fresh news.
 - 18 Dec 01:47 – True/False pool +3 verified statements (печки, Браниполе, Тримонциум награда).
 - 18 Dec 01:39 – QA home: "Важното днес" no double emoji.
