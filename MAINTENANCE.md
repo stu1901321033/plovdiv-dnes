@@ -301,3 +301,4 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 - 2026-12-17: Round 3 – FAQ, roads box, 8 news items, 11 events (theatre Jan 2027, opera 18 Dec), 3 restaurants/cafés; Multi Culti moved to Капана.
 - 2026-12-17: Round 2 – added the News section (20 items, 5 topics) and 6 events (concerts 19 Dec – 8 Jan).
 - 2026-12-17: Version 1 built with 11 events and 37 places in 7 categories. There is no separate "Kids and family" or "Sport" schedule change. The "Guide for newcomers" section on the site = category 11.
+- 18 Dec 08:36 – Home hero: 4 clickable stat counters (news today, events this week, places, map) with count-up animation (respects reduced motion).

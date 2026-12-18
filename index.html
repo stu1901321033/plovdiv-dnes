@@ -117,6 +117,7 @@ header nav a:hover{background:var(--terra2)}
 
 
 <style>
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 16px;max-width:520px}.hstats a{display:flex;flex-direction:column;align-items:flex-start;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;border-radius:14px;padding:7px 9px;min-width:0;transition:transform .15s,background .15s}.hstats a:hover{background:rgba(255,255,255,.28);transform:translateY(-2px)}.hstats b{font-size:1.35rem;line-height:1.1;font-variant-numeric:tabular-nums}.hstats span{font-size:.72rem;opacity:.92;line-height:1.2}
 .hero{background:var(--terra);color:#fff;padding:20px 0 0;overflow:hidden}
 header+.lights+#drawer+section .hero,.hero{margin-top:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:end}
@@ -138,6 +139,7 @@ header+.lights+#drawer+section .hero,.hero{margin-top:0}
       <h1>Какво се случва в Пловдив</h1>
       <p id="today"></p>
       <p class="cd" id="cd"></p>
+      <div class="hstats" id="hstats"></div>
     </div>
     <div class="fx" id="fx" aria-hidden="true"></div>
     <svg viewBox="0 0 640 330" role="img" aria-label="Илюстрация: тепетата, Античният театър и къщи от Стария град">
@@ -1428,6 +1430,19 @@ $("fact").innerHTML = `<div class="fs" id="fs">${F3.map(F => `<div class="fc"><s
   else if (d(xmas) === 0) txt = "🎄 <b>Весела Коледа!</b>";
   else if (d(ny) > 0) txt = `🎆 До Нова година: <b>${d(ny)}</b> ${d(ny) === 1 ? "ден" : "дни"}`;
   if (txt) $("cd").innerHTML = txt; else $("cd").remove(); }
+
+
+/* броячи в началото */
+{ const t0 = new Date(today); t0.setHours(0,0,0,0);
+  const loc = d => { const x=new Date(d); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); };
+  const td = loc(t0), w = loc(new Date(t0.getTime()+7*864e5));
+  const evW = EVENTS.filter(e => (e.to||e.from) >= td && e.from <= w).length;
+  const nT = NEWS.filter(n => n.d === td).length;
+  const st = [["📰", nT || NEWS.length, nT ? "новини днес" : "новини", "#news"],["🎟️", evW, "събития тази седмица", "#events"],["📍", PLACES.length, "места", "#places"],["🗺️", "Карта", "около мен", "#map"]];
+  $("hstats").innerHTML = st.map(([e,n,l,h]) => `<a href="${h}"><b data-n="${typeof n==="number"?n:""}">${typeof n==="number"?0:n}</b><span>${e} ${l}</span></a>`).join("");
+  const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("hstats").querySelectorAll("b[data-n]").forEach(b => { const N = +b.dataset.n; if (!b.dataset.n) return; if (rm) { b.textContent = N; return; }
+    const t1 = performance.now(); const f = t => { const k = Math.min(1,(t-t1)/900); b.textContent = Math.round(N*(1-Math.pow(1-k,3))); if (k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); setTimeout(() => b.textContent = N, 1200); }); }
 
 /* мини игри (1–2 минути) */
 const dkey = d => "game-" + d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
