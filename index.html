@@ -323,7 +323,8 @@ a.ev{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
 <style>
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .bar input,.bar select{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
-.bar input{flex:1 1 240px}.bar select{flex:0 1 220px}
+.bar input{flex:1 1 240px}.bar select{flex:0 1 220px}.bar .rst{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg);color:var(--ink);cursor:pointer;font-weight:700}
+.pcount{margin:0 0 10px;color:var(--mute,#8a7a70);font-size:.95rem}
 .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:thin}
 .cats button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
 .cats button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
@@ -359,10 +360,15 @@ a.pl{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
     <div class="bar">
       <input id="q" type="search" placeholder="Търсене, напр. музей, кафе, Капана" aria-label="Търсене на място">
       <select id="hood" aria-label="Квартал"><option value="">Всички квартали</option></select>
-      <select id="psort" aria-label="Подреждане"><option value="">⭐ Препоръчани</option><option value="score">🏆 Най-висока оценка</option><option value="photo">📷 Със снимка първо</option><option value="name">🔤 По име</option></select>
+      <select id="psort" aria-label="Подреждане"><option value="">⭐ Препоръчани</option><option value="score">🏆 Най-висока оценка</option><option value="pop">🔥 Най-популярни (отзиви)</option><option value="cheap">💶 Цена: ниска → висока</option><option value="dear">💎 Цена: висока → ниска</option><option value="photo">📷 Със снимка първо</option><option value="name">🔤 По име А → Я</option><option value="nameD">🔤 По име Я → А</option></select>
+      <select id="fMoney" aria-label="Цена"><option value="">💶 Всяка цена</option><option value="0">🆓 Безплатно</option><option value="1">€ Евтино</option><option value="2">€€ Умерено</option><option value="3">€€€ Скъпо</option></select>
+      <select id="fRate" aria-label="Минимална оценка"><option value="">⭐ Всяка оценка</option><option value="4.5">⭐ 4,5 и нагоре</option><option value="4">⭐ 4 и нагоре</option><option value="3.5">⭐ 3,5 и нагоре</option></select>
+      <select id="fPop" aria-label="Популярност"><option value="">🔥 Всякаква популярност</option><option value="1000">🔥 Много популярни (1000+ отзива)</option><option value="200">👍 Познати (200+ отзива)</option><option value="30">🌱 Поне 30 отзива</option></select>
+      <button type="button" id="fReset" class="rst" hidden>✖ Изчисти филтрите</button>
     </div>
     <div class="cats" id="cats" role="group" aria-label="Категории"></div>
     <div class="tagf" id="tagF" role="group" aria-label="Етикети"></div>
+    <p class="pcount" id="plCount"></p>
     <div class="grid" id="plList"></div>
   </div>
 </section>
@@ -1449,26 +1455,40 @@ const hoods = [...new Set(PLACES.map(p => p.h))].sort((a,b) => a.localeCompare(b
 $("hood").insertAdjacentHTML("beforeend", hoods.map(h => `<option>${esc(h)}</option>`).join(""));
 const drawCats = () => $("cats").innerHTML = ["", ...CATS].map(c =>
   `<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${c ? (CAT_EMOJI[c] || "") + " " + esc(c) : "Всички"}</button>`).join("");
+/* цена: от текста за цените, иначе ориентировъчно по категория (0 безплатно, 1 €, 2 €€, 3 €€€) */
+const moneyOf = p => { if (p.money != null) return p.money;
+  if (p.price) { const s = p.price; const nums = [...s.matchAll(/(\d+(?:[.,]\d+)?)\s*€/g)].map(m => parseFloat(m[1].replace(",", ".")));
+    if (!nums.length) return /безплат/i.test(s) ? 0 : null;
+    const lo = Math.min(...nums); return /безплат/i.test(s) && lo > 0 && /Откритата/.test(s) ? 0 : lo <= 6 ? 1 : lo <= 14 ? 2 : 3; }
+  return {"Паркове":0, "Храмове":0, "Музеи":1, "Кафенета и барове":2, "Ресторанти":2}[p.c] ?? null; };
+const MONEY_TXT = ["🆓 безплатно", "€ евтино", "€€ умерено", "€€€ скъпо"];
 const draw = () => {
   const q = $("q").value.trim().toLowerCase(), h = $("hood").value;
-  const list = PLACES.filter(p => !p.closed && (!cat || p.c === cat) && (!h || p.h === h) && (!tagF || (tagF === "♥" ? favs.has(p.id) : tagsOf(p).includes(tagF))) &&
+  const fm = $("fMoney").value, fr = parseFloat($("fRate").value) || 0, fp = parseInt($("fPop").value) || 0;
+  const list = PLACES.filter(p => !p.closed && (!cat || p.c === cat) && (fm === "" || moneyOf(p) === +fm) && (!fr || (p.gr || 0) >= fr) && (!fp || (p.gn || 0) >= fp) && (!h || p.h === h) && (!tagF || (tagF === "♥" ? favs.has(p.id) : tagsOf(p).includes(tagF))) &&
     (!q || (p.n + " " + p.d + " " + p.c + " " + p.h).toLowerCase().includes(q)))
     .sort((a,b) => { const m = $("psort").value;
       if (m === "score") return (scOf(b) || 0) - (scOf(a) || 0);
       if (m === "name") return a.n.localeCompare(b.n, "bg");
+      if (m === "nameD") return b.n.localeCompare(a.n, "bg");
+      if (m === "pop") return (b.gn || 0) - (a.gn || 0);
+      if (m === "cheap" || m === "dear") { const x = moneyOf(a), y = moneyOf(b); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return m === "cheap" ? x - y || (b.gr||0)-(a.gr||0) : y - x || (b.gr||0)-(a.gr||0); }
       if (m === "photo") return (b.img ? 1 : 0) - (a.img ? 1 : 0) || (scOf(b) || 0) - (scOf(a) || 0);
       return (b.featured?1:0) - (a.featured?1:0) || (b.img ? 1 : 0) - (a.img ? 1 : 0) || (scOf(b) || 0) - (scOf(a) || 0); });
   $("plList").innerHTML = list.length ? list.map(p => `<a class="pl" href="#${p.id}">${p.img ? `<img class="th" src="${esc(p.img)}" alt="" loading="lazy">` : `<div class="th ph" style="background:linear-gradient(135deg,${PL_COL[p.c] || "#b4472a,#e9a63b"})"><span>${CAT_EMOJI[p.c] || "📍"}</span></div>`}${p.gr ? `<span class="pscore" style="background:${scCol(scOf(p))[0]}">⭐ ${fmtG(p)}/5${fewG(p) ? "*" : ""}</span>` : ""}
-    <span class="tag">${CAT_EMOJI[p.c] || ""} ${esc(p.c)} · ${esc(p.h)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>
+    <span class="tag">${CAT_EMOJI[p.c] || ""} ${esc(p.c)} · ${esc(p.h)}${moneyOf(p) != null ? " · " + MONEY_TXT[moneyOf(p)] : ""}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>
     ${tagsOf(p).length ? `<div class="ftg">${tagsOf(p).slice(0, 4).map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
     ${p.hrs ? `<span class="hrs">${openChip(p)} ${esc(p.hrs)}</span>` : ""}
     <div class="ft"><span>Проверено: ${esc(p.checked || CHECKED)}</span><span class="go">Подробности →</span></div></a>`).join("")
-    : '<div class="empty">Няма места по тези критерии. Опитайте с друга категория или квартал.</div>';
+    : '<div class="empty">Няма места по тези критерии. Опитайте с друга категория, цена или оценка.</div>';
+  const act = !!(fm || fr || fp || cat || h || q || tagF); $("fReset").hidden = !act;
+  $("plCount") && ($("plCount").textContent = `Показани: ${list.length} от ${PLACES.filter(p => !p.closed).length} места` + (fm !== "" ? " · цените са ориентировъчни" : ""));
 };
 $("cats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c; drawCats(); draw(); });
 $("q").addEventListener("input", draw);
 $("hood").addEventListener("change", draw);
-$("psort").addEventListener("change", draw);
+["psort","fMoney","fRate","fPop"].forEach(i => $(i).addEventListener("change", draw));
+$("fReset").addEventListener("click", () => { ["fMoney","fRate","fPop","psort","hood"].forEach(i => $(i).value = ""); $("q").value = ""; cat = ""; tagF = ""; drawCats(); drawTagF(); draw(); });
 const drawTagF = () => { const all = [...(favs.size ? ["♥"] : []), ...TAG_RULES.map(([n]) => n).filter(n => PLACES.some(p => tagsOf(p).includes(n)))];
   $("tagF").innerHTML = all.map(n => `<button type="button" data-t="${esc(n)}" aria-pressed="${n === tagF}">${n === "♥" ? `❤️ Любими (${favs.size})` : esc(n)}</button>`).join(""); };
 $("tagF").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tagF = tagF === b.dataset.t ? "" : b.dataset.t; drawTagF(); draw(); });
