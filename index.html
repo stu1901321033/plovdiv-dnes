@@ -1810,8 +1810,9 @@ const HIST = [
   const nx = HIST.map(h => { let d = new Date(t0.getFullYear(), h[0]-1, h[1]); if (d < t0) d = new Date(t0.getFullYear()+1, h[0]-1, h[1]); return {h, d, days: Math.round((d - t0)/864e5)}; }).sort((a,b) => a.days - b.days);
   const f = nx[0], yrs = f.d.getFullYear() - f.h[2];
   const when = f.days === 0 ? "📜 Днес в историята" : f.days === 1 ? "📜 Утре в историята" : `📜 След ${f.days} дни в историята`;
-  const rest = nx.slice(1, 4).map(x => `<span>${x.h[3]} ${x.h[1]} ${esc(MN[x.h[0]-1])}</span>`).join("");
-  $("hist").innerHTML = `<div class="hc"><div class="hd"><b>${f.h[1]}</b><small>${esc(MN[f.h[0]-1])}</small></div><div class="ht"><small>${when} · ${yrs} г. от ${f.h[2]}</small><p>${f.h[3]} ${esc(f.h[4])}</p><p class="hn">Следват: ${rest}</p></div></div>`; }
+  const same = nx.filter(x => x !== f && x.days === f.days), more = same.length ? `<p class="hn">Също на тази дата: ${same.map(x => `${x.h[3]} ${x.h[2]} г.`).join(", ")}</p>` : "";
+  const rest = nx.filter(x => x.days !== f.days).slice(0, 3).map(x => `<span>${x.h[3]} ${x.h[1]} ${esc(MN[x.h[0]-1])}</span>`).join("");
+  $("hist").innerHTML = `<div class="hc"><div class="hd"><b>${f.h[1]}</b><small>${esc(MN[f.h[0]-1])}</small></div><div class="ht"><small>${when} · ${yrs} г. от ${f.h[2]}</small><p>${f.h[3]} ${esc(f.h[4])}</p>${more}<p class="hn">Следват: ${rest}</p></div></div>`; }
 
 /* Знаете ли? — сменя се всеки ден */
 const FACTS = [
@@ -2102,5 +2103,9 @@ route();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>(()=>{const base="Пловдив Днес";const set=()=>setTimeout(()=>{const r=document.getElementById("reader");let h=null;if(r&&r.classList.contains("on"))h=document.querySelector("#rBody h1, #rBody h2");else{const v=document.querySelector("[data-view].on");if(v&&v.dataset.view!=="home")h=v.querySelector("h2")}const t=h?h.textContent.replace(/\s+/g," ").trim().slice(0,70):"";document.title=t?t+" — "+base:base},60);addEventListener("hashchange",set);addEventListener("load",set)})();</script>
+<button type="button" id="toTop" aria-label="Към началото на страницата" hidden>↑</button>
+<style>#toTop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;width:48px;height:48px;border:0;border-radius:50%;background:var(--terra);color:#fff;font-size:22px;font-weight:700;box-shadow:0 6px 18px #0004;cursor:pointer}</style>
+<script>(()=>{const b=document.getElementById("toTop");if(!b)return;const f=()=>{b.hidden=scrollY<900||document.body.style.overflow==="hidden"};addEventListener("scroll",f,{passive:true});addEventListener("hashchange",()=>setTimeout(f,50));b.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}))})();</script>
 </body>
 </html>
