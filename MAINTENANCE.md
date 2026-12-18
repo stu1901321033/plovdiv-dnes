@@ -207,6 +207,7 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 5. Then normal rounds: news (primary sources), events, more place text, scores.
 
 ## Change log
+- 18 Dec 07:53 – Map: first 29 places with coordinates (coords helper resumed, search-first fetching). Pins live on the GitHub site. No court decision news yet.
 - 18 Dec 07:43 – News: EVN 540 km grid / 108 substations / Топлофикация figures.
 - 18 Dec 07:40 – News: first smart bus stops (Тунела, ~300 planned); water leaking from parking in Кючук Париж 2+ months (follow ВиК reaction). Leads: 540 km new power grid (podtepeto 17 Dec 15:49).
 - 18 Dec 07:35 – Explainer: 20 electric buses for Екобус (Капитал 8 Dec + Екобус management change 17 Dec). Follow: routes, start date.
