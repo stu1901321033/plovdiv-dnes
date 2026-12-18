@@ -309,6 +309,7 @@ a.ev{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
     <h2>🎉 Предстоящи събития</h2>
     <p class="lead">Отминалите събития изчезват сами. Часовете може да се променят — проверете при организатора.</p>
     <div class="evc" id="evCount"></div>
+    <div class="dstrip" id="evDays" role="group" aria-label="Избор на ден"></div>
     <input class="evq" id="evQ" type="search" placeholder="🔍 Търсене на събития, места…" aria-label="Търсене на събития">
     <div class="evt" id="evT" role="group" aria-label="Период"></div>
     <div class="cats" id="evF" role="group" aria-label="Категория"></div>
@@ -324,6 +325,7 @@ a.ev{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .bar input,.bar select{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
 .bar input{flex:1 1 240px}.bar select{flex:0 1 220px}.bar .rst{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg);color:var(--ink);cursor:pointer;font-weight:700}
+.dstrip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 6px}.dstrip button{flex:0 0 74px;min-height:88px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:inherit}.dstrip button small{font-size:.75rem;text-transform:uppercase;opacity:.75}.dstrip button b{font-size:1.7rem;line-height:1.1}.dstrip button i{font-style:normal;font-size:.72rem;background:#e9a63b33;border-radius:99px;padding:1px 8px;margin-top:2px}.dstrip button.z i{background:#0001;opacity:.6}.dstrip button[aria-pressed="true"]{background:#b4472a;border-color:#b4472a;color:#fff}.dstrip button[aria-pressed="true"] i{background:#fff3;color:#fff}.dstrip button.tod:not([aria-pressed="true"]){border-color:#e9a63b}
 .pcount{margin:0 0 10px;color:var(--mute,#8a7a70);font-size:.95rem}
 .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:thin}
 .cats button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
@@ -1386,8 +1388,11 @@ const drawEvChips = () => {
   $("evF").innerHTML = [`<button type="button" data-f="" aria-pressed="${!evC}">Всички</button>`, ...Object.entries(EVF).map(([k,[n,fn]]) => { const c = evs.filter(e => inR(e, EVT[evT][1]) && fn(e)).length; return c ? `<button type="button" data-f="${k}" aria-pressed="${k === evC}">${n} <small>${c}</small></button>` : ""; })].join("");
   const cnt = r => evs.filter(e => inR(e, r)).length;
   $("evCount").innerHTML = [[cnt(EVT.today[1]), "днес"], [cnt(EVT.week[1]), "седмица"], [cnt(EVT.month[1]), "месец"], [evs.length, "общо"]].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join(""); };
+const drawDays = () => { $("evDays").innerHTML = Array.from({length: 10}, (_, i) => { const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i), n = evs.filter(e => inR(e, [d, d]) && (!evC || EVF[evC][1](e))).length, on = evDay && +evDay === +d;
+  return `<button type="button" data-i="${i}" class="${i ? "" : "tod"} ${n ? "" : "z"}" aria-pressed="${!!on}"><small>${i === 0 ? "днес" : i === 1 ? "утре" : DN[(d.getDay() + 6) % 7]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small><i>${n ? n + " съб." : "—"}</i></button>`; }).join(""); };
+$("evDays").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + +b.dataset.i); evDay = evDay && +evDay === +d ? null : d; drawDays(); drawEv(); if (!$("evCal").hidden) { calM = new Date(d.getFullYear(), d.getMonth(), 1); drawCal(); } });
 const drawEv = () => { const q = ($("evQ").value || "").trim().toLowerCase(); const l = evs.filter(e => (!q || (e.t + " " + e.place + " " + (e.hood || "") + " " + e.info).toLowerCase().includes(q)) && (evDay ? inR(e, [evDay, evDay]) : inR(e, EVT[evT][1])) && (!evC || EVF[evC][1](e)));
-$("evList").dataset.day = evDay ? `📅 ${evDay.getDate()} ${MN[evDay.getMonth()]}` : "";
+drawDays(); $("evList").dataset.day = evDay ? `📅 ${evDay.getDate()} ${MN[evDay.getMonth()]}` : "";
 $("evList").innerHTML = l.length ? l.map(e => {
   const f = parse(e.from), on = e.to && f <= today;
   const shown = on ? today : f;
@@ -1412,7 +1417,7 @@ $("evCal").addEventListener("click", ev => { const b = ev.target.closest("button
 drawEvChips(); drawEv();
 $("evQ").addEventListener("input", drawEv);
 $("evRand").addEventListener("click", () => { const wk = new Date(today); wk.setDate(wk.getDate() + 7); const pool = evs.filter(e => parse(e.from) <= wk); const l = pool.length ? pool : evs; if (l.length) location.hash = l[Math.floor(Math.random() * l.length)].id; });
-$("evT").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; evT = b.dataset.t; if (evC && !evs.some(e => inR(e, EVT[evT][1]) && EVF[evC][1](e))) evC = ""; drawEvChips(); drawEv(); });
+$("evT").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; evT = b.dataset.t; evDay = null; if (evC && !evs.some(e => inR(e, EVT[evT][1]) && EVF[evC][1](e))) evC = ""; drawEvChips(); drawEv(); });
 $("evF").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; evC = b.dataset.f; drawEvChips(); drawEv(); if (!$("evCal").hidden) drawCal(); });
 
 /* приятелски етикети — само по текста на самото място */
