@@ -325,3 +325,4 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 - Photos still missing: temples (Св. Богородица, Цион, Св. Неделя [img file exists: cirkva-sveta-nedelya-m.jpg but not in JSON], Сурп Кеворк, Св. Марина, Св. св. Константин и Елена), Пеещите фонтани, Альоша, Мильо, Остров Адата, Главната улица. Restaurants/cafés/malls: no free photos — skip.
 - Check licence of gallery photo istoricheski-muzey-2.jpg (credit only 'Attribution').
 - Hourly watchdog still disabled; owner has not answered about re-enabling.
+- 18 Dec 09:20 – BUGFIX (owner screenshot): opening a place from a map popup showed the Leaflet map over the place page (Leaflet panes z-index 400–1000 > #reader z-index 20). Fix: #map .mapw{z-index:0;isolation:isolate} so the map's layers stay inside its own stacking context. Verify on the live GitHub site (map only works there).
