@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stu1901321033.github.io/plovdiv-dnes/sitemap.xml
