@@ -242,6 +242,14 @@ header+.lights+#drawer+section .hero,.hero{margin-top:0}
   <div class="today"><h2>🔥 Важното днес</h2><div id="topList"></div></div>
   <div id="week"></div>
   <div id="top"></div>
+  <div id="hist"></div>
+<style>
+#hist .hc{display:flex;gap:14px;align-items:center;margin:14px 0;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,#8e5a2b,#c7883d);color:#fff}
+#hist .hd{flex:none;width:64px;text-align:center;border-radius:14px;background:#ffffff26;padding:6px 0}
+#hist .hd b{display:block;font-size:26px;line-height:1.1}#hist .hd small{font-size:12px}
+#hist .ht small{opacity:.9;font-size:13px}#hist .ht p{margin:4px 0 0;font-size:15px;line-height:1.35}
+#hist .hn{margin:6px 0 0;font-size:13px;opacity:.95}#hist .hn span{display:inline-block;margin:4px 6px 0 0;padding:2px 8px;border-radius:999px;background:#ffffff26}
+</style>
   <h2 class="sh">Разгледай</h2>
   <div class="cgrid" id="tiles"></div>
   <div class="fact" id="fact"></div>
@@ -1769,6 +1777,25 @@ $("week").innerHTML = `<div class="wk-h"><h2 class="sh">🎉 Тази седми
 { const tp = PLACES.filter(p => p.img && p.gr && !p.closed).sort((a,b) => scOf(b) - scOf(a)).slice(0, 10);
   const sh = tp.length ? Math.floor((today - new Date(today.getFullYear(),0,0)) / 864e5) % tp.length : 0, l = tp.slice(sh).concat(tp.slice(0, sh)).slice(0, 6);
   if (l.length) $("top").innerHTML = `<div class="wk-h"><h2 class="sh">⭐ Топ места</h2><a href="#places">Всички →</a></div><div class="wk">${l.map(p => `<a class="tpc" href="#${p.id}"><img src="${esc(p.img)}" alt="" loading="lazy"><span class="pscore" style="background:${scCol(scOf(p))[0]}">⭐ ${fmtG(p)}</span><b>${esc(p.n)}</b><small>${CAT_EMOJI[p.c] || ""} ${esc(p.c)}</small></a>`).join("")}</div>`; }
+
+/* 📜 Календар на Пловдив — следващата годишнина (само проверени дати) */
+const HIST = [
+  [1,12,2019,"🎭","Официално откриване на „Пловдив – Европейска столица на културата 2019“ със спектакъла „Ние сме всички цветове“."],
+  [1,16,1878,"🕊️","Освобождението на Пловдив. Градът го отбелязва всяка година с венци пред паметника на Душо Хаджидеков в Цар-Симеоновата градина."],
+  [5,16,1934,"🏢","Пловдивският панаир е обявен за постоянен. Той започва през август 1892 г. като Първото българско изложение."],
+  [5,19,2015,"🇪🇺","Министрите на културата на ЕС официално потвърждават Пловдив и Матера за Европейски столици на културата за 2019 г."],
+  [6,14,1981,"🌍","Открива се Международното изложение „Експо 81“ в Пловдив — до 12 юли, на 51 хектара."],
+  [9,5,2014,"🏆","Пловдив е избран за Европейска столица на културата 2019 г. — първият български град с тази титла."],
+  [9,6,1885,"🇧🇬","Съединението на Княжество България и Източна Румелия, обявено в Пловдив. Днес това е Празникът на града и национален празник."],
+  [9,6,2003,"⛲","За празника на града Пеещите фонтани в Цар-Симеоновата градина отново заработват след 12 години тишина."],
+  [11,19,2024,"🧱","След реставрация официално е открит античният комплекс „Източната порта на Филипопол“."]
+];
+{ const t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const nx = HIST.map(h => { let d = new Date(t0.getFullYear(), h[0]-1, h[1]); if (d < t0) d = new Date(t0.getFullYear()+1, h[0]-1, h[1]); return {h, d, days: Math.round((d - t0)/864e5)}; }).sort((a,b) => a.days - b.days);
+  const f = nx[0], yrs = f.d.getFullYear() - f.h[2];
+  const when = f.days === 0 ? "📜 Днес в историята" : f.days === 1 ? "📜 Утре в историята" : `📜 След ${f.days} дни в историята`;
+  const rest = nx.slice(1, 4).map(x => `<span>${x.h[3]} ${x.h[1]} ${esc(MN[x.h[0]-1])}</span>`).join("");
+  $("hist").innerHTML = `<div class="hc"><div class="hd"><b>${f.h[1]}</b><small>${esc(MN[f.h[0]-1])}</small></div><div class="ht"><small>${when} · ${yrs} г. от ${f.h[2]}</small><p>${f.h[3]} ${esc(f.h[4])}</p><p class="hn">Следват: ${rest}</p></div></div>`; }
 
 /* Знаете ли? — сменя се всеки ден */
 const FACTS = [
