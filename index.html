@@ -1372,11 +1372,19 @@ const initMap = () => { if (!PARK.lines.length && !PARK.lots.length) $("mapPark"
 $("mapF").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mapCat = b.dataset.c; drawMapF(); drawPins(); drawNear(); });
 
 /* „Подробности“ от картата се отварят ПОД картата (картата остава на мястото си) */
-const showMapDet = id => { const pl = PLACES.find(x => x.id === id), ev = EVENTS.find(x => x.id === id), box = $("mapDet");
+const showMapDet = (id, noScroll) => { const pl = PLACES.find(x => x.id === id), ev = EVENTS.find(x => x.id === id), box = $("mapDet");
   if (!pl && !ev) return false;
   box.innerHTML = `<div class="mdhd"><button type="button" id="mdX">✕ Затвори</button></div><div class="mdbody">${pl ? plPage(pl) : evPage(ev)}</div>`;
-  box.hidden = false; box.scrollIntoView({behavior:"smooth", block:"start"}); return true; };
-document.addEventListener("click", e => { const a = e.target.closest("[data-det]"); if (a && $("map").contains(a) || a && a.closest(".leaflet-popup")) { if (showMapDet(a.dataset.det)) e.preventDefault(); return; }
+  box.hidden = false; if (!noScroll) box.scrollIntoView({behavior:"smooth", block:"start"}); return true; };
+/* клик върху предложено място: първо показваме пина на картата, подробностите са отдолу */
+const focusPin = id => { const it = mapItems().find(x => x.href === "#" + id); if (!it || !lmap) return false;
+  let mk = null; mlayer.eachLayer(l => { if (!mk && l.getLatLng && l.getLatLng().lat === it.ll[0] && l.getLatLng().lng === it.ll[1] && l.getPopup() && String(l.getPopup().getContent()).includes(esc(it.n))) mk = l; });
+  lmap.setView(it.ll, Math.max(lmap.getZoom(), 16), {animate: true});
+  $("mapEl").scrollIntoView({behavior: "smooth", block: "center"});
+  if (mk) setTimeout(() => mk.openPopup(), 350);
+  showMapDet(id, true); return true; };
+document.addEventListener("click", e => { const nl = e.target.closest("#nearL [data-det]"); if (nl && focusPin(nl.dataset.det)) { e.preventDefault(); return; }
+  const a = e.target.closest("[data-det]"); if (a && $("map").contains(a) || a && a.closest(".leaflet-popup")) { if (showMapDet(a.dataset.det)) e.preventDefault(); return; }
   if (e.target.closest("#mdX")) { $("mapDet").hidden = true; $("mapDet").innerHTML = ""; $("mapEl").scrollIntoView({behavior:"smooth", block:"center"}); }}, true);
 addEventListener("hashchange", () => { if (location.hash !== "#map") { $("mapDet").hidden = true; $("mapDet").innerHTML = ""; } });
 let watchId = null, firstFix = true, lastDraw = 0;
