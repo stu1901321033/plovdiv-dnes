@@ -340,3 +340,6 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 - 18 Dec 12:10 – +1 place Международен панаир Пловдив (Wikipedia + БТА; approx pin from Wikipedia coords). 96 places. Photo helpers A/B running (work/batchPH4a/b.json).
 - 18 Dec 12:15 – Helper B done: +Парк „Рибница“ (PD), +Мол Пловдив (real aerial, CC BY 4.0 Realsteel007; replaces rejected promo image). Skipped (no free Commons photo): Каменица парк, Белите брези, Отдих и култура, ICE PARK, Kamenitza Pool, Куклен театър, ВСИ. Commons URLs in work/batchPH4b.json.
 - 18 Dec 12:20 – +Площад „Стефан Стамболов“ (In Your Pocket + БНР). 97 places. Helper A added Колодрума photo (Realsteel007 CC BY 4.0, checked); not yet published.
+
+- 18 Dec 12:08 – Photo helper A finished. Already merged: Имарет (+gallery), Ламартин, Дондукова, Колодрума. SKIP (no free Commons photo): Държавна опера, Параклис „Св. Никола“. UNFINISHED: Св. Петка (Стара) – Commons category "St. Petka Stara church (Plovdiv)", CC BY-SA 4.0 by Gitanes232 (Plovdiv-2020-08-StSvPetka01…14); candidates 09 or 13 (landscape) or 01 (portrait, full view); 06 is a doorway detail (not usable). Wikimedia rate-limits thumbnails (429); one file per browser call.
+- 18 Dec 12:15 – Helper D: +7 gallery photos (Природонаучен ×2, Детска железница ×2, Градска галерия, Авиомузей Крумово ×2). No new main photos found for 'need' places.
