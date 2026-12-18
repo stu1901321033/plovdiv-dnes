@@ -352,3 +352,4 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 - 18 Dec 13:00 – +Художествена галерия и музей „Филипополис“ (IYP; 101 places). Rounds resumed by owner ('Continue').
 - 18 Dec 13:07 – +Къща-музей „Христо Г. Данов“ (IYP; 102 places); Филипополис gallery + Данов added to the Възрожденски walk.
 - 18 Dec 13:09 – Owner: 'наш съвет' chip looked out of place → removed chip; place tip box titled 'Наш съвет'; event tips lost the chip.
+- 18 Dec 13:15 – Deep dive: helper E (batch20) +13 food/drink places; partial batches 21/22 (sights, kids/sport/shopping) already merged too (rich fields re-merge on each addplaces run; base d/h/c only on first add). 127 places. Helpers for 21/22 still running.
