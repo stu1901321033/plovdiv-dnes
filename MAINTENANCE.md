@@ -207,6 +207,8 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 5. Then normal rounds: news (primary sources), events, more place text, scores.
 
 ## Change log
+- 18 Dec 07:43 – News: EVN 540 km grid / 108 substations / Топлофикация figures.
+- 18 Dec 07:40 – News: first smart bus stops (Тунела, ~300 planned); water leaking from parking in Кючук Париж 2+ months (follow ВиК reaction). Leads: 540 km new power grid (podtepeto 17 Dec 15:49).
 - 18 Dec 07:35 – Explainer: 20 electric buses for Екобус (Капитал 8 Dec + Екобус management change 17 Dec). Follow: routes, start date.
 - 18 Dec 06:12 – Drugs article: ombudsman Велислава Делчева's letter (patients' health checks, full digital traceability, checks in children's onco-haematology clinics in Sofia & Varna). GitHub synced.
 - 18 Dec 06:07 – News: budget re-cut 7.5 mln € + Math gymnasium (TrafficNews). Follow: tech design early Jan, 2027 budget early Feb.
