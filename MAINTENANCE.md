@@ -374,3 +374,15 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 - 18 Dec 21:50 – OWNER re-enabled scheduled rounds (21:36; trigger 'Plovdiv site round', every ~3 min via send_later). News added: Рибница park tree reassessment (podtepeto). Ideas queue: Марица forum 18 Dec outcome, free Синя зона по празниците (plovdiv.bg), онколекарства case follow-up (neutral, no names), refresh events; photos for no-photo places; Mental Gap / Snack coords; check live map.
 
 - 18 Dec 21:55 – Live GitHub site checked in cloud browser: map (Leaflet, markers, best-nearby list), filters/sort all work. FIX: friendly tags 🍷 Вино / ☀️ Тераса were wrongly on parks, museums, playgrounds ('винаги', 'на открито' matched) → word-boundary wine regex and only for Ресторанти/Кафенета. Not yet verified live: Google Maps embed on a no-photo place page.
+
+- 18 Dec 22:00 – OWNER REQUEST: parking layer on the map (blue tint = paid Синя зона; green = free; click map for parking suggestions). BIG PROJECT — plan in work/PARKING_PLAN.md (honesty rules: only draw sourced zones; 'free street' can't be claimed, green = free public lots from OSM + note that outside blue list isn't paid). Helper a91743d79e28e0471 gathering the official Приложение №1 list (work/parking_blue_list.json) and OSM lots (work/parking_lots.json). Next: geometry via Overpass, Leaflet layer + click handler + place-page block + legend.
+
+## 18 Dec 22:10 – Паркинг: код готов, данни чакат
+- Кодът на слоя „🅿️ Паркиране“ е в index.html (бутон скрит, докато PARK е празен). Списъкът със сини улици е в work/parking_blue_list.json (120 записа, източници: Решения 350/2020, 313/2022, 87/2023).
+- Липсва геометрията: Nominatim (в облачния браузър) връща грешка 629, Overpass – connection reset. Опитвай пак по-късно; после `python3 tools/mergepark.py`.
+- Цена/макс. престой НЕ са потвърдени от официален текст – не се показват.
+
+## 18 Dec 22:35 – Паркинг слой публикуван (бета)
+- Бутон „🅿️ Паркиране“ на картата: сини улици (91 от ~118 съвпаднали в OSM), 101 паркинга от OSM (зелено = безплатен, синьо = платен), клик по картата → най-близки паркинги и дали точката е на синя улица, блок „Къде да паркирам“ на страниците на местата.
+- Липсват улици: Антим I, Гроздов пазар, Д-р Вълкович, Любен Каравелов, Петко Ю. Тодоров, Цар Иван Асен, Драган Манчов, Хан Пресиян, Антон Безеншек (+ част от batch 0 още се добавя). Преслав и бул. Свобода са целите улици (partial). Липсват OSM възли/релации с такса.
+- Цена/макс. престой не се показват (няма официален източник). Допълване: нови geo_out_*.json → `python3 tools/mergepark.py`.
