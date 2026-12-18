@@ -59,6 +59,8 @@ button,select,input{font:inherit;font-size:16px}:focus-visible{outline:3px solid
 [data-view]{display:none}[data-view].on{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>.newb{display:inline-block;padding:1px 7px;border-radius:999px;background:#2e9e6b;color:#fff;font-size:11px;font-weight:700;letter-spacing:.3px;vertical-align:1px}
+@media print{.noprint,header,#toTop,#hb,.sback,nav,#drawer,.lights,#reader .rb>.wrap>button{display:none!important}[data-view]:not(.on){display:none!important}body{background:#fff!important;color:#000!important}a{text-decoration:none}}</style>
 </head>
 <body>
 
@@ -478,6 +480,7 @@ a.pl{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
     <a class="sback" href="#" data-back>← Назад</a>
     <h2>🚶 Маршрути за разходка</h2>
     <p class="sugi">Готови подредби на места от сайта — тръгнете от първото и вървете в реда. Времената са ориентировъчни и зависят от темпото ви и от това колко музея влизате.</p>
+    <p class="noprint"><button type="button" class="btn" id="walkPrint">🖨️ Принтирай маршрутите</button> <span class="note" id="walkPrintN"></span></p>
     <div id="walkList"></div>
   </div>
 </section>
@@ -1268,12 +1271,14 @@ EVENTS.forEach(e => e.id = "e" + hid(e.t + e.from).slice(1));
 let topic = "";
 const ago = d => { const n = Math.round((today - parse(d)) / 864e5); return n <= 0 ? "Днес" : n === 1 ? "Вчера" : full.format(parse(d)); };
 const agoN = n => ago(n.d) + (n.tm ? ", " + n.tm : "");
+const isNew = n => { const t = parse(n.d); if (n.tm) { const [h, m] = n.tm.split(":"); t.setHours(+h, +m); } else t.setHours(12); return (Date.now() - t) < 864e5 && (Date.now() - t) > -36e5; };
+const NEWB = n => isNew(n) ? `<span class="newb">Ново</span> ` : "";
 const freshNews = NEWS.filter(n => n.keep || (today - parse(n.d)) / 864e5 <= 21).sort((a,b) => parse(b.d) - parse(a.d));
 const drawNews = () => {
   $("ncats").innerHTML = [["","Всички"], ...Object.entries(NEWS_TOPICS)].map(([k,v]) => `<button type="button" data-k="${k}" aria-pressed="${k===topic}">${esc(v)}</button>`).join("");
   const l = freshNews.filter(n => !topic || n.k === topic);
   $("nTitle").textContent = topic ? NEWS_TOPICS[topic] : "Новини";
-  $("nList").innerHTML = l.length ? l.map(n => `<article class="ni"><span class="k k-${esc(n.k)}">${TOPIC_EMOJI[n.k] || ""} ${esc(NEWS_TOPICS[n.k])}</span><span class="m">${esc(agoN(n))}</span>
+  $("nList").innerHTML = l.length ? l.map(n => `<article class="ni"><span class="k k-${esc(n.k)}">${TOPIC_EMOJI[n.k] || ""} ${esc(NEWS_TOPICS[n.k])}</span><span class="m">${NEWB(n)}${esc(agoN(n))}</span>
     <h3><a href="#${n.id}">${esc(n.t)}</a></h3><p class="sm">${esc(n.s)}</p></article>`).join("")
     : '<div class="empty">Няма новини в тази тема.</div>';
 };
@@ -1695,7 +1700,7 @@ const MONEY_TXT = ["🆓 безплатно", "€ евтино", "€€ уме
 const draw = () => {
   const q = $("q").value.trim().toLowerCase(), h = $("hood").value;
   const fm = $("fMoney").value, fr = parseFloat($("fRate").value) || 0, fp = parseInt($("fPop").value) || 0;
-  const list = PLACES.filter(p => !p.closed && (!cat || p.c === cat) && (fm === "" || moneyOf(p) === +fm) && (!fr || (p.gr || 0) >= fr) && (!fp || (p.gn || 0) >= fp) && (!h || p.h === h) && (!tagF || (tagF === "♥" ? favs.has(p.id) : tagsOf(p).includes(tagF))) &&
+  const list = PLACES.filter(p => !p.closed && (!cat || p.c === cat) && (fm === "" || moneyOf(p) === +fm) && (!fr || (p.gr || 0) >= fr) && (!fp || (p.gn || 0) >= fp) && (!h || p.h === h) && (!tagF || (tagF === "♥" ? favs.has(p.id) : tagF === "◷" ? openNow(p) === true : tagsOf(p).includes(tagF))) &&
     (!q || (p.n + " " + p.d + " " + p.c + " " + p.h).toLowerCase().includes(q)))
     .sort((a,b) => { const m = $("psort").value;
       if (m === "score") return (scOf(b) || 0) - (scOf(a) || 0);
@@ -1719,8 +1724,8 @@ $("q").addEventListener("input", draw);
 $("hood").addEventListener("change", draw);
 ["psort","fMoney","fRate","fPop"].forEach(i => $(i).addEventListener("change", draw));
 $("fReset").addEventListener("click", () => { ["fMoney","fRate","fPop","psort","hood"].forEach(i => $(i).value = ""); $("q").value = ""; cat = ""; tagF = ""; drawCats(); drawTagF(); draw(); });
-const drawTagF = () => { const all = [...(favs.size ? ["♥"] : []), ...TAG_RULES.map(([n]) => n).filter(n => PLACES.some(p => tagsOf(p).includes(n)))];
-  $("tagF").innerHTML = all.map(n => `<button type="button" data-t="${esc(n)}" aria-pressed="${n === tagF}">${n === "♥" ? `❤️ Любими (${favs.size})` : esc(n)}</button>`).join(""); };
+const drawTagF = () => { const all = [...(PLACES.some(p => openNow(p) !== null) ? ["◷"] : []), ...(favs.size ? ["♥"] : []), ...TAG_RULES.map(([n]) => n).filter(n => PLACES.some(p => tagsOf(p).includes(n)))];
+  $("tagF").innerHTML = all.map(n => `<button type="button" data-t="${esc(n)}" aria-pressed="${n === tagF}">${n === "♥" ? `❤️ Любими (${favs.size})` : n === "◷" ? `🟢 Отворено сега (${PLACES.filter(p => !p.closed && openNow(p) === true).length})` : esc(n)}</button>`).join(""); };
 $("tagF").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tagF = tagF === b.dataset.t ? "" : b.dataset.t; drawTagF(); draw(); });
 drawCats(); drawTagF(); draw();
 
@@ -1762,7 +1767,7 @@ document.querySelectorAll(".flip").forEach(f => f.addEventListener("click", () =
 
 /* начална страница */
 $("today").textContent = new Intl.DateTimeFormat("bg-BG",{weekday:"long", day:"numeric", month:"long"}).format(now) + " · новини, събития и места";
-$("topList").innerHTML = freshNews.slice(0,5).map(n => `<a class="row" href="#${n.id}"><b>${/^\p{Extended_Pictographic}/u.test(n.t) ? "" : (TOPIC_EMOJI[n.k] || "📰") + " "}${esc(n.t)}</b><span>${esc(agoN(n))}</span></a>`).join("");
+$("topList").innerHTML = freshNews.slice(0,5).map(n => `<a class="row" href="#${n.id}"><b>${/^\p{Extended_Pictographic}/u.test(n.t) ? "" : (TOPIC_EMOJI[n.k] || "📰") + " "}${esc(n.t)}</b><span>${NEWB(n)}${esc(agoN(n))}</span></a>`).join("");
 const cnt = k => freshNews.filter(n => n.k === k).length;
 const pc = c => PLACES.filter(p => !p.closed && p.c === c).length;
 const nextEv = evs[0];
@@ -1859,15 +1864,24 @@ $("fact").innerHTML = `<div class="fs" id="fs">${F3.map(F => `<div class="fc"><s
   fs.tabIndex = 0; mark();
   setInterval(() => { if (Date.now() - paused > 30000 && !matchMedia("(prefers-reduced-motion: reduce)").matches) go(cur + 1); }, 30000); }
 
-/* брояч до празниците */
-{ const y = today.getFullYear(), xmas = new Date(y,11,25), ny = new Date(y+1,0,1);
-  const d = t => Math.round((t - today) / 864e5);
-  let txt = "";
-  if (d(xmas) > 0) txt = `🎄 До Коледа: <b>${d(xmas)}</b> ${d(xmas) === 1 ? "ден" : "дни"}`;
-  else if (d(xmas) === 0) txt = "🎄 <b>Весела Коледа!</b>";
-  else if (d(ny) > 0) txt = `🎆 До Нова година: <b>${d(ny)}</b> ${d(ny) === 1 ? "ден" : "дни"}`;
-  if (txt) $("cd").innerHTML = txt; else $("cd").remove(); }
+/* брояч до следващия празник (цяла година) */
+{ const y = today.getFullYear(), d = t => Math.round((t - today) / 864e5);
+  const EASTER = {2027:[5,2],2028:[4,16],2029:[4,8],2030:[4,28]};
+  const H = yy => [[new Date(yy,0,1),"🎆","Нова година"],[new Date(yy,2,1),"🧶","Баба Марта"],[new Date(yy,2,3),"🇧🇬","3 март"],
+    ...(EASTER[yy] ? [[new Date(yy,EASTER[yy][0]-1,EASTER[yy][1]),"🥚","Великден"]] : []),[new Date(yy,4,24),"📚","24 май"],
+    [new Date(yy,8,6),"🎉","Празника на Пловдив"],[new Date(yy,8,22),"🇧🇬","22 септември"],[new Date(yy,11,25),"🎄","Коледа"]];
+  const all = [...H(y), ...H(y+1)].map(([t,e,n]) => ({t,e,n,dd:d(t)})).filter(x => x.dd >= 0).sort((a,b) => a.dd - b.dd);
+  const x = all[0];
+  if (x) $("cd").innerHTML = x.dd === 0 ? `${x.e} <b>Честит${x.n === "Коледа" ? "а" : ""} ${esc(x.n)}!</b>` : `${x.e} До ${esc(x.n)}: <b>${x.dd}</b> ${x.dd === 1 ? "ден" : "дни"}`;
+  else $("cd").remove(); }
 
+/* времето днес (Open-Meteo; в превюто на Claude е блокирано и просто не се показва) */
+{ const W = {0:"☀️ ясно",1:"🌤️ предимно ясно",2:"⛅ разкъсана облачност",3:"☁️ облачно",45:"🌫️ мъгла",48:"🌫️ мъгла",51:"🌦️ ръми",53:"🌦️ ръми",55:"🌦️ ръми",61:"🌧️ дъжд",63:"🌧️ дъжд",65:"🌧️ силен дъжд",71:"🌨️ сняг",73:"🌨️ сняг",75:"❄️ силен сняг",80:"🌦️ превалявания",81:"🌧️ превалявания",82:"⛈️ порой",95:"⛈️ гръмотевици",96:"⛈️ гръмотевици",99:"⛈️ гръмотевици"};
+  try { fetch("https://api.open-meteo.com/v1/forecast?latitude=42.1354&longitude=24.7453&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FSofia&forecast_days=1")
+    .then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.current || !$("cd")) return;
+      const el = document.createElement("p"); el.className = "cd"; el.id = "wx";
+      el.innerHTML = `${W[j.current.weather_code] || "🌡️"} · <b>${Math.round(j.current.temperature_2m)}°C</b> сега · ${Math.round(j.daily.temperature_2m_min[0])}° / ${Math.round(j.daily.temperature_2m_max[0])}° днес`;
+      $("cd").after(el); }).catch(() => {}); } catch (e) {} }
 
 /* броячи в началото */
 { const t0 = new Date(today); t0.setHours(0,0,0,0);
@@ -2104,6 +2118,7 @@ route();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>(()=>{const base="Пловдив Днес";const set=()=>setTimeout(()=>{const r=document.getElementById("reader");let h=null;if(r&&r.classList.contains("on"))h=document.querySelector("#rBody h1, #rBody h2");else{const v=document.querySelector("[data-view].on");if(v&&v.dataset.view!=="home")h=v.querySelector("h2")}const t=h?h.textContent.replace(/\s+/g," ").trim().slice(0,70):"";document.title=t?t+" — "+base:base},60);addEventListener("hashchange",set);addEventListener("load",set)})();</script>
+<script>(()=>{const b=document.getElementById("walkPrint");if(b)b.addEventListener("click",()=>{try{window.print()}catch(e){}setTimeout(()=>{const n=document.getElementById("walkPrintN");if(n)n.textContent="Ако не се отвори прозорец за печат, използвайте „Печат“ от менюто на браузъра."},800)})})();</script>
 <button type="button" id="toTop" aria-label="Към началото на страницата" hidden>↑</button>
 <style>#toTop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;width:48px;height:48px;border:0;border-radius:50%;background:var(--terra);color:#fff;font-size:22px;font-weight:700;box-shadow:0 6px 18px #0004;cursor:pointer}</style>
 <script>(()=>{const b=document.getElementById("toTop");if(!b)return;const f=()=>{b.hidden=scrollY<900||document.body.style.overflow==="hidden"};addEventListener("scroll",f,{passive:true});addEventListener("hashchange",()=>setTimeout(f,50));b.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}))})();</script>
