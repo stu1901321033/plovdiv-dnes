@@ -370,3 +370,5 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 - 18 Dec 18:10 – Events page: strip of 10 clickable day squares (днес, утре, weekday, date, count) above search; tap = events of that day, tap again = back; syncs with calendar and category filter (#evDays, drawDays).
 
 - 18 Dec 21:45 – Coords for 8 more places (Филипопол, Dwell, Адата~, ICE PARK~, Марково тепе мол, Kamenitza Pool & Gym, Св. Петка Стара~, ВСИ). Still no pin: Mental Gap (no Google venue), Snack Specialty Coffee (no central branch on Google).
+
+- 18 Dec 21:50 – OWNER re-enabled scheduled rounds (21:36; trigger 'Plovdiv site round', every ~3 min via send_later). News added: Рибница park tree reassessment (podtepeto). Ideas queue: Марица forum 18 Dec outcome, free Синя зона по празниците (plovdiv.bg), онколекарства case follow-up (neutral, no names), refresh events; photos for no-photo places; Mental Gap / Snack coords; check live map.
