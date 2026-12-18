@@ -1344,7 +1344,7 @@ const blueNear = ll => { let best = null; PARK.lines.forEach(s => s.l.forEach(li
 const lotsNear = (ll, n) => PARK.lots.map(x => ({x, d: dist(ll, [x.lat, x.lon]) * 1000})).sort((a, b) => a.d - b.d).slice(0, n);
 const lotTxt = x => esc(x.name || "Паркинг") + (x.fee === "no" ? " — безплатен" : x.fee === "yes" ? " — платен" : "") + (x.cap ? " · " + x.cap + " места" : "");
 const nm = s => String(s).replace(/^(ул\.|бул\.|пл\.)\s*/, "").replace(/[„“"]/g, "");
-function parkBlock(p) { const ll = (typeof COORDS !== "undefined" && COORDS[p.n]) ? COORDS[p.n].slice(0, 2) : null; if (!ll || !PARK.lines.length) return "";
+function parkBlock(p) { const box = (c, ic, ttl, body) => `<div class="t" style="--c:${c}"><span>${ic}</span><div><b>${ttl}</b>${body}</div></div>`; const ll = (typeof COORDS !== "undefined" && COORDS[p.n]) ? COORDS[p.n].slice(0, 2) : null; if (!ll || !PARK.lines.length) return "";
   const b = blueNear(ll), lots = lotsNear(ll, 3), onBlue = b && b.d < 60;
   return box("#1e6fe0", "🅿️", "Къде да паркирам", `<div class="pkb">${b ? `<p>${onBlue ? "🔵 Улица в платената <b>Синя зона</b> е на ~" + Math.max(10, Math.round(b.d / 10) * 10) + " м: " + esc(nm(b.n)) + "." : "Най-близката улица от Синята зона е " + esc(nm(b.n)) + " (~" + Math.round(b.d / 10) * 10 + " м)."} Платено ${PARK.info.hours}.</p>` : ""}${lots.length ? `<p>Най-близки паркинги:</p><ul>${lots.map(({x, d}) => `<li>${lotTxt(x)} · ~${Math.round(d / 10) * 10} м</li>`).join("")}</ul>` : ""}<p><small>Ориентировъчно — следвайте пътните знаци. Данни: ОбС Пловдив, © OpenStreetMap.</small></p></div>`); }
 let parkOn = false, parkLayer = null, parkMk = null;
