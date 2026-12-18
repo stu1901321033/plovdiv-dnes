@@ -187,6 +187,10 @@ Do ONE item per round, alongside content work. Similar, not identical. Keep our 
 - VENUES table in the code: verified addresses (17 Dec) — Куклен театър ул. „Христо Г. Данов“ 14; Драматичен театър ул. „Княз Александър I“ 38 (dtp.bg); Дом на културата „Борис Христов“ ул. „Гладстон“ 15 (domborishristov.com). Recheck yearly.
 - TODO: verified ticket prices; addresses for Bee Bop, Rock Bar Download, Епископска базилика, Градска художествена галерия.
 
+## SCORE RULES (owner)
+- ~4/5 → 6–8 orange→green; ~3/5 → 4–5 orange→red; ≤2 red „не препоръчваме“ with reasons.
+- 10/10 only with proven:true (many reviews, near-zero complaints). Perfect score but few reviews → few:true → shown 9,0* with note. Otherwise cap 9,4.
+
 ## Place pages (OWNER: VERY IMPORTANT, 17 Dec 20:14) – fill ALL places, a few per round
 - Every place opens its own page (#p…). Fields: more (longer description), addr, url, price (only verified, in EUR), like[] (what visitors praise), meh[] (common complaints), tip ("наш съвет"), src[] (where we read it).
 - Visitor opinions: SUMMARISE in our own words from public reviews (Tripadvisor, Wanderlog, Foursquare, In Your Pocket, blogs). Never copy review text; never invent opinions. If no reviews found, leave like/meh out.
@@ -304,3 +308,6 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 - 18 Dec 08:36 – Home hero: 4 clickable stat counters (news today, events this week, places, map) with count-up animation (respects reduced motion).
 - 18 Dec 08:42 – New page #suggest „Предложи място/събитие“: place/event/fix tabs, builds copy-ready text (no login, nothing sent), publishing policy note; linked from ☰ menu (Живот в Пловдив) and footer. GitHub synced 08:37.
 - 18 Dec 08:50 – OWNER REQUEST: Map ranks „⭐ Най-добри наблизо“ (default) = score/(1+(km/1.5)^1.3); unscored=6, few-review scores shrunk toward 7 (field few:true, Bar The Post), <4 excluded; toggle „📍 Най-близо“. Live tracking via watchPosition (⏹ stop button, re-ranks every 4 s while walking, stops when leaving #map). Pins sized by score, top-3 gold ring + 🏆, popups show score and distance; list shows category, metres, walk minutes.
+- 18 Dec 08:46 – Event: Candlelight „Коледна класика“, Военен клуб, 19 Dec 21:00, from €45 (Fever).
+- 18 Dec 08:50b – few-review scores: card badge gets *, place page notes „на база малко отзиви“. No court news yet.
+- 18 Dec 08:55 – OWNER RULE (08:50): 10/10 only for proven-perfect places (field proven:true: many reviews, ~no complaints). Perfect score from few reviews → 9,0* (few:true). All other scores capped at 9,4. Central function scOf(p) used for badges, place pages, map ranking and sorting. Currently no place has proven:true (the four former 10s had complaints in their summaries). Applied to our non-Google sources (Google numbers are still not copied).
