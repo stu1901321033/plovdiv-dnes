@@ -343,3 +343,4 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 
 - 18 Dec 12:08 – Photo helper A finished. Already merged: Имарет (+gallery), Ламартин, Дондукова, Колодрума. SKIP (no free Commons photo): Държавна опера, Параклис „Св. Никола“. UNFINISHED: Св. Петка (Стара) – Commons category "St. Petka Stara church (Plovdiv)", CC BY-SA 4.0 by Gitanes232 (Plovdiv-2020-08-StSvPetka01…14); candidates 09 or 13 (landscape) or 01 (portrait, full view); 06 is a doorway detail (not usable). Wikimedia rate-limits thumbnails (429); one file per browser call.
 - 18 Dec 12:15 – Helper D: +7 gallery photos (Природонаучен ×2, Детска железница ×2, Градска галерия, Авиомузей Крумово ×2). No new main photos found for 'need' places.
+- 18 Dec 12:18 – Places list: no-photo places now get a gradient + category-emoji card (.th.ph) instead of nothing (owner OK'd; no Google photos).
