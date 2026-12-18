@@ -210,9 +210,11 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 - EVENTS: find and add upcoming Plovdiv events (concerts, theatre, exhibitions, kids, Christmas/New Year programme, sport matches) for the next 2–4 weeks with verified date/time/place; free/price only if stated.
 - PLACES: add new places (popular restaurants, cafés, bars, shops, gyms, kids places, hidden gems) with full data (d, more, addr, url, hrs, like, meh, tip, score from non-Google sites, src) via /home/claude/work/newplaces*.json → tools/addplaces.py; add coordinates to work/coords_extra.json when found via search.
 - UI/renovation: visual QA at 420px and fix; small features (e.g. save favourites in localStorage, share button, "Днес в Пловдив" summary card, dark-mode polish, faster loading).
+- FROM THE BOURBS (re-read 18 Dec via WebFetch; live site still unreachable in the browser): new categories to consider — 🔧 Услуги (ВиК техник, ключар, ветеринар…), 🐾 Домашни любимци, 🏫 Училища/детски градини, ⛪ Храмове, 🍼 Ясли/детски центрове, 🚚 Храна на колела; hero stat counters (събития тази седмица / места / новини днес); "Featured stories" = our own investigations from public records ("Разследвания"); a "Предложи място/събитие" page (no login, mailto/copy text only); 'new to the area' block. NO newsletter (owner rule).
 - CONTENT: guides/explainers (original), new quiz/fact items from verified content, update stale info (closed places, past events).
 
 ## Change log
+- 18 Dec 08:28 – Event: Candlelight Vivaldi at Военен клуб, 24 Jan–14 Feb, from 30 € (Fever). Bourbs ideas added to IDLE menu.
 - 18 Dec 08:23 – Favourites: "🤍 Добави в любими" on place pages (localStorage, this browser only) + "❤️ Любими (N)" filter chip in places.
 - 18 Dec 08:20 – Owner back: 3-minute rounds again; idle rounds use the IDLE-ROUND MENU.
 - 18 Dec 07:56 – Map: 68 places/venues with coordinates (45 exact, 23 approx — popup says "приблизително"). 21 missing (Айлякрия, Torro Grande, Св. Марина, Le Petit Paris, Пълдин, Филипопол, Алафрангите, Даяна 3, Pizza Lab, Happy, Green Library, Family Coffee, Dealicious, Dwell, Адата, ICE PARK, Марково тепе мол, Kamenitza Pool, ВСИ, мостът Гладстон, стълбите Каменица) — geocode later (Nominatim blocked; browser needs owner). Check: Гребна база point, Крумово museum point, Исторически музей building.
