@@ -207,6 +207,7 @@ ROADMAP (in this order, a piece per round, test each with a headless screenshot)
 5. Then normal rounds: news (primary sources), events, more place text, scores.
 
 ## Change log
+- 18 Dec 07:56 – Map: 68 places/venues with coordinates (45 exact, 23 approx — popup says "приблизително"). 21 missing (Айлякрия, Torro Grande, Св. Марина, Le Petit Paris, Пълдин, Филипопол, Алафрангите, Даяна 3, Pizza Lab, Happy, Green Library, Family Coffee, Dealicious, Dwell, Адата, ICE PARK, Марково тепе мол, Kamenitza Pool, ВСИ, мостът Гладстон, стълбите Каменица) — geocode later (Nominatim blocked; browser needs owner). Check: Гребна база point, Крумово museum point, Исторически музей building.
 - 18 Dec 07:53 – Map: first 29 places with coordinates (coords helper resumed, search-first fetching). Pins live on the GitHub site. No court decision news yet.
 - 18 Dec 07:43 – News: EVN 540 km grid / 108 substations / Топлофикация figures.
 - 18 Dec 07:40 – News: first smart bus stops (Тунела, ~300 planned); water leaking from parking in Кючук Париж 2+ months (follow ВиК reaction). Leads: 540 km new power grid (podtepeto 17 Dec 15:49).
