@@ -329,6 +329,7 @@ a.ev{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
 .tagf{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px}.tagf button{flex:none;font:inherit;font-size:13px;font-weight:700;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.tagf button[aria-pressed=true]{background:var(--terra);color:#fff;border-color:var(--terra)}
 .soon{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:#7a5cc722;color:#5b3fb0;margin:4px 6px 0 0}.soon.live{background:#d6453d22;color:#b23a32}
 .opn{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;margin-right:4px}.opn.y{background:#2e9e6b22;color:#1f7a50}.opn.n{background:#d6453d22;color:#b23a32}
+.favb{float:right;font:inherit;font-size:14px;font-weight:800;min-height:40px;padding:0 14px;border-radius:99px;border:2px solid #d6453d;background:var(--card);color:#d6453d;cursor:pointer;margin:2px 0 8px 8px}.favb[aria-pressed=true]{background:#d6453d;color:#fff}
 .scr{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;margin:0 0 18px;background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 22%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--c1) 45%,var(--line))}.scr .sv{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--c1);color:#fff}.scr .sv b{font-family:Unbounded,sans-serif;font-size:24px;line-height:1}.scr .sv small{font-size:12px;opacity:.85}.scr .sb{flex:1;display:grid;gap:6px}.scr .sb span{font-weight:700}.scr .sb i{display:block;height:12px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}.scr .sb em{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c2))}.scr .sb small{font-size:12px;color:var(--soft)}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 18px;padding-bottom:4px}.gal figure{flex:0 0 78%;margin:0;scroll-snap-align:start;border-radius:14px;overflow:hidden;background:var(--card)}.gal img{display:block;width:100%;height:190px;object-fit:cover}.gal figcaption{font-size:11px;color:var(--soft);padding:4px 8px}
 .phot{margin:0 0 16px;border-radius:18px;overflow:hidden;background:var(--card)}.phot img{display:block;width:100%;max-height:420px;object-fit:cover}.phot figcaption{font-size:12px;color:var(--soft);padding:6px 10px}
@@ -1006,7 +1007,7 @@ const plPage = p => {
   const box = (c, ic, ttl, body) => `<div class="t" style="--c:${c}"><span>${ic}</span><div><b>${ttl}</b>${body}</div></div>`;
   return `${p.img ? `<figure class="phot"><img src="${esc(p.img)}" alt="${esc(p.n)}" loading="eager">${p.credit ? `<figcaption>📷 ${esc(p.credit)}</figcaption>` : ""}</figure>` : `<div class="banner" style="background:linear-gradient(135deg,${PL_COL[p.c] || "#b4472a,#e9a63b"})"><span class="a-bob" style="filter:drop-shadow(0 4px 10px #0004)">${CAT_EMOJI[p.c] || "📍"}</span><i></i><i></i></div>`}
   <span class="k k-city">${CAT_EMOJI[p.c] || ""} ${esc(p.c)}</span> <span class="note">${esc(p.h)}</span>
-  <h1>${esc(p.n)}</h1>${tagsOf(p).length ? `<div class="ftg big">${tagsOf(p).map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}${p.closed ? '<p class="lede" style="color:var(--terra)">⚠️ По наши данни мястото може вече да е затворено — проверете преди да отидете.</p>' : ""}${!p.closed && p.status ? '<p class="lede" style="color:var(--terra)">⏸️ Според някои сайтове мястото е временно затворено — обадете се, преди да отидете.</p>' : ""}<p class="lede">${esc(p.d)}</p>
+  <button type="button" class="favb" data-fav="${p.id}" aria-pressed="${favs.has(p.id)}">${favs.has(p.id) ? "❤️ В любими" : "🤍 Добави в любими"}</button><h1>${esc(p.n)}</h1>${tagsOf(p).length ? `<div class="ftg big">${tagsOf(p).map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}${p.closed ? '<p class="lede" style="color:var(--terra)">⚠️ По наши данни мястото може вече да е затворено — проверете преди да отидете.</p>' : ""}${!p.closed && p.status ? '<p class="lede" style="color:var(--terra)">⏸️ Според някои сайтове мястото е временно затворено — обадете се, преди да отидете.</p>' : ""}<p class="lede">${esc(p.d)}</p>
   ${p.gallery && p.gallery.length ? `<div class="gal">${p.gallery.map(g => `<figure><img src="${esc(g.img)}" alt="${esc(p.n)}" loading="lazy"><figcaption>📷 ${esc(g.credit || "")}</figcaption></figure>`).join("")}</div>` : ""}
   ${p.score ? (() => { const x = sc10(p.score), c = scCol(x); return `<div class="scr" style="--c1:${c[0]};--c2:${c[1]}"><div class="sv"><b>${fmt1(x)}</b><small>/10</small></div><div class="sb"><span>${scTxt(x)} · оценка от публичните отзиви</span><i><em style="width:${x * 10}%"></em></i><small>${p.scoreSrc ? "По данни от " + p.scoreSrc.map(y => esc(y)).join(", ") : ""}</small></div></div>${x < 4 ? `<div class="t" style="--c:#b3261e;margin-bottom:16px"><span>⛔</span><div><b>Защо не го препоръчваме</b>${(p.meh || ["Оценките на посетителите са много ниски."]).map(y => `<p>• ${esc(y)}</p>`).join("")}</div></div>` : ""}`; })() : ""}
   ${p.say ? `<p class="bd">💬 <b>Какво казват хората:</b> ${esc(p.say)}</p>` : ""}
@@ -1135,6 +1136,8 @@ const route = () => {
   $("hb").classList.toggle("off", v !== "home");
 };
 addEventListener("hashchange", () => { moved = true; route(); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-fav]"); if (!b) return; toggleFav(b.dataset.fav); const on = favs.has(b.dataset.fav);
+  b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "❤️ В любими" : "🤍 Добави в любими"; drawTagF(); draw(); });
 
 /* карта — Leaflet + OpenStreetMap; в Claude плочките и местоположението са блокирани, тогава показваме бележка */
 const PUBLIC_URL = "https://stu1901321033.github.io/plovdiv-dnes/";
@@ -1262,6 +1265,11 @@ const TAG_RULES = [
 const tagsOf = p => { if (p._tags) return p._tags; const t = [p.d, ...(p.more || []), ...(p.like || []), p.tip || "", p.say || ""].join(" ").toLowerCase();
   return p._tags = [...(p.tags || []), ...TAG_RULES.filter(([n, re]) => re.test(t) && !(n.includes("Разходка") && /Ресторанти|Кафенета/.test(p.c))).map(([n]) => n)].filter((x, i, a) => a.indexOf(x) === i).slice(0, 6); };
 let tagF = "";
+/* любими места — пазят се само в този браузър */
+const FAVK = "pd-fav";
+const favs = (() => { try { return new Set(JSON.parse(localStorage.getItem(FAVK) || "[]")); } catch (e) { return new Set(); } })();
+const saveFav = () => { try { localStorage.setItem(FAVK, JSON.stringify([...favs])); } catch (e) {} };
+const toggleFav = id => { favs.has(id) ? favs.delete(id) : favs.add(id); saveFav(); };
 /* „Отворено сега“ — само за прости ежедневни часове като „Всеки ден 9:00–23:00“ */
 const openNow = p => { const m = (p.hrs || "").trim().match(/^всеки ден,?\s*(\d{1,2})[:.](\d{2})\s*[–—-]\s*(\d{1,2})[:.](\d{2})\s*(ч\.?)?$/i); if (!m) return null;
   const n = new Date(), cur = n.getHours() * 60 + n.getMinutes(), a = +m[1] * 60 + +m[2]; let b = +m[3] * 60 + +m[4]; if (b <= a) b += 1440;
@@ -1276,7 +1284,7 @@ const drawCats = () => $("cats").innerHTML = ["", ...CATS].map(c =>
   `<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${c ? (CAT_EMOJI[c] || "") + " " + esc(c) : "Всички"}</button>`).join("");
 const draw = () => {
   const q = $("q").value.trim().toLowerCase(), h = $("hood").value;
-  const list = PLACES.filter(p => (!cat || p.c === cat) && (!h || p.h === h) && (!tagF || tagsOf(p).includes(tagF)) &&
+  const list = PLACES.filter(p => (!cat || p.c === cat) && (!h || p.h === h) && (!tagF || (tagF === "♥" ? favs.has(p.id) : tagsOf(p).includes(tagF))) &&
     (!q || (p.n + " " + p.d + " " + p.c + " " + p.h).toLowerCase().includes(q)))
     .sort((a,b) => { const m = $("psort").value;
       if (m === "score") return (b.score || 0) - (a.score || 0);
@@ -1294,8 +1302,8 @@ $("cats").addEventListener("click", e => { const b = e.target.closest("button");
 $("q").addEventListener("input", draw);
 $("hood").addEventListener("change", draw);
 $("psort").addEventListener("change", draw);
-const drawTagF = () => { const all = TAG_RULES.map(([n]) => n).filter(n => PLACES.some(p => tagsOf(p).includes(n)));
-  $("tagF").innerHTML = all.map(n => `<button type="button" data-t="${esc(n)}" aria-pressed="${n === tagF}">${esc(n)}</button>`).join(""); };
+const drawTagF = () => { const all = [...(favs.size ? ["♥"] : []), ...TAG_RULES.map(([n]) => n).filter(n => PLACES.some(p => tagsOf(p).includes(n)))];
+  $("tagF").innerHTML = all.map(n => `<button type="button" data-t="${esc(n)}" aria-pressed="${n === tagF}">${n === "♥" ? `❤️ Любими (${favs.size})` : esc(n)}</button>`).join(""); };
 $("tagF").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tagF = tagF === b.dataset.t ? "" : b.dataset.t; drawTagF(); draw(); });
 drawCats(); drawTagF(); draw();
 
