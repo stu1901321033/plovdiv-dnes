@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Пловдив Днес</title>
-<meta name="claude:search" content="A Bulgarian-language local guide to Plovdiv with seasonal decorations (falling snow in winter), an emoji category grid, a daily fun fact, daily news (roads, city, politics, TV and sport), upcoming events, places to eat and drink, sights, museums, parks, things for kids and sport. Visitors filter places by category and neighbourhood, search by name, open places in Google Maps, and use a city map, a useful-contacts page, a transport and driving guide and a local history calendar. Warm terracotta design with an illustrated skyline of hills, a Roman theatre and Old Town houses. Similar to a city guide or community directory.">
+<meta name="claude:search" content="A Bulgarian-language local guide to Plovdiv with seasonal decorations (falling snow in winter), an emoji category grid, a daily fun fact, daily news (roads, city, politics, TV and sport), upcoming events, places to eat and drink, sights, museums, parks, things for kids and sport. Visitors filter places by category and neighbourhood, search by name, open places in Google Maps, and use a city map, a useful-contacts page, a transport and driving guide, a free-things list, a "what to do today" random picker, near-me sorting and a local history calendar. Warm terracotta design with an illustrated skyline of hills, a Roman theatre and Old Town houses. Similar to a city guide or community directory.">
 <meta name="description" content="Пловдив Днес — местен сайт за Пловдив: новини, събития, места за хапване и разходка, карта с паркиране, гайдове и полезни телефони.">
 <meta name="theme-color" content="#b4472a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -61,6 +61,8 @@ button,select,input{font:inherit;font-size:16px}:focus-visible{outline:3px solid
 </style>
 <style>.newb{display:inline-block;padding:1px 7px;border-radius:999px;background:#2e9e6b;color:#fff;font-size:11px;font-weight:700;letter-spacing:.3px;vertical-align:1px}
 @media print{.noprint,header,#toTop,#hb,.sback,nav,#drawer,.lights,#reader .rb>.wrap>button{display:none!important}[data-view]:not(.on){display:none!important}body{background:#fff!important;color:#000!important}a{text-decoration:none}}</style>
+<style>.pdist{align-self:flex-start;font-size:13px;font-weight:800;color:#fff;background:#1e3b3f;border-radius:99px;padding:2px 10px;margin-bottom:4px}</style>
+<style>#wtdBtn{width:100%;margin:4px 0 6px;padding:14px;border:0;border-radius:18px;background:linear-gradient(135deg,#26a69a,#1e3b3f);color:#fff;font-weight:800;font-size:17px;cursor:pointer}#wtdOut .row{display:flex;gap:10px;align-items:center;padding:10px 12px;margin:6px 0;border-radius:14px;background:var(--card);text-decoration:none;color:inherit;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}#wtdOut .row small{display:block;color:var(--soft);font-size:13px}#wtdOut .row span{font-size:24px}</style>
 </head>
 <body>
 
@@ -128,7 +130,7 @@ header nav a:hover{background:var(--terra2)}
     <details open><summary>📰 Новини</summary><a href="#news">Всички новини</a><a href="#city">🏙️ Пловдив</a><a href="#roads">🚗 Пътища и транспорт</a><a href="#orig">💡 Наши анализи</a><a href="#pol">🇧🇬 България</a><a href="#sport">⚽ Спорт</a><a href="#show">📺 Шоу и ТВ</a></details>
     <details><summary>📅 Какво да правим</summary><a href="#events">🎉 Събития</a><a href="#map">🗺️ Карта</a><a href="#sights">🏛️ Какво да видим</a><a href="#museums">🖼️ Музеи</a><a href="#parks">🌳 Паркове</a><a href="#kids">🧸 За деца</a><a href="#fitness">🏋️ Спорт и фитнес</a></details>
     <details><summary>🍔 Храна и пазаруване</summary><a href="#restaurants">🍽️ Ресторанти</a><a href="#cafes">☕ Кафенета и барове</a><a href="#shopping">🛍️ Пазаруване</a></details>
-    <details><summary>🏠 Живот в Пловдив</summary><a href="#guide">👋 За новодошли</a><a href="#faq">❓ Въпроси</a><a href="#walks">🚶 Маршрути</a><a href="#useful">📞 Полезно</a><a href="#transport">🚌 Транспорт</a><a href="#suggest">💡 Предложи място/събитие</a></details>
+    <details><summary>🏠 Живот в Пловдив</summary><a href="#guide">👋 За новодошли</a><a href="#faq">❓ Въпроси</a><a href="#walks">🚶 Маршрути</a><a href="#useful">📞 Полезно</a><a href="#transport">🚌 Транспорт</a><a href="#free">🆓 Безплатно</a><a href="#suggest">💡 Предложи място/събитие</a></details>
     <div class="hoods"><b>ТВОЯТ КВАРТАЛ</b><div id="hoodChips"></div></div>
     <p class="about">„Пловдив Днес“ е независим гид за града — новини, събития и места, написани ясно и без реклами.</p>
   </div>
@@ -261,6 +263,7 @@ header+.lights+#drawer+section .hero,.hero{margin-top:0}
   <div id="week"></div>
   <div id="top"></div>
   <div id="hist"></div>
+  <div id="wtd"><button type="button" id="wtdBtn">🎲 Какво да правя днес?</button><div id="wtdOut" aria-live="polite"></div></div>
 <style>
 #hist .hc{display:flex;gap:14px;align-items:center;margin:14px 0;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,#8e5a2b,#c7883d);color:#fff}
 #hist .hd{flex:none;width:64px;text-align:center;border-radius:14px;background:#ffffff26;padding:6px 0}
@@ -388,7 +391,7 @@ a.pl{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
     <div class="bar">
       <input id="q" type="search" placeholder="Търсене, напр. музей, кафе, Капана" aria-label="Търсене на място">
       <select id="hood" aria-label="Квартал"><option value="">Всички квартали</option></select>
-      <select id="psort" aria-label="Подреждане"><option value="">⭐ Препоръчани</option><option value="score">🏆 Най-висока оценка</option><option value="pop">🔥 Най-популярни (отзиви)</option><option value="cheap">💶 Цена: ниска → висока</option><option value="dear">💎 Цена: висока → ниска</option><option value="photo">📷 Със снимка първо</option><option value="name">🔤 По име А → Я</option><option value="nameD">🔤 По име Я → А</option></select>
+      <select id="psort" aria-label="Подреждане"><option value="">⭐ Препоръчани</option><option value="near">📍 Най-близо до мен</option><option value="score">🏆 Най-висока оценка</option><option value="pop">🔥 Най-популярни (отзиви)</option><option value="cheap">💶 Цена: ниска → висока</option><option value="dear">💎 Цена: висока → ниска</option><option value="photo">📷 Със снимка първо</option><option value="name">🔤 По име А → Я</option><option value="nameD">🔤 По име Я → А</option></select>
       <select id="fMoney" aria-label="Цена"><option value="">💶 Всяка цена</option><option value="0">🆓 Безплатно</option><option value="1">€ Евтино</option><option value="2">€€ Умерено</option><option value="3">€€€ Скъпо</option></select>
       <select id="fRate" aria-label="Минимална оценка"><option value="">⭐ Всяка оценка</option><option value="4.5">⭐ 4,5 и нагоре</option><option value="4">⭐ 4 и нагоре</option><option value="3.5">⭐ 3,5 и нагоре</option></select>
       <select id="fPop" aria-label="Популярност"><option value="">🔥 Всякаква популярност</option><option value="1000">🔥 Много популярни (1000+ отзива)</option><option value="200">👍 Познати (200+ отзива)</option><option value="30">🌱 Поне 30 отзива</option></select>
@@ -482,6 +485,15 @@ a.pl{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
     <p class="sugi">Готови подредби на места от сайта — тръгнете от първото и вървете в реда. Времената са ориентировъчни и зависят от темпото ви и от това колко музея влизате.</p>
     <p class="noprint"><button type="button" class="btn" id="walkPrint">🖨️ Принтирай маршрутите</button> <span class="note" id="walkPrintN"></span></p>
     <div id="walkList"></div>
+  </div>
+</section>
+<section id="free" data-view="free">
+  <div class="wrap">
+    <a class="sback" href="#" data-back>← Назад</a>
+    <h2>🆓 Безплатно в Пловдив</h2>
+    <p class="lead">Места и събития без вход. Отбелязваме нещо като безплатно само когато източникът го казва изрично.</p>
+    <h3 style="margin:18px 0 8px">🎉 Безплатни събития</h3><div id="freeEv"></div>
+    <h3 style="margin:22px 0 8px">📍 Места без вход</h3><div id="freePl"></div>
   </div>
 </section>
 <section id="transport" data-view="transport">
@@ -1362,8 +1374,7 @@ const EV_TIPS = {
   run:["Елате поне 30 мин. по-рано за записване и загрявка.","Облечете детето на пластове — сутрин е студено."]};
 const EV_WHO = {fair:"За всички — семейства, деца, приятели, туристи.", ice:"За всички възрасти; има помощни тренажори за малките.", kids:"За деца (най-вече 3–10 г.) и родители.", hall:"За възрастни и по-големи деца.", open:"За всички — събитие на открито.", ny:"За всички, но с малки деца бъдете внимателни в тълпата.", club:"За възрастни.", run:"За деца, с родители."};
 const evPrice = e => { const x = e.t + " " + e.info;
-  if (/вход свободен/i.test(x)) return ["🆓 Вход свободен.", 1];
-  if (/базар|фест/i.test(x)) return ["🆓 Влизането е свободно — плащате само това, което купите.", 1];
+  if (/вход свободен|безплатн/i.test(x)) return ["🆓 Вход свободен.", 1];
   if (/ice park|пързал/i.test(x)) return ["Платено — билет за пързаляне и отделно кънки под наем. Текущата цена проверете на касата на място.", 0];
   if (/крос/i.test(x)) return ["Проверете условията за участие при организатора (Община Пловдив).", 0];
   return ["Не сме потвърдили цената — проверете при организатора или в сайтовете за билети.", 0]; };
@@ -1593,7 +1604,7 @@ const evEmoji = e => { const x = (e.t + " " + e.place + " " + e.info).toLowerCas
   return /пързал|ice/.test(x) ? "⛸️" : /базар|коледа|фест/.test(x) ? "🎄" : /куклен|деца|детск/.test(x) ? "🧸" : /опера|пиано|оркест|концерт|band|бенд/.test(x) ? "🎵" : /театър|драм/.test(x) ? "🎭" : /изложб|галер/.test(x) ? "🖼️" : /нощ|нова година/.test(x) ? "🎆" : /крос|бяган/.test(x) ? "🏃" : "📅"; };
 const evs = EVENTS.filter(e => parse(e.to || e.from) >= today)
   .sort((a,b) => Math.max(parse(a.from), today) - Math.max(parse(b.from), today));
-const isFree = e => /вход свободен|базар|фест/i.test(e.t + " " + e.info);
+const isFree = e => /вход свободен|безплатн/i.test(e.t + " " + e.info);
 const EVF = {
   music:["🎵 Музика", e => evEmoji(e) === "🎵" || /концерт|опера|джаз|рок|музика|оркест|хор/i.test(e.t + e.info)],
   theatre:["🎭 Театър", e => /театър|постановк|спектакъл|мюзикъл|опера|балет/i.test(e.t + e.place + e.info)],
@@ -1718,6 +1729,10 @@ $("hood").insertAdjacentHTML("beforeend", hoods.map(h => `<option>${esc(h)}</opt
 const drawCats = () => $("cats").innerHTML = ["", ...CATS].map(c =>
   `<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${c ? (CAT_EMOJI[c] || "") + " " + esc(c) : "Всички"}</button>`).join("");
 /* цена: от текста за цените, иначе ориентировъчно по категория (0 безплатно, 1 €, 2 €€, 3 €€€) */
+let myPos = null;
+const distOf = p => { const ll = p.ll || llOf(p.n); if (!ll || !myPos) return null; const R = 6371, r = Math.PI / 180, dl = (ll[0] - myPos[0]) * r, dn = (ll[1] - myPos[1]) * r;
+  const h = Math.sin(dl/2)**2 + Math.cos(myPos[0]*r) * Math.cos(ll[0]*r) * Math.sin(dn/2)**2; return 2 * R * Math.asin(Math.sqrt(h)); };
+const kmTxt = d => d == null ? "" : d < 1 ? `${Math.round(d * 1000 / 10) * 10} м` : `${d.toFixed(1).replace(".", ",")} км`;
 const moneyOf = p => { if (p.money != null) return p.money;
   if (p.price) { const s = p.price; const nums = [...s.matchAll(/(\d+(?:[.,]\d+)?)\s*€/g)].map(m => parseFloat(m[1].replace(",", ".")));
     if (!nums.length) return /безплат/i.test(s) ? 0 : null;
@@ -1732,6 +1747,7 @@ const draw = () => {
   const list = PLACES.filter(p => !p.closed && (!cat || p.c === cat) && (fm === "" || moneyOf(p) === +fm) && (!fr || (p.gr || 0) >= fr) && (!fp || (p.gn || 0) >= fp) && (!h || p.h === h) && (!tagF || (tagF === "♥" ? favs.has(p.id) : tagF === "◷" ? openNow(p) === true : tagsOf(p).includes(tagF))) &&
     (!q || (p.n + " " + p.d + " " + p.c + " " + p.h).toLowerCase().includes(q)))
     .sort((a,b) => { const m = $("psort").value;
+      if (m === "near" && myPos) { const x = distOf(a), y = distOf(b); return (x ?? 1e9) - (y ?? 1e9); }
       if (m === "score") return (scOf(b) || 0) - (scOf(a) || 0);
       if (m === "name") return a.n.localeCompare(b.n, "bg");
       if (m === "nameD") return b.n.localeCompare(a.n, "bg");
@@ -1739,7 +1755,7 @@ const draw = () => {
       if (m === "cheap" || m === "dear") { const x = moneyOf(a), y = moneyOf(b); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return m === "cheap" ? x - y || (b.gr||0)-(a.gr||0) : y - x || (b.gr||0)-(a.gr||0); }
       if (m === "photo") return (b.img ? 1 : 0) - (a.img ? 1 : 0) || (scOf(b) || 0) - (scOf(a) || 0);
       return (b.featured?1:0) - (a.featured?1:0) || (b.img ? 1 : 0) - (a.img ? 1 : 0) || (scOf(b) || 0) - (scOf(a) || 0); });
-  $("plList").innerHTML = list.length ? list.map(p => `<a class="pl" href="#${p.id}">${p.img ? `<img class="th" src="${esc(p.img)}" alt="" loading="lazy">` : `<div class="th ph" style="background:linear-gradient(135deg,${PL_COL[p.c] || "#b4472a,#e9a63b"})"><span>${CAT_EMOJI[p.c] || "📍"}</span></div>`}${p.gr ? `<span class="pscore" style="background:${scCol(scOf(p))[0]}">⭐ ${fmtG(p)}/5${fewG(p) ? "*" : ""}</span>` : ""}
+  $("plList").innerHTML = list.length ? list.map(p => `<a class="pl" href="#${p.id}">${p.img ? `<img class="th" src="${esc(p.img)}" alt="" loading="lazy">` : `<div class="th ph" style="background:linear-gradient(135deg,${PL_COL[p.c] || "#b4472a,#e9a63b"})"><span>${CAT_EMOJI[p.c] || "📍"}</span></div>`}${myPos && $("psort").value === "near" && distOf(p) != null ? `<span class="pdist">📍 ${kmTxt(distOf(p))}</span>` : ""}${p.gr ? `<span class="pscore" style="background:${scCol(scOf(p))[0]}">⭐ ${fmtG(p)}/5${fewG(p) ? "*" : ""}</span>` : ""}
     <span class="tag">${CAT_EMOJI[p.c] || ""} ${esc(p.c)} · ${esc(p.h)}${moneyOf(p) != null ? " · " + MONEY_TXT[moneyOf(p)] : ""}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>
     ${tagsOf(p).length ? `<div class="ftg">${tagsOf(p).slice(0, 4).map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
     ${p.hrs ? `<span class="hrs">${openChip(p)} ${esc(p.hrs)}</span>` : ""}
@@ -1751,12 +1767,35 @@ const draw = () => {
 $("cats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c; drawCats(); draw(); });
 $("q").addEventListener("input", draw);
 $("hood").addEventListener("change", draw);
-["psort","fMoney","fRate","fPop"].forEach(i => $(i).addEventListener("change", draw));
+["fMoney","fRate","fPop"].forEach(i => $(i).addEventListener("change", draw));
+$("psort").addEventListener("change", () => { if ($("psort").value !== "near" || myPos) return draw();
+  const fail = () => { $("psort").value = ""; draw(); $("plCount") && ($("plCount").textContent += " · 📍 Не успяхме да вземем местоположението ви (разрешете достъп до локацията)."); };
+  try { navigator.geolocation.getCurrentPosition(g => { myPos = [g.coords.latitude, g.coords.longitude]; draw(); }, fail, {enableHighAccuracy:false, timeout:10000, maximumAge:300000}); } catch (e) { fail(); } });
 $("fReset").addEventListener("click", () => { ["fMoney","fRate","fPop","psort","hood"].forEach(i => $(i).value = ""); $("q").value = ""; cat = ""; tagF = ""; drawCats(); drawTagF(); draw(); });
 const drawTagF = () => { const all = [...(PLACES.some(p => openNow(p) !== null) ? ["◷"] : []), ...(favs.size ? ["♥"] : []), ...TAG_RULES.map(([n]) => n).filter(n => PLACES.some(p => tagsOf(p).includes(n)))];
   $("tagF").innerHTML = all.map(n => `<button type="button" data-t="${esc(n)}" aria-pressed="${n === tagF}">${n === "♥" ? `❤️ Любими (${favs.size})` : n === "◷" ? `🟢 Отворено сега (${PLACES.filter(p => !p.closed && openNow(p) === true).length})` : esc(n)}</button>`).join(""); };
 $("tagF").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tagF = tagF === b.dataset.t ? "" : b.dataset.t; drawTagF(); draw(); });
 drawCats(); drawTagF(); draw();
+
+/* 🆓 безплатно + 🎲 какво да правя днес */
+{ const whenE = e => parse(e.from) < today && e.to ? "до " + full.format(parse(e.to)) : full.format(parse(e.from));
+  const rowE = e => `<a class="row" href="#${e.id}" style="display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed color-mix(in srgb,var(--ink) 15%,transparent);text-decoration:none;color:inherit"><span style="font-size:22px">${evEmoji(e)}</span><span><b>${esc(e.t)}</b><br><small style="color:var(--soft)">${esc(whenE(e))}${e.time ? ", " + esc(e.time) + " ч." : ""} · ${esc(e.place)}</small></span></a>`;
+  const rowP = p => `<a class="row" href="#${p.id}" style="display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed color-mix(in srgb,var(--ink) 15%,transparent);text-decoration:none;color:inherit"><span style="font-size:22px">${CAT_EMOJI[p.c] || "📍"}</span><span><b>${esc(p.n)}</b><br><small style="color:var(--soft)">${esc(p.c)} · ${esc(p.h)}</small></span></a>`;
+  const fe = evs.filter(e => evPrice(e)[1]).slice(0, 40), fp = PLACES.filter(p => !p.closed && moneyOf(p) === 0).sort((a,b) => (b.gr||0) - (a.gr||0));
+  $("freeEv").innerHTML = fe.length ? fe.map(rowE).join("") : '<p class="note">В момента нямаме потвърдени безплатни събития. Вижте <a href="#events">всички събития</a>.</p>';
+  $("freePl").innerHTML = fp.length ? fp.map(rowP).join("") : '<p class="note">Няма места с потвърден свободен вход.</p>';
+  const pick = a => a.length ? a[Math.floor(Math.random() * a.length)] : null;
+  const roll = () => { const wk = new Date(today); wk.setDate(wk.getDate() + 7);
+    const e = pick(evs.filter(x => parse(x.from) <= wk));
+    const good = p => !p.closed && openNow(p) !== false;
+    const eat = pick(PLACES.filter(p => ["Ресторанти","Кафенета и барове"].includes(p.c) && good(p) && (p.gr || 0) >= 4.3));
+    const see = pick(PLACES.filter(p => ["Забележителности","Паркове","Музеи"].includes(p.c) && good(p)));
+    const R = (href, ico, lab, t, sub) => `<a class="row" href="${href}"><span>${ico}</span><div><small>${lab}</small><b>${esc(t)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div></a>`;
+    $("wtdOut").innerHTML = (e ? R("#" + e.id, evEmoji(e), "Събитие", e.t, `${whenE(e)}${e.time ? ", " + e.time + " ч." : ""} · ${e.place}`) : "")
+      + (see ? R("#" + see.id, CAT_EMOJI[see.c] || "📍", "Разходка или забележителност", see.n, see.h) : "")
+      + (eat ? R("#" + eat.id, CAT_EMOJI[eat.c] || "🍽️", "Хапване или кафе", eat.n, `${eat.h}${eat.gr ? " · ⭐ " + fmtG(eat) : ""}`) : "");
+    $("wtdBtn").textContent = "🎲 Друго предложение"; };
+  $("wtdBtn").addEventListener("click", roll); }
 
 /* меню */
 const dr = $("drawer");
