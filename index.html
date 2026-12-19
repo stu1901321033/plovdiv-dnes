@@ -1769,7 +1769,10 @@ $("hoodChips").addEventListener("click", e => { const b = e.target.closest("butt
 $("sForm").addEventListener("submit", e => { e.preventDefault(); const q = $("sq").value.trim(); if (!q) return; openDr(false); doSearch(q); });
 const doSearch = q => {
   const t = q.toLowerCase(), has = x => x.toLowerCase().includes(t);
+  const pages = [...document.querySelectorAll("[data-view]")].filter(v => !["home","news","events","places","search","map"].includes(v.dataset.view) && v.querySelector("h2") && has(v.textContent.replace(/\s+/g, " ")))
+    .map(v => `<article class="ni"><span class="k k-orig">📘 Страница</span><h3><a href="#${v.dataset.view}">${esc(v.querySelector("h2").textContent.trim())}</a></h3></article>`);
   const r = [
+    ...pages,
     ...freshNews.filter(n => has(n.t + " " + n.s + " " + (n.b || []).join(" "))).map(n => `<article class="ni"><span class="k k-${esc(n.k)}">${TOPIC_EMOJI[n.k] || ""} ${esc(NEWS_TOPICS[n.k])}</span><h3><a href="#${n.id}">${esc(n.t)}</a></h3></article>`),
     ...evs.filter(e => has(e.t + " " + e.place + " " + e.info)).map(e => `<article class="ni"><span class="k k-city">${evEmoji(e)} Събитие</span><h3><a href="#${e.id}">${esc(e.t)}</a></h3></article>`),
     ...PLACES.filter(p => has(p.n + " " + p.d + " " + p.c + " " + p.h)).map(p => `<article class="ni"><span class="k k-orig">${CAT_EMOJI[p.c] || ""} ${esc(p.c)}</span><h3><a href="#${p.id}">${esc(p.n)}</a></h3></article>`)
