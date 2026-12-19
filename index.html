@@ -1510,6 +1510,7 @@ const walkMin = d => Math.max(1, Math.round(d * 13));
 const drawNear = () => { const from = meLL || [42.1442, 24.7498], best = nearMode === "best";
   $("nearH").textContent = (best ? "⭐ Най-добрите " : "📍 Най-близо ") + (meLL ? (best ? "около вас" : "до вас") : (best ? "около центъра" : "до центъра"));
   $("nearX").textContent = best ? "Подредени по оценка и разстояние: отлично място на 10 минути пеша изпреварва посредствено място до вас. Местата с „Не препоръчваме“ не се показват тук." + (meLL ? "" : " Натиснете „Къде съм“, за да е спрямо вас.") : (meLL ? "Подредени само по разстояние от вас." : "Подредени по разстояние от пл. „Централен“.");
+  if (!meLL) $("nearX").innerHTML = `<b>ℹ️ Още не знаем къде сте</b> — разстоянията са от центъра (пл. „Стефан Стамболов“). <button type="button" class="btn" data-locme style="margin-top:6px">📍 Покажи какво е до мен</button>`;
   let L0 = mapItems().map(x => [x, dist(from, x.ll)]);
   if (best) { L0 = L0.filter(([x]) => x.c !== "Събития" || mapCat === "Събития").filter(([x]) => x.s == null || x.s >= 4).filter(([, d]) => d < 25);
     L0.sort((a, b) => mapCat === "Събития" ? a[1] - b[1] : nearRank(b[0], b[1]) - nearRank(a[0], a[1])); }
@@ -1517,7 +1518,8 @@ const drawNear = () => { const from = meLL || [42.1442, 24.7498], best = nearMod
   $("nearL").innerHTML = L0.slice(0, 10).map(([x, d], i) => { const sc = x.s != null ? `<span class="nsc" style="background:${scCol(x.s)[0]}">${String(x.g.toFixed(1)).replace(".", ",")}</span>` : "";
     return `<a href="${x.href}" data-det="${x.href.slice(1)}" class="${best && i === 0 && x.s >= 8 ? "top" : ""}"><span style="color:${CAT_COL[x.c] || "#b4472a"}">●</span><span class="nm"><b>${best && i === 0 && x.s >= 8 ? "🏆 " : ""}${esc(x.n)}</b><em>${esc(x.c)} · ${fmtKm(d)}${d < 4 ? " · ~" + walkMin(d) + " мин пеша" : ""}${x.few ? " · малко отзиви" : ""}</em></span>${sc}</a>`; }).join("") || '<div class="empty">Няма места с координати в тази категория.</div>';
   if (lmap) drawPins(); };
-$("nearM").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; nearMode = b.dataset.m; $("nearM").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawNear(); });
+$("nearX").addEventListener("click", e => { if (e.target.closest("[data-locme]")) $("mapMe").click(); });
+$("nearM").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; nearMode = b.dataset.m; if (nearMode === "near" && !meLL) $("mapMe").click(); $("nearM").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawNear(); });
 const drawMapF = () => { const cats = ["", ...CATS, "Събития"];
   $("mapF").innerHTML = cats.map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === mapCat}">${c ? (c === "Събития" ? "🎉" : CAT_EMOJI[c] || "") + " " + esc(c) : "Всички"}</button>`).join(""); };
 const drawPins = () => { if (!lmap) return; mlayer.clearLayers(); const from = meLL || [42.1442, 24.7498];
@@ -1768,6 +1770,7 @@ $("cats").addEventListener("click", e => { const b = e.target.closest("button");
 $("q").addEventListener("input", draw);
 $("hood").addEventListener("change", draw);
 ["fMoney","fRate","fPop"].forEach(i => $(i).addEventListener("change", draw));
+if ($("psort").value === "near") $("psort").value = "";
 $("psort").addEventListener("change", () => { if ($("psort").value !== "near" || myPos) return draw();
   const fail = () => { $("psort").value = ""; draw(); $("plCount") && ($("plCount").textContent += " · 📍 Не успяхме да вземем местоположението ви (разрешете достъп до локацията)."); };
   try { navigator.geolocation.getCurrentPosition(g => { myPos = [g.coords.latitude, g.coords.longitude]; draw(); }, fail, {enableHighAccuracy:false, timeout:10000, maximumAge:300000}); } catch (e) { fail(); } });
