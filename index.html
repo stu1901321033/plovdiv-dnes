@@ -1677,9 +1677,38 @@ const favs = (() => { try { return new Set(JSON.parse(localStorage.getItem(FAVK)
 const saveFav = () => { try { localStorage.setItem(FAVK, JSON.stringify([...favs])); } catch (e) {} };
 const toggleFav = id => { favs.has(id) ? favs.delete(id) : favs.add(id); saveFav(); };
 /* „Отворено сега“ — само за прости ежедневни часове като „Всеки ден 9:00–23:00“ */
-const openNow = p => { const m = (p.hrs || "").trim().match(/^всеки ден,?\s*(\d{1,2})[:.](\d{2})\s*[–—-]\s*(\d{1,2})[:.](\d{2})\s*(ч\.?)?$/i); if (!m) return null;
-  const n = new Date(), cur = n.getHours() * 60 + n.getMinutes(), a = +m[1] * 60 + +m[2]; let b = +m[3] * 60 + +m[4]; if (b <= a) b += 1440;
-  return (cur >= a && cur < b) || (cur + 1440 >= a && cur + 1440 < b); };
+/* работно време → отворено ли е сега (дни, сезони, обедна почивка, след полунощ); null = неясно */
+const parseHrs = (raw, n) => {
+  let s = (raw || "").toLowerCase().replace(/\([^)]*(според|по данни|по in|по wanderlog|по visit)[^)]*\)/g, "").replace(/[—-]/g, "–").trim();
+  if (!s || /събития|шоута|свободен достъп|ресторант:|галерия:/.test(s)) return null;
+  s = s.replace(/;\s*(ноември|зимно)/g, " $1").replace(/\s*и празници/g, "");
+  const mo = n.getMonth() + 1, win = mo >= 11 || mo <= 3;
+  s = s.replace(/ноември–март\s*([\d:.]+–[\d:.]+)\s*,?\s*април–октомври\s*([\d:.]+–[\d:.]+)/, (_, a, b) => win ? a : b);
+  s = s.replace(/зимно\s*([\d:.]+–[\d:.]+)\s*,?\s*лятно\s*([\d:.]+–[\d:.]+)/, (_, a, b) => win ? a : b);
+  const DN = [["нд","нед"],["пн","пон"],["вт"],["ср"],["чт","чет"],["пт","пет"],["сб","съб"]];
+  const dayOf = w => DN.findIndex(a => a.some(x => w.startsWith(x)));
+  const T = t => { const m = t.match(/(\d{1,2})[:.](\d{2})/); return m ? +m[1] * 60 + +m[2] : null; };
+  let brk = null; s = s.replace(/обедна почивка\s*([\d:.]+)–([\d:.]+)/, (_, a, b) => { brk = [T(a), T(b)]; return ""; });
+  const closed = new Set(); s = s.replace(/(понеделник|вторник|неделя)(\s*и\s*(понеделник|вторник))?\s*(почивен( ден)?|затворено)|затворено в (неделя|понеделник)/g, m0 => { m0.split(/\s+/).forEach(w => { const d = dayOf(w); if (d >= 0) closed.add(d); }); return ""; });
+  const sched = Array.from({length: 7}, () => []); let any = false;
+  for (const seg of s.split(";")) {
+    const re = /((?:всеки ден|[а-я]+(?:\s*–\s*[а-я]+)?(?:\s*,\s*[а-я]+)*)?)[\s:,]*((?:\d{1,2}[:.]\d{2}\s*–\s*\d{1,2}[:.]\d{2}(?:\s*и\s*)?)+)/g; let m, lastDays = null;
+    while ((m = re.exec(seg))) {
+      let ds = m[1].trim(), days;
+      if (!ds || ds === "около" || ds === "всеки ден" || /^(около|всеки)/.test(ds)) days = ds && !/всеки|около/.test(ds) ? null : (ds ? [0,1,2,3,4,5,6] : lastDays || [0,1,2,3,4,5,6]);
+      else { days = []; for (const part of ds.split(",")) { const [a, b] = part.split("–").map(x => dayOf(x.trim())); if (a < 0) continue; if (b >= 0) { let i = a; days.push(i); while (i !== b) { i = (i + 1) % 7; days.push(i); } } else days.push(a); } if (!days.length) days = lastDays || [0,1,2,3,4,5,6]; }
+      lastDays = days;
+      for (const r of m[2].split(/\s*и\s*/)) { const [a, b] = r.split("–").map(T); if (a == null || b == null) continue; days.forEach(d => sched[d].push([a, b])); any = true; }
+    }
+  }
+  if (!any) return null;
+  closed.forEach(d => sched[d] = []);
+  const cur = n.getHours() * 60 + n.getMinutes(), d = n.getDay(), pd = (d + 6) % 7;
+  if (brk && brk[0] != null && cur >= brk[0] && cur < brk[1]) return false;
+  const inR = (r, t) => { let [a, b] = r; if (b <= a) b += 1440; return t >= a && t < b; };
+  return sched[d].some(r => inR(r, cur)) || sched[pd].some(r => r[1] <= r[0] && cur < r[1]);
+};
+const openNow = p => parseHrs(p.hrs, new Date());
 const openChip = p => { const o = openNow(p); return o === null ? "" : `<span class="opn ${o ? "y" : "n"}">${o ? "🟢 Отворено сега" : "🔴 Затворено сега"}</span>`; };
 
 /* места */
