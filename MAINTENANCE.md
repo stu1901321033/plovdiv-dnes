@@ -68,4 +68,4 @@
 - Снимки от Wikimedia (лимит 429, опитай по-късно, бавно): Статуята на Мильо, Къща Балабанов, Музей на авиацията Крумово, Парк „Рибница“, Арменска църква „Сурп Кеворк“, Парк „Отдих и култура“ – данните са в пакета от 20.12.
 - Сайтове, които блокират сваляне: Bee Bop Café, Dealicious, Memory Wine & Dine, Kamenitza Microbrewery, СандъкЪ, Римски форум (Марица) – поискай файловете директно.
 - Без снимка (лоши кандидати): Family Coffee, Speed Lounge, Pizza Lab, Даяна 3, Sombrero 2, Mental Gap, Fresh Pasta, Salt & Pepper, Четвъртък пазар, Kamenitza Pool & Gym, Barber & Cat.
-- Kino Arena Марково тепе → Cineland? Провери и преименувай.
+
