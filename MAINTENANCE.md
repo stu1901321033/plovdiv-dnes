@@ -73,3 +73,8 @@
 - Сайтове, които блокират сваляне: Bee Bop Café, Dealicious, Memory Wine & Dine, Kamenitza Microbrewery, СандъкЪ, Римски форум (Марица) – поискай файловете директно.
 - Без снимка (лоши кандидати): Family Coffee, Speed Lounge, Pizza Lab, Даяна 3, Sombrero 2, Mental Gap, Fresh Pasta, Salt & Pepper, Четвъртък пазар, Kamenitza Pool & Gym, Barber & Cat.
 
+
+## От GEMINI.md (21.12.2026)
+- 8 приблизителни пина за проверка: Новет, Капашиков, Kadenas, Watch24, ФЕГ, BUBBU BEAR, Caramello Kids, басейн „Младост“.
+- Без работно време: ФЕГ „Антоан дьо Сент-Екзюпери“, басейн „Младост“ (по график).
+- 20-те нови места са без снимки.
