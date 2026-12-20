@@ -2156,7 +2156,12 @@ const EMO = [
 const M5 = doy % 7; // 0 куиз, 1 памет, 2 вярно/невярно, 3 хвани, 4 емоджи, 5 разбъркани думи, 6 кое е по-старо
 if (M5 === 1) memoryGame(); else if (M5 === 3) catchGame(); else if (M5 === 5) wordGame(); else if (M5 === 6) olderGame(); else { const mode = [0,0,1,1,2][M5];
   const pick = (arr, n) => { const st0 = (Math.floor(doy / 3) * 5) % arr.length; return Array.from({length:Math.min(n, arr.length)}, (_, i) => arr[(st0 + i) % arr.length]); };
-  const items = mode === 0 ? pick(QUIZ, 5) : mode === 1 ? pick(TF, 5).map(([q, v, ex]) => [q, ["✅ Вярно","❌ Невярно"], v ? 0 : 1, ex]) : pick(EMO, 5);
+  const items0 = mode === 0 ? pick(QUIZ, 5) : mode === 1 ? pick(TF, 5).map(([q, v, ex]) => [q, ["✅ Вярно","❌ Невярно"], v ? 0 : 1, ex]) : pick(EMO, 5);
+  /* разбъркване на отговорите (детерминирано за деня — еднакво при презареждане) */
+  let seed = doy * 9301 + 49297; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const items = items0.map(([q, o, c, ex]) => { if (mode === 1) return [q, o, c, ex]; const idx = o.map((_, k) => k);
+    for (let k = idx.length - 1; k > 0; k--) { const r = Math.floor(rnd() * (k + 1)); [idx[k], idx[r]] = [idx[r], idx[k]]; }
+    return [q, idx.map(k => o[k]), idx.indexOf(c), ex]; });
   const title = ["🧠 Куиз на деня","🤔 Вярно или невярно?","🔍 Познай мястото по емоджи"][mode];
   const dk = d => "game-" + d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
   const key = dk(today);
