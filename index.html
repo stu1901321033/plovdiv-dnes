@@ -204,6 +204,7 @@ header+.lights+#drawer+section .hero,.hero{margin-top:0}
 .today a.row b{font-weight:600;line-height:1.35}
 .today a.row span{flex:none;font-size:12px;color:var(--soft)}
 .sh{font-size:22px;margin:4px 0 12px}
+.more9{margin:-10px 0 22px}.more9 summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700}.more9 summary::-webkit-details-marker{display:none}.more9 summary::after{content:"▾"}.more9[open] summary{margin-bottom:10px}.more9[open] summary::after{content:"▴"}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:8px;margin-bottom:22px}
 .cc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 6px;border-radius:16px;text-decoration:none;border:1px solid color-mix(in srgb,var(--c) 60%,var(--line));background:color-mix(in srgb,var(--c) 24%,var(--card));transition:transform .15s;box-shadow:0 2px 0 color-mix(in srgb,var(--c) 70%,transparent)}
 .cc:hover{transform:translateY(-2px)}
@@ -214,11 +215,6 @@ header+.lights+#drawer+section .hero,.hero{margin-top:0}
 .quiz{margin-top:22px;border-radius:18px;padding:18px;background:linear-gradient(135deg,#5c6bc0,#2a9d8f);color:#fff}
 .quiz h3{margin:0 0 4px;font-size:18px}.quiz .qs{font-size:13px;opacity:.85;margin:0 0 12px}
 .quiz .qq{font-size:17px;font-weight:600;margin:0 0 12px}.quiz .qq.emo{font-size:46px;text-align:center;letter-spacing:6px}
-.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.mem button{aspect-ratio:1;border:0;border-radius:12px;background:#ffffff2a;cursor:pointer;font-size:30px;perspective:400px;transition:transform .3s,background .3s}
-.mem button span{opacity:0;transition:opacity .2s}
-.mem button.up{background:#fff;transform:rotateY(180deg)}.mem button.up span{opacity:1;display:inline-block;transform:rotateY(180deg)}
-.mem button.got{background:#3ecf6e;animation:pop .35s}
 .quiz .qph{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;margin:12px 0;background:#ffffff1a}
 .slots{display:flex;gap:6px;justify-content:center;margin:6px 0 14px;flex-wrap:wrap}
 .slots span{width:38px;height:44px;border-radius:10px;background:#ffffff26;border-bottom:3px solid #ffd58a;display:grid;place-items:center;font-size:22px;font-weight:800}
@@ -268,6 +264,7 @@ header+.lights+#drawer+section .hero,.hero{margin-top:0}
 </style>
   <h2 class="sh">Разгледай</h2>
   <div class="cgrid" id="tiles"></div>
+  <details class="more9"><summary>Още категории</summary><div class="cgrid" id="tiles2"></div></details>
   <div class="fact" id="fact"></div>
   <div class="quiz" id="quiz"></div>
 </div>
@@ -292,7 +289,7 @@ header+.lights+#drawer+section .hero,.hero{margin-top:0}
   <div class="wrap">
     <a class="sback" href="#" data-back>← Назад</a>
     <div class="vh" aria-hidden="true"><svg viewBox="0 0 800 160" preserveAspectRatio="xMidYMid slice"><rect width="800" height="160" fill="#1e3b3f"/><g fill="#2c5a5f"><rect x="20" y="70" width="60" height="90"/><rect x="90" y="40" width="50" height="120"/><rect x="150" y="85" width="70" height="75"/><rect x="600" y="60" width="55" height="100"/><rect x="665" y="30" width="45" height="130"/><rect x="720" y="80" width="70" height="80"/></g><g fill="#ffd58a"><rect class="a-twk" x="32" y="85" width="8" height="10"/><rect class="a-twk" x="54" y="105" width="8" height="10"/><rect class="a-twk" x="102" y="55" width="8" height="10"/><rect class="a-twk" x="120" y="80" width="8" height="10"/><rect class="a-twk" x="102" y="110" width="8" height="10"/><rect class="a-twk" x="165" y="100" width="8" height="10"/><rect class="a-twk" x="195" y="125" width="8" height="10"/><rect class="a-twk" x="612" y="75" width="8" height="10"/><rect class="a-twk" x="632" y="100" width="8" height="10"/><rect class="a-twk" x="676" y="45" width="8" height="10"/><rect class="a-twk" x="690" y="80" width="8" height="10"/><rect class="a-twk" x="676" y="120" width="8" height="10"/><rect class="a-twk" x="735" y="95" width="8" height="10"/><rect class="a-twk" x="765" y="120" width="8" height="10"/></g><g transform="translate(300 18)"><rect x="0" y="0" width="200" height="124" rx="14" fill="#f9e6dc"/><rect x="14" y="14" width="78" height="54" rx="6" fill="#b4472a"/><circle cx="53" cy="41" r="12" fill="#e9a63b" class="a-glow"/><g fill="#1e3b3f"><rect x="104" y="16" width="82" height="8" rx="4"/><rect x="104" y="32" width="70" height="8" rx="4"/><rect x="104" y="48" width="78" height="8" rx="4"/><rect x="14" y="80" width="172" height="8" rx="4" opacity=".6"/><rect x="14" y="96" width="150" height="8" rx="4" opacity=".6"/></g></g><g class="a-bob" style="animation-delay:.5s"><circle cx="560" cy="40" r="16" fill="#ff5e5b"/><text x="560" y="47" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">!</text></g><rect x="0" y="146" width="800" height="14" fill="#b4472a"/><g class="a-drive"><rect x="0" y="134" width="40" height="14" rx="5" fill="#e9a63b"/><circle cx="10" cy="150" r="4" fill="#111"/><circle cx="30" cy="150" r="4" fill="#111"/></g></svg></div>
-    <div class="top"><h2 id="nTitle">Новини</h2><span class="note" style="margin:0">Обновено: 17.12.2026</span></div>
+    <div class="top"><h2 id="nTitle">Новини</h2><span class="note" style="margin:0" id="nUpd"></span></div>
     <div class="cats" id="ncats" role="group" aria-label="Теми"></div>
     <div class="nl" id="nList"></div>
   </div>
@@ -1945,7 +1942,8 @@ document.querySelectorAll(".flip").forEach(f => f.addEventListener("click", () =
 /* начална страница */
 $("today").textContent = new Intl.DateTimeFormat("bg-BG",{weekday:"long", day:"numeric", month:"long"}).format(now) + " · новини, събития и места";
 if (freshNews[0] && new Date(freshNews[0].d + "T23:59:59") < today) $("topH").textContent = "📰 Последни новини";
-$("topList").innerHTML = freshNews.slice(0,5).map(n => `<a class="row" href="#${n.id}"><b>${/^\p{Extended_Pictographic}/u.test(n.t) ? "" : (TOPIC_EMOJI[n.k] || "📰") + " "}${esc(n.t)}</b><span>${NEWB(n)}${esc(agoN(n))}</span></a>`).join("");
+if (freshNews[0]) $("nUpd").textContent = "Обновено: " + freshNews[0].d.split("-").reverse().join(".");
+$("topList").innerHTML = freshNews.slice(0, new Date(freshNews[0].d + "T23:59:59") < today ? 3 : 5).map(n => `<a class="row" href="#${n.id}"><b>${/^\p{Extended_Pictographic}/u.test(n.t) ? "" : (TOPIC_EMOJI[n.k] || "📰") + " "}${esc(n.t)}</b><span>${NEWB(n)}${esc(agoN(n))}</span></a>`).join("");
 const cnt = k => freshNews.filter(n => n.k === k).length;
 const pc = c => PLACES.filter(p => !p.closed && p.c === c).length;
 const nextEv = evs[0];
@@ -1970,15 +1968,18 @@ const C = [
   ["map","🗺️","Карта","Всичко около вас","#26a69a"],
   ["useful","📞","Полезно","Телефони и служби","#d9503c"],
 ];
-$("tiles").innerHTML = C.map(([h,e,t,m,c]) => `<a class="cc" href="#${h}" style="--c:${c}"><span class="em">${e}</span><b>${esc(t)}</b><small>${esc(m)}</small></a>`).join("");
+{ const T = ([h,e,t,m,c]) => `<a class="cc" href="#${h}" style="--c:${c}"><span class="em">${e}</span><b>${esc(t)}</b><small>${esc(m)}</small></a>`;
+  const MAIN = ["events","sights","restaurants","cafes","museums","parks","kids","walks","useful"]; /* картата е горе, при броячите */
+  $("tiles").innerHTML = MAIN.map(h => T(C.find(x => x[0] === h))).join("");
+  $("tiles2").innerHTML = C.filter(x => x[0] !== "map" && !MAIN.includes(x[0])).map(T).join(""); }
 
 /* тази седмица */
 $("week").innerHTML = `<div class="wk-h"><h2 class="sh">🎉 Тази седмица</h2><a href="#events">Всички →</a></div><div class="wk">${[...evs.filter(e => parse(e.from) >= today).sort((a, b) => parse(a.from) - parse(b.from) || (a.time || "99").localeCompare(b.time || "99")), ...evs.filter(e => parse(e.from) < today)].slice(0,6).map(e => { const f = parse(e.from), sh = e.to && f <= today ? today : f;
   return `<a class="we" href="#${e.id}"><span class="wd"><b>${sh.getDate()}</b>${esc(MN[sh.getMonth()])}</span><span class="wi">${evEmoji(e)}</span><b class="wt">${esc(e.t)}</b><small>${esc(e.time ? e.time + " ч. · " : "")}${esc(e.place)}</small></a>`; }).join("")}</div>`;
 
-/* Топ места: най-високо оценените места със снимка (сменят се всеки ден) */
-{ const tp = PLACES.filter(p => p.img && p.gr && !p.closed).sort((a,b) => scOf(b) - scOf(a)).slice(0, 10);
-  const sh = tp.length ? Math.floor((today - new Date(today.getFullYear(),0,0)) / 864e5) % tp.length : 0, l = tp.slice(sh).concat(tp.slice(0, sh)).slice(0, 6);
+/* Топ места: по едно на ден от всяка „туристическа“ категория, измежду 5-те най-добри (оценка, претеглена с броя отзиви) */
+{ const w = p => (p.gr * (p.gn || 0) + 4.4 * 300) / ((p.gn || 0) + 300), dn = Math.round(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 864e5);
+  const l = ["Забележителности","Ресторанти","Музеи","Паркове","Кафенета и барове","Храмове"].map((c, i) => { const t = PLACES.filter(p => p.c === c && p.img && p.gr && !p.closed && !p.tclosed).sort((a, b) => w(b) - w(a)).slice(0, 5); return t.length && t[(dn + i) % t.length]; }).filter(Boolean);
   if (l.length) $("top").innerHTML = `<div class="wk-h"><h2 class="sh">⭐ Топ места</h2><a href="#places">Всички →</a></div><div class="wk">${l.map(p => `<a class="tpc" href="#${p.id}"><img src="${esc(p.img)}" alt="" loading="lazy"><span class="pscore" style="background:color-mix(in srgb,${scCol(scOf(p))[0]} 72%,#000)">⭐ ${fmtG(p)}</span><b>${esc(p.n)}</b><small>${CAT_EMOJI[p.c] || ""} ${esc(p.c)}</small></a>`).join("")}</div>`; }
 
 /* 📜 Календар на Пловдив — следващата годишнина (само проверени дати) */
@@ -2190,22 +2191,6 @@ $("fact").innerHTML = `<div class="fs" id="fs">${F3.map(F => `<div class="fc"><s
 const dkey = d => "game-" + d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
 const markPlayed = () => { let st = {}; try { st = JSON.parse(localStorage.getItem("plovdiv-game") || "{}"); const y = new Date(today); y.setDate(y.getDate() - 1);
   if (st.last !== dkey(today)) { st.streak = st.last === dkey(y) ? (st.streak || 0) + 1 : 1; st.last = dkey(today); localStorage.setItem("plovdiv-game", JSON.stringify(st)); } } catch (e) {} return st.streak || 1; };
-const memoryGame = () => {
-  const E = ["🏛️","🎭","⛸️","🦋","🍺","🌳","🎄","🏟️"];
-  const set = Array.from({length:6}, (_, i) => E[(doy + i) % E.length]);
-  let deck = [...set, ...set].map((e, i) => ({e, k: (i * 7 + doy * 3) % 12})).sort((a, b) => a.k - b.k).map(x => x.e);
-  let open = [], found = 0, moves = 0, lock = false;
-  const draw = () => { $("quiz").innerHTML = `<h3>🃏 Памет на деня</h3><p class="qs">Намерете двойките · ходове: <b id="mv">0</b></p><div class="mem">${deck.map((e, i) => `<button type="button" data-i="${i}" aria-label="Карта ${i + 1}"><span>${e}</span></button>`).join("")}</div><p class="qe" aria-live="polite"></p>`; };
-  draw();
-  $("quiz").addEventListener("click", ev => {
-    if (ev.target.closest("[data-again]")) { open = []; found = 0; moves = 0; deck = deck.slice().reverse(); draw(); return; }
-    const b = ev.target.closest(".mem button"); if (!b || lock || b.classList.contains("up")) return;
-    b.classList.add("up"); open.push(b);
-    if (open.length === 2) { moves++; $("mv").textContent = moves; const [x, y] = open;
-      if (deck[x.dataset.i] === deck[y.dataset.i]) { x.classList.add("got"); y.classList.add("got"); open = []; found++;
-        if (found === 6) { const s = markPlayed(); $("quiz").querySelector(".qe").textContent = `🏆 Готово за ${moves} хода!${s > 1 ? " 🔥 серия " + s + " дни" : ""} Утре — нова игра.`; $("quiz").insertAdjacentHTML("beforeend", `<button type="button" class="qn" data-again>Отново</button>`); } }
-      else { lock = true; setTimeout(() => { x.classList.remove("up"); y.classList.remove("up"); open = []; lock = false; }, 750); } }
-  }); };
 const wordGame = () => {
   const W = [["КАПАНА","🎨 творческият квартал"],["МАРИЦА","🌊 реката през града"],["ДЖУМАЯ","🕌 площад и джамия"],["ОДЕОН","🎭 малкият римски театър"],["НЕБЕТ","🏰 ___ тепе"],["ТРАКИЯ","🏢 най-големият квартал"],["ЛАУТА","🌲 горски парк"],["СТАДИОН","🏟️ римски, под главната"]];
   const set = [0,1,2].map(i => W[(doy + i * 3) % W.length]);
@@ -2550,17 +2535,28 @@ const DAY0 = "2026-12-22";
 const POOL0 = "2026-12-22";
 const dayN = d => Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.parse(DAY0 + "T00:00:00Z")) / 864e5);
 const gd = dayN(today) + 7000, slot = m => Math.max(0, Math.floor((gd - 7001 - m) / 7) - Math.floor((dayN(parse(POOL0)) - 1 - m) / 7));
-const M5 = gd % 7; // 0 куиз, 1 памет, 2 вярно/невярно, 3 познай по снимка, 4 емоджи, 5 разбъркани думи, 6 кое е по-старо
-if (M5 === 1) memoryGame(); else if (M5 === 5) wordGame(); else if (M5 === 6) olderGame(); else { const mode = [0,0,1,3,2][M5];
+const M5 = gd % 7; // 0 куиз, 1 кое е по-близо, 2 вярно/невярно, 3 познай по снимка, 4 емоджи, 5 разбъркани думи, 6 кое е по-старо
+if (M5 === 5) wordGame(); else if (M5 === 6) olderGame(); else { const mode = [0,4,1,3,2][M5];
   const pick = (arr, n) => { const st0 = (slot(M5) * 5) % arr.length; return Array.from({length:Math.min(n, arr.length)}, (_, i) => arr[(st0 + i) % arr.length]); };
-  const items0 = mode === 0 ? pick(inSeason(QUIZ), 5) : mode === 1 ? pick(inSeason(TF), 5).map(([q, v, ex]) => [q, ["✅ Вярно","❌ Невярно"], v ? 0 : 1, ex]) : mode === 2 ? pick(inSeason(EMO), 5)
+  /* „Кое е по-близо?“ — смята се от точните координати, без списък с въпроси; всяка седмица други места */
+  const nearQ = () => { const P = PLACES.filter(p => !p.closed && ["Забележителности","Музеи","Храмове","Паркове"].includes(p.c) && COORDS[p.n] && COORDS[p.n][2] === "exact");
+    const D = (a, b) => { const [x, y] = COORDS[a.n], [u, v] = COORDS[b.n]; return Math.hypot((x - u) * 111320, (y - v) * 111320 * Math.cos(x * Math.PI / 180)); };
+    const c0 = PLACES.find(p => p.n === "Джумая джамия") || P[0], L = P.filter(p => D(p, c0) < 5000), nm = p => p.n.split(" — ")[0].replace(/\s*\(.*?\)/g, "").trim(), km = m => m < 950 ? Math.round(m / 50) * 50 + " м" : (m / 1000).toFixed(1).replace(".", ",") + " км";
+    let sd = 4242; const r = () => (sd = (sd * 9301 + 49297) % 233280) / 233280, A = [...L]; for (let i = A.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [A[i], A[j]] = [A[j], A[i]]; }
+    const out = [], wk = Math.floor(gd / 7); sd = wk * 7919 % 233280;
+    for (let k = 0; out.length < 5 && k < A.length; k++) { const a = A[(wk * 5 + k) % A.length];
+      for (let t = 0; t < 60; t++) { const b = L[Math.floor(r() * L.length)], c = L[Math.floor(r() * L.length)], x = D(a, b), y = D(a, c);
+        if (b === a || c === a || x < 80 || y < x * 1.6 || y - x < 300) continue;
+        out.push([`Тръгвате от „${nm(a).replace(/[„“]/g, "")}“. Кое е по-близо?`, [nm(b), nm(c)], 0, `${nm(b)} е на около ${km(x)}, а ${nm(c)} — на ${km(y)} по права линия.`, null, b]); break; } }
+    return out; };
+  const items0 = mode === 0 ? pick(inSeason(QUIZ), 5) : mode === 1 ? pick(inSeason(TF), 5).map(([q, v, ex]) => [q, ["✅ Вярно","❌ Невярно"], v ? 0 : 1, ex]) : mode === 2 ? pick(inSeason(EMO), 5) : mode === 4 ? nearQ()
     : pick(PHOTO, 5).map(([n, w]) => { const p = PLACES.find(x => x.n === n) || {}; return ["Кое е това място?", [n.split(" — ")[0].replace(/\s*\(.*?\)/g, "").trim(), ...w], 0, p.d || "", p]; });
   /* разбъркване на отговорите (детерминирано за деня — еднакво при презареждане) */
   let seed = gd * 9301 + 49297; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  const items = items0.map(([q, o, c, ex, p]) => { if (mode === 1) return [q, o, c, ex]; const idx = o.map((_, k) => k);
+  const items = items0.map(([q, o, c, ex, p, near]) => { if (mode === 1) return [q, o, c, ex]; const idx = o.map((_, k) => k);
     for (let k = idx.length - 1; k > 0; k--) { const r = Math.floor(rnd() * (k + 1)); [idx[k], idx[r]] = [idx[r], idx[k]]; }
-    return [q, idx.map(k => o[k]), idx.indexOf(c), ex, p]; });
-  const title = ["🧠 Куиз на деня","🤔 Вярно или невярно?","🔍 Познай мястото по емоджи","📸 Познай мястото по снимка"][mode];
+    return [q, idx.map(k => o[k]), idx.indexOf(c), ex, p, near]; });
+  const title = ["🧠 Куиз на деня","🤔 Вярно или невярно?","🔍 Познай мястото по емоджи","📸 Познай мястото по снимка","🧭 Кое е по-близо?"][mode];
   const dk = d => "game-" + d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
   const key = dk(today);
   let st = {}; try { st = JSON.parse(localStorage.getItem("plovdiv-game") || "{}"); } catch (e) {}
@@ -2578,12 +2574,12 @@ if (M5 === 1) memoryGame(); else if (M5 === 5) wordGame(); else if (M5 === 6) ol
     if (e.target.closest(".qn")) { qi++; if (qi >= items.length) finish(); else show(); return; }
     const b = e.target.closest(".qo button");
     if (!b || $("quiz").querySelector(".qo .ok")) return;
-    const [, , c, ex, p] = items[qi], i = +b.dataset.i, btns = $("quiz").querySelectorAll(".qo button");
+    const [, , c, ex, p, near] = items[qi], i = +b.dataset.i, btns = $("quiz").querySelectorAll(".qo button");
     if (i === c) score++; else b.classList.add("no");
     btns[c].classList.add("ok");
     $("quiz").querySelector(".qe").textContent = (i === c ? "🎉 Браво! " : "Почти! ") + ex;
     if (p && p.credit) $("quiz").querySelector(".qph").insertAdjacentHTML("afterend", `<p class="qs">📷 ${esc(p.credit)}</p>`);
-    const lk = p ? {href:"#" + p.id, t:p.n} : learnFor(items[qi][0] + " " + items[qi][1][c] + " " + ex);
+    const lk = p || near ? {href:"#" + (p || near).id, t:(p || near).n} : learnFor(items[qi][0] + " " + items[qi][1][c] + " " + ex);
     if (lk) $("quiz").querySelector(".qe").insertAdjacentHTML("afterend", `<a class="qlearn" href="${lk.href}">📖 Научи повече: ${esc(lk.t)} →</a>`);
     $("quiz").insertAdjacentHTML("beforeend", `<button type="button" class="qn">${qi + 1 < items.length ? "Следващ въпрос →" : "Виж резултата 🏁"}</button>`);
   });
