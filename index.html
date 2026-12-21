@@ -692,7 +692,7 @@ footer b{font-family:Unbounded,sans-serif;color:#fff}
 <footer>
   <div class="wrap">
     <div><b>Пловдив Днес</b><br>Независим гид за града. Без реклами, без бисквитки, без проследяване.<br><a href="#suggest" style="color:#fff">💡 Предложи място или събитие</a></div>
-    <div>Данните са проверени на 17.12.2026.<br>Работното време може да се промени — проверявайте при обекта.</div>
+    <div>Данните са проверени на 21.12.2026.<br>Работното време може да се промени — проверявайте при обекта.</div>
   </div>
 </footer>
 
@@ -2128,7 +2128,6 @@ const FACTS = [
   ["🔥","Над 5000 пловдивски домакинства вече са сменили старите си печки на дърва и въглища безплатно."],
   ["🌍","Около една пета от фините прахови частици в българските градове идва отвън — от околните райони."],
   ["🏗️","В конкурса за подлез „Тримонциум“ участваха 8 проекта — наградените са изложени в Дома на културата „Борис Христов“."],
-  ["🌉","Пловдив е един от най-старите непрекъснато обитавани градове в Европа."],
   ["👑","През 342 г. пр.н.е. Филип II Македонски завладява града, издига крепостни стени и го кръщава на свое име — Филипополис („град на Филип“)."],
   ["🚀","В римско време хълмът Бунарджик е наричан „Хълма на Херкулес“, а храм на Венера се предполага, че е имало на Сахат тепе. През 1961 г. при посещението на Юрий Гагарин на Бунарджика започва Алеята на космонавтите."],
   ["⛪","Подовите мозайки на Епископската базилика на Филипопол заемат близо 2000 кв. м в два пласта и са прочути с изображенията на птици. Базиликата е построена през IV век и функционира до средата на VI век."],
@@ -2619,7 +2618,7 @@ route();
 const chk=()=>{if(k()!==k0&&document.visibilityState==="visible"){const r=document.getElementById("reader");if(r&&r.classList.contains("on"))return;location.reload()}};
 addEventListener("visibilitychange",chk);addEventListener("focus",chk);addEventListener("pageshow",chk);setInterval(()=>{if(!location.hash||location.hash==="#home")chk()},60000)})();</script>
 <button type="button" id="toTop" aria-label="Към началото на страницата" hidden>↑</button>
-<style>#toTop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;width:48px;height:48px;border:0;border-radius:50%;background:var(--terra);color:#fff;font-size:22px;font-weight:700;box-shadow:0 6px 18px #0004;cursor:pointer}</style>
+<style>footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}#toTop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;width:48px;height:48px;border:0;border-radius:50%;background:var(--terra);color:#fff;font-size:22px;font-weight:700;box-shadow:0 6px 18px #0004;cursor:pointer}</style>
 <script>(()=>{const b=document.getElementById("toTop");if(!b)return;const f=()=>{b.hidden=scrollY<900||document.body.style.overflow==="hidden"};addEventListener("scroll",f,{passive:true});addEventListener("hashchange",()=>setTimeout(f,50));b.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}))})();</script>
 </body>
 </html>
