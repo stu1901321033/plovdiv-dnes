@@ -17,7 +17,8 @@ r("липсващи снимки",[...new Set(s.match(/img\/[\w.\-]+\.(?:jpe?g|p
 r("снимка без кредит",Object.keys(PX).filter(n=>PX[n].img&&!PX[n].credit));r("телефон",Object.keys(PX).filter(n=>PX[n].tel&&PX[n].tel.split(";").some(t=>{const x=t.replace(/\D/g,"").replace(/^359/,"0").length;return x<9||x>10})));
 r("събитие с грешка",E.filter(e=>isNaN(new Date(e.from))||(e.to&&e.to<e.from)||!e.place||!e.info).map(e=>e.t));r("дублирани събития",d(E.map(e=>e.t.replace(/[^а-яa-z0-9]/gi,"").toLowerCase()+e.from)));
 for(const k of["QUIZ","TF","EMO","FACTS","HIST"]){const a=A(k);if(a.some(x=>!x)||a.length!==Object.keys(a).length)console.log(k+": празен елемент (липсва запетая?)");r(k+" дубликати",d(a.map(x=>k=="FACTS"?x[1]:k=="HIST"?x[4]:x[0])));if(k=="QUIZ"||k=="EMO")r(k+" отговори",a.filter(q=>new Set(q[1]).size!==q[1].length||!q[1][q[2]]).map(q=>q[0]))}
-const used=fs.existsSync("tools/used-questions.txt")?fs.readFileSync("tools/used-questions.txt","utf8"):"";r("вече използван въпрос",["QUIZ","TF","EMO"].flatMap(k=>A(k).filter(q=>used.includes(k+" | "+q[0]+"\n")).map(q=>q[0])));'''
+r("PHOTO без място/снимка",A("PHOTO").filter(q=>!P.some(p=>p.n===q[0])||!PX[q[0]]?.img||new Set(q[1]).size!==2||q[1].some(w=>q[0].startsWith(w))).map(q=>q[0]));r("PHOTO дубликати",d(A("PHOTO").map(q=>q[0])));
+const used=fs.existsSync("tools/used-questions.txt")?fs.readFileSync("tools/used-questions.txt","utf8"):"";r("вече използван въпрос",["QUIZ","TF","PHOTO","EMO"].flatMap(k=>A(k).filter(q=>used.includes(k+" | "+q[0]+"\n")).map(q=>q[0])));'''
 async def main():
     print("Данни"); o = subprocess.run(["node", "-e", DATA], cwd=R, capture_output=True, text=True)
     for l in (o.stdout + o.stderr[:600]).splitlines(): bad(l)
@@ -46,7 +47,7 @@ async def main():
             d = str(t0 + dt.timedelta(k)); g = await page(d); await g.goto(U); await g.wait_for_timeout(700); title = await g.inner_text("#quiz h3")
             if "Въпрос 1" in await g.inner_text("#quiz"):
                 for r in range(5):
-                    qs.append(await g.inner_text("#quiz .qq")); await g.locator("#quiz button").first.click(); await g.locator("#quiz .qn").click(); await g.wait_for_timeout(80)
+                    qs.append(await g.evaluate("(document.querySelector('#quiz .qph')||{}).src||document.querySelector('#quiz .qq').innerText")); await g.locator("#quiz button").first.click(); await g.locator("#quiz .qn").click(); await g.wait_for_timeout(80)
                 if "верни от 5" not in await g.inner_text("#quiz"): bad(d, "играта не свърши")
             print("  ", d, title); await g.close()
         if len(set(qs)) != len(qs): bad("повторени въпроси за 14 дни", [q for q in qs if qs.count(q) > 1][:3])
