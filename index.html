@@ -351,6 +351,7 @@ a.ev{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
 </section>
 
 <style>
+.meic{background:none;border:0}.meic .medot{position:absolute;left:6px;top:6px;width:32px;height:32px;border-radius:50%;background:#111;border:3px solid #fff;box-shadow:0 0 0 3px #1a73e8,0 3px 10px #0007;display:grid;place-items:center;font-size:17px;line-height:1}.meic .mepulse{position:absolute;inset:0;border-radius:50%;background:#1a73e855;animation:mepulse 1.8s ease-out infinite}.meic .melbl{position:absolute;left:50%;top:-20px;transform:translateX(-50%);background:#1a73e8;color:#fff;font:700 12px/1 system-ui,sans-serif;padding:3px 7px;border-radius:99px;white-space:nowrap;box-shadow:0 2px 6px #0005}@keyframes mepulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.7);opacity:0}}@media(prefers-reduced-motion:reduce){.meic .mepulse{animation:none;opacity:.5}}
 .pbar{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
 .pbar input,.pbar select{min-height:46px;width:100%;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
 .pbar input{min-height:50px;font-size:1.02em;border-radius:99px;padding:0 18px}
@@ -1738,7 +1739,7 @@ $("mapMe").addEventListener("click", () => {
   $("mapMe").textContent = "⏳ Търся…"; firstFix = true; toMapTop(); setTimeout(() => toMapTop(false), 700);
   watchId = navigator.geolocation.watchPosition(pos => { meLL = [pos.coords.latitude, pos.coords.longitude];
       $("mapMe").textContent = "⏹ Спри проследяването"; $("mapTrk").textContent = "🟢 Следим къде сте — списъкът се обновява, докато вървите";
-      if (lmap) { if (!meMk) meMk = L.circleMarker(meLL, {radius:10, color:"#fff", weight:3, fillColor:"#1a73e8", fillOpacity:1}).addTo(lmap).bindPopup("Вие сте тук"); else meMk.setLatLng(meLL);
+      if (lmap) { if (!meMk) meMk = L.marker(meLL, {icon: L.divIcon({className:"meic", html:'<span class="mepulse"></span><span class="medot">🧍</span><span class="melbl">Вие</span>', iconSize:[44,44], iconAnchor:[22,22]}), zIndexOffset:10000, keyboard:false}).addTo(lmap).bindPopup("Вие сте тук"); else meMk.setLatLng(meLL);
         if (firstFix) { lmap.setView(meLL, 15); setTimeout(() => toMapTop(false), 150); } }
       firstFix = false; if (Date.now() - lastDraw > 4000) { lastDraw = Date.now(); drawNear(); } },
     () => { stopTrack(); mapNote(`Местоположението не е разрешено тук. На публичния сайт браузърът ще ви попита: <a href="${PUBLIC_URL}#map" target="_blank" rel="noopener">отвори картата →</a>`); },
