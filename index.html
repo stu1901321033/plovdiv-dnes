@@ -351,6 +351,18 @@ a.ev{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
 </section>
 
 <style>
+.pbar{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
+.pbar input,.pbar select{min-height:46px;width:100%;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+.pbar input{min-height:50px;font-size:1.02em;border-radius:99px;padding:0 18px}
+.pbar .cats,.pbar .tagf{margin:0}
+.prow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+.pmore{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pmore[hidden]{display:none}
+.fmore{min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer;white-space:nowrap}
+.fmore[aria-expanded="true"]{background:var(--terra,#b94a2c);color:#fff;border-color:transparent}
+#fN:not(:empty){display:inline-block;margin-left:6px;min-width:1.4em;padding:0 5px;border-radius:99px;background:#e9a23b;color:#1d2b2b;font-size:.85em}
+.pcrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}.pcrow .pcount{margin:0}
+.pcrow .rst{min-height:36px;border:1px solid var(--line);border-radius:99px;padding:0 14px;background:transparent;color:var(--ink);cursor:pointer;font-weight:700}
+@media(max-width:560px){.prow{grid-template-columns:1fr 1fr}.prow .fmore{grid-column:1/-1}.pmore{grid-template-columns:1fr 1fr}.pmore select:last-child{grid-column:1/-1}}
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .bar input,.bar select{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
 .bar input{flex:1 1 240px}.bar select{flex:0 1 220px}.bar .rst{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg);color:var(--ink);cursor:pointer;font-weight:700}
@@ -388,18 +400,14 @@ a.pl{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
     <div class="vh" aria-hidden="true"><svg viewBox="0 0 800 160" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="plg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd8b8"/><stop offset="1" stop-color="#f9e6dc"/></linearGradient></defs><rect width="800" height="160" fill="url(#plg)"/><circle class="a-glow" cx="680" cy="48" r="40" fill="#ffd58a"/><circle cx="680" cy="48" r="26" fill="#e9a63b"/><path d="M0 120 Q90 60 180 110 Q260 50 350 105 Q450 40 540 100 Q640 60 800 95 V160 H0Z" fill="#c75b39"/><path d="M0 140 Q150 110 300 135 Q500 110 800 130 V160 H0Z" fill="#1e3b3f"/><g transform="translate(380 40)"><g class="a-bob"><path d="M0 0 C-22 0 -30 22 -22 38 L0 74 L22 38 C30 22 22 0 0 0Z" fill="#b4472a"/><circle cx="0" cy="22" r="9" fill="#fff"/></g></g><g transform="translate(560 98)"><rect x="0" y="0" width="34" height="28" rx="6" fill="#fff"/><path d="M34 8 q14 0 14 10 q0 10 -14 10" fill="none" stroke="#fff" stroke-width="5"/><path class="a-rise" d="M8 -6 q4 -8 0 -14" stroke="#fff" stroke-width="3" fill="none"/><path class="a-rise" d="M18 -6 q4 -8 0 -14" stroke="#fff" stroke-width="3" fill="none"/></g><g transform="translate(110 70)"><rect x="-3" y="20" width="6" height="30" fill="#5b2414"/><circle class="a-sway" cx="0" cy="12" r="20" fill="#3fa34d"/></g><g transform="translate(220 92)" fill="#f7e7df"><rect x="0" y="10" width="70" height="8"/><rect x="4" y="18" width="7" height="30"/><rect x="21" y="18" width="7" height="30"/><rect x="38" y="18" width="7" height="30"/><rect x="55" y="18" width="7" height="30"/><path d="M-4 10 L35 -6 L74 10Z"/></g></svg></div>
     <h2>📍 Места в Пловдив</h2>
     <p class="lead">Изберете категория и квартал или потърсете по име. Докоснете място за описание, мнения на посетителите и карта.</p>
-    <div class="bar">
-      <input id="q" type="search" placeholder="Търсене, напр. музей, кафе, Капана" aria-label="Търсене на място">
-      <select id="hood" aria-label="Квартал"><option value="">Всички квартали</option></select>
-      <select id="psort" aria-label="Подреждане"><option value="">⭐ Препоръчани</option><option value="near">📍 Най-близо до мен</option><option value="score">🏆 Най-висока оценка</option><option value="pop">🔥 Най-популярни (отзиви)</option><option value="cheap">💶 Цена: ниска → висока</option><option value="dear">💎 Цена: висока → ниска</option><option value="photo">📷 Със снимка първо</option><option value="name">🔤 По име А → Я</option><option value="nameD">🔤 По име Я → А</option></select>
-      <select id="fMoney" aria-label="Цена"><option value="">💶 Всяка цена</option><option value="0">🆓 Безплатно</option><option value="1">€ Евтино</option><option value="2">€€ Умерено</option><option value="3">€€€ Скъпо</option></select>
-      <select id="fRate" aria-label="Минимална оценка"><option value="">⭐ Всяка оценка</option><option value="4.5">⭐ 4,5 и нагоре</option><option value="4">⭐ 4 и нагоре</option><option value="3.5">⭐ 3,5 и нагоре</option></select>
-      <select id="fPop" aria-label="Популярност"><option value="">🔥 Всякаква популярност</option><option value="1000">🔥 Много популярни (1000+ отзива)</option><option value="200">👍 Познати (200+ отзива)</option><option value="30">🌱 Поне 30 отзива</option></select>
-      <button type="button" id="fReset" class="rst" hidden>✖ Изчисти филтрите</button>
+    <div class="pbar">
+      <input id="q" type="search" placeholder="🔍 Търсене, напр. музей, кафе, Капана" aria-label="Търсене на място">
+      <div class="cats" id="cats" role="group" aria-label="Категории"></div>
+      <div class="prow"><select id="hood" aria-label="Квартал"><option value="">🏘️ Квартал</option></select><select id="psort" aria-label="Подреждане"><option value="">⭐ Препоръчани</option><option value="near">📍 Най-близо до мен</option><option value="score">🏆 Най-висока оценка</option><option value="pop">🔥 Най-популярни (отзиви)</option><option value="cheap">💶 Цена: ниска → висока</option><option value="dear">💎 Цена: висока → ниска</option><option value="photo">📷 Със снимка първо</option><option value="name">🔤 По име А → Я</option><option value="nameD">🔤 По име Я → А</option></select><button type="button" id="fMore" class="fmore" aria-expanded="false">⚙️ Филтри<span id="fN"></span></button></div>
+      <div class="pmore" id="pMore" hidden><select id="fMoney" aria-label="Цена"><option value="">💶 Цена</option><option value="0">🆓 Безплатно</option><option value="1">€ Евтино</option><option value="2">€€ Умерено</option><option value="3">€€€ Скъпо</option></select><select id="fRate" aria-label="Минимална оценка"><option value="">⭐ Оценка</option><option value="4.5">⭐ 4,5 и нагоре</option><option value="4">⭐ 4 и нагоре</option><option value="3.5">⭐ 3,5 и нагоре</option></select><select id="fPop" aria-label="Популярност"><option value="">🔥 Отзиви</option><option value="1000">🔥 Много популярни (1000+ отзива)</option><option value="200">👍 Познати (200+ отзива)</option><option value="30">🌱 Поне 30 отзива</option></select></div>
+      <div class="tagf" id="tagF" role="group" aria-label="Етикети"></div>
     </div>
-    <div class="cats" id="cats" role="group" aria-label="Категории"></div>
-    <div class="tagf" id="tagF" role="group" aria-label="Етикети"></div>
-    <p class="pcount" id="plCount"></p>
+    <div class="pcrow"><p class="pcount" id="plCount"></p><button type="button" id="fReset" class="rst" hidden>✖ Изчисти</button></div>
     <div class="grid" id="plList"></div>
   </div>
 </section>
@@ -1860,7 +1868,7 @@ const draw = () => {
     ${p.hrs ? `<span class="hrs">${openChip(p)} ${esc(p.hrs)}</span>` : ""}
     <div class="ft"><span>Проверено: ${esc(p.checked || CHECKED)}</span><span class="go">Подробности →</span></div></a>`).join("")
     : '<div class="empty">Няма места по тези критерии. Опитайте с друга категория, цена или оценка.</div>';
-  const act = !!(fm || fr || fp || cat || h || q || tagF); $("fReset").hidden = !act;
+  const act = !!(fm || fr || fp || cat || h || q || tagF); $("fReset").hidden = !act; { const n = (fm !== "") + (fr > 0) + (fp > 0); if (n) { $("pMore").hidden = false; $("fMore").setAttribute("aria-expanded", true); } $("fN").textContent = n || ""; }
   $("plCount") && ($("plCount").textContent = `Показани: ${list.length} от ${PLACES.filter(p => !p.closed).length} места` + (fm !== "" ? " · цените са ориентировъчни" : ""));
 };
 $("cats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c; drawCats(); draw(); });
@@ -1871,6 +1879,7 @@ if ($("psort").value === "near") $("psort").value = "";
 $("psort").addEventListener("change", () => { if ($("psort").value !== "near" || myPos) return draw();
   const fail = () => { $("psort").value = ""; draw(); $("plCount") && ($("plCount").textContent += " · 📍 Не успяхме да вземем местоположението ви (разрешете достъп до локацията)."); };
   try { navigator.geolocation.getCurrentPosition(g => { myPos = [g.coords.latitude, g.coords.longitude]; draw(); }, fail, {enableHighAccuracy:false, timeout:10000, maximumAge:300000}); } catch (e) { fail(); } });
+$("fMore").addEventListener("click", () => { const o = $("pMore").hidden; $("pMore").hidden = !o; $("fMore").setAttribute("aria-expanded", o); });
 $("fReset").addEventListener("click", () => { ["fMoney","fRate","fPop","psort","hood"].forEach(i => $(i).value = ""); $("q").value = ""; cat = ""; tagF = ""; drawCats(); drawTagF(); draw(); });
 const drawTagF = () => { const all = [...(PLACES.some(p => openNow(p) !== null) ? ["◷"] : []), ...(favs.size ? ["♥"] : []), ...TAG_RULES.map(([n]) => n).filter(n => PLACES.some(p => tagsOf(p).includes(n)))];
   $("tagF").innerHTML = all.map(n => `<button type="button" data-t="${esc(n)}" aria-pressed="${n === tagF}">${n === "♥" ? `❤️ Любими (${favs.size})` : n === "◷" ? `🟢 Отворено сега (${PLACES.filter(p => !p.closed && openNow(p) === true).length})` : esc(n)}</button>`).join(""); };
