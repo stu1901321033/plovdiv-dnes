@@ -1738,10 +1738,11 @@ const drawDays = () => { $("evDays").innerHTML = Array.from({length: 10}, (_, i)
   return `<button type="button" data-i="${i}" class="${i ? "" : "tod"} ${n ? "" : "z"}" aria-pressed="${!!on}"><small>${i === 0 ? "днес" : i === 1 ? "утре" : DN[(d.getDay() + 6) % 7]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small><i>${n ? n + " съб." : "—"}</i></button>`; }).join(""); };
 $("evDays").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + +b.dataset.i); evDay = evDay && +evDay === +d ? null : d; drawDays(); drawEv(); if (!$("evCal").hidden) { calM = new Date(d.getFullYear(), d.getMonth(), 1); drawCal(); } });
 const drawEv = () => { const q = ($("evQ").value || "").trim().toLowerCase(); const l = evs.filter(e => (!q || (e.t + " " + e.place + " " + (e.hood || "") + " " + e.info).toLowerCase().includes(q)) && (evDay ? inR(e, [evDay, evDay]) : inR(e, EVT[evT][1])) && (!evC || EVF[evC][1](e)));
-if (evDay) { const k = e => +parse(e.from) === +evDay ? 0 : 1; l.sort((a, b) => k(a) - k(b) || (a.time || "99").localeCompare(b.time || "99")); }
+const rng = evDay ? [evDay, evDay] : EVT[evT][1], r0 = rng ? (rng[0] > today ? rng[0] : today) : today;
+{ const k = e => parse(e.from) >= r0 ? 0 : 1; l.sort((a, b) => k(a) - k(b) || (k(a) ? 0 : parse(a.from) - parse(b.from) || (a.time || "99").localeCompare(b.time || "99"))); }
 drawDays(); $("evList").dataset.day = evDay ? `📅 ${evDay.getDate()} ${MN[evDay.getMonth()]}` : "";
 $("evList").innerHTML = l.length ? l.map(e => {
-  const ref = evDay || today, f = parse(e.from), on = e.to && f <= ref;
+  const ref = r0, f = parse(e.from), on = e.to && f <= ref;
   const shown = on ? ref : f;
   const when = e.to ? `${full.format(f)} – ${full.format(parse(e.to))}` : full.format(f);
   return `<a class="ev" href="#${e.id}"><div class="d"><b>${shown.getDate()}</b><small>${esc(MN[shown.getMonth()])}</small>${e.time ? `<i>${esc(e.time)}</i>` : ""}</div>
