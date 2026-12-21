@@ -2280,7 +2280,7 @@ const wordGame = () => {
     <div class="tiles2">${letters.map((l, i) => `<button type="button" data-i="${i}" ${used.includes(i) ? "disabled" : ""}>${l}</button>`).join("")}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="qn" data-undo style="background:#ffffff33;color:#fff">⌫ Изтрий</button><button type="button" class="qn" data-skip style="background:#ffffff33;color:#fff">Пропусни</button></div><p class="qe" id="wmsg" aria-live="polite"></p>`; };
   const next = () => { wi++; built = ""; used = []; if (wi >= 3) { const s = markPlayed();
-      $("quiz").innerHTML = `<h3>🔤 Разбъркани думи</h3><p class="qq" style="font-size:22px">${pts} от 3</p><p class="qe">${pts === 3 ? "🏆 Браво, познавате града!" : "👏 Добре!"}${s > 1 ? " 🔥 серия " + s + " дни." : ""}<br>Утре — друга игра.</p>`; return; }
+      $("quiz").innerHTML = `<h3>🔤 Разбъркани думи</h3><p class="qq" style="font-size:22px">${pts} верни от 3</p><p class="qe">${pts === 3 ? "🏆 Браво, познавате града!" : "👏 Добре!"}${s > 1 ? " 🔥 серия " + s + " дни." : ""}<br>Утре — друга игра.</p>`; return; }
     letters = mix(set[wi][0]); draw(); };
   letters = mix(set[0][0]); draw();
   $("quiz").addEventListener("click", ev => {
@@ -2296,15 +2296,17 @@ const wordGame = () => {
       setTimeout(next, 1300); } }); };
 
 const olderGame = () => {
-  const L = [["🎭 Античният театър", 100, "около 100 г. сл. Хр."],["🏟️ Античният стадион", 130, "II век, при император Адриан"],["🏺 Археологическият музей", 1882, "открит през 1882 г."],["🧵 Етнографският музей", 1917, "основан през 1917 г."],["📜 Историческият музей", 1951, "основан през 1951 г."],["🦕 Природонаучната експозиция", 1960, "постоянна експозиция от 1960 г."],["🔭 Планетариумът", 2015, "построен през 2015 г."],["🎉 Европейска столица на културата", 2019, "Пловдив е столица през 2019 г."]];
-  const pairs = Array.from({length:5}, (_, i) => { const a = (doy + i * 2) % L.length; let b = (a + 3 + i) % L.length; if (b === a) b = (b + 1) % L.length; return [L[a], L[b]]; });
+  const L = [["🎭 Античният театър", 100, "около 100 г. сл. Хр."],["🏟️ Античният стадион", 130, "II век, при император Адриан"],["🏺 Археологическият музей", 1882, "открит през 1882 г."],["🧵 Етнографският музей", 1917, "основан през 1917 г."],["📜 Историческият музей", 1951, "основан през 1951 г."],["🦕 Природонаучната експозиция", 1960, "постоянна експозиция от 1960 г."],["🔭 Планетариумът", 2015, "построен през 2015 г."],["🎉 Европейска столица на културата", 2019, "Пловдив е столица през 2019 г."],["⛪ Епископската базилика", 350, "IV век"], ["🦌 Малката базилика", 500, "V–VI век"], ["🕌 Джумая джамия", 1364, "XIV век"], ["🛁 Чифте баня", 1582, "1582 г."], ["🕰️ Каменната Часовникова кула", 1812, "1812 г."], ["🇫🇷 Ламартиновата къща", 1830, "1829–1830 г."], ["💛 Жълтото училище", 1868, "1868 г."], ["📚 Библиотека „Иван Вазов“", 1879, "основана 1879 г."], ["🎭 Драматичният театър", 1881, "11 декември 1881 г."], ["🌳 Цар-Симеоновата градина", 1892, "1892 г."], ["🚂 Сградата на Централна гара", 1908, "1908 г."], ["🌉 Мостът на Герджика", 1931, "1931 г."], ["🏟️ Стадион „Пловдив“", 1954, "1954 г."], ["🗿 Паметникът „Альоша“", 1957, "1957 г."], ["🎓 Пловдивският университет", 1961, "1961 г."], ["🎵 Опера Пловдив", 1953, "1953 г."], ["🚶 Пешеходният мост", 1986, "1986 г."], ["🚣 Гребната база", 1988, "1988 г."], ["🎓 Медицинският университет", 1945, "1945 г."], ["🏛️ „Старинен Пловдив“ — резерват", 1956, "обявен 1956 г."]];
+  let sd = gd * 7919 + 17; const rr = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+  const sh = [...L]; for (let i = sh.length - 1; i > 0; i--) { const j = Math.floor(rr() * (i + 1)); [sh[i], sh[j]] = [sh[j], sh[i]]; }
+  const pairs = Array.from({length:5}, (_, i) => [sh[i * 2], sh[i * 2 + 1]]);
   let r = 0, pts = 0;
   const show = () => { const [a, b] = pairs[r];
     $("quiz").innerHTML = `<h3>⏳ Кое е по-старо?</h3><p class="qs">Рунд ${r + 1} от 5 · точки ${pts}</p><div class="qbar"><i style="width:${r / 5 * 100}%"></i></div><p class="qq">Докоснете по-старото:</p><div class="vs"><button type="button" data-k="0">${esc(a[0])}</button><b>или</b><button type="button" data-k="1">${esc(b[0])}</button></div><p class="qe" aria-live="polite"></p>`; };
   show();
   $("quiz").addEventListener("click", ev => {
     if (ev.target.closest("[data-again]")) { r = 0; pts = 0; show(); return; }
-    if (ev.target.closest(".qn")) { r++; if (r >= 5) { const s = markPlayed(); $("quiz").innerHTML = `<h3>⏳ Кое е по-старо?</h3><p class="qq" style="font-size:22px">${pts} от 5</p><p class="qe">${pts === 5 ? "🏆 Историк!" : pts >= 3 ? "👏 Браво!" : "🙂 Историята е трудна работа!"}${s > 1 ? " 🔥 серия " + s + " дни." : ""}<br>Утре — друга игра.</p><button type="button" class="qn" data-again>Отново</button>`; } else show(); return; }
+    if (ev.target.closest(".qn")) { r++; if (r >= 5) { const s = markPlayed(); $("quiz").innerHTML = `<h3>⏳ Кое е по-старо?</h3><p class="qq" style="font-size:22px">${pts} верни от 5</p><p class="qe">${pts === 5 ? "🏆 Историк!" : pts >= 3 ? "👏 Браво!" : "🙂 Историята е трудна работа!"}${s > 1 ? " 🔥 серия " + s + " дни." : ""}<br>Утре — друга игра.</p><button type="button" class="qn" data-again>Отново</button>`; } else show(); return; }
     const b = ev.target.closest(".vs button"); if (!b || $("quiz").querySelector(".vs .ok")) return;
     const p = pairs[r], older = p[0][1] <= p[1][1] ? 0 : 1, k = +b.dataset.k, btns = $("quiz").querySelectorAll(".vs button");
     if (k === older) pts++; else b.classList.add("no");
@@ -2577,7 +2579,7 @@ if (M5 === 1) memoryGame(); else if (M5 === 3) catchGame(); else if (M5 === 5) w
     try { const y = new Date(today); y.setDate(y.getDate() - 1);
       if (st.last !== key) { st.streak = st.last === dk(y) ? (st.streak || 0) + 1 : 1; st.last = key; st.best = Math.max(st.best || 0, score); localStorage.setItem("plovdiv-game", JSON.stringify(st)); } } catch (e) {}
     const msg = score === items.length ? "🏆 Перфектно! Вие сте истински пловдивчанин." : score >= items.length - 2 ? "👏 Много добре!" : "🙂 Утре ще е по-добре!";
-    $("quiz").innerHTML = `<h3>${title}</h3><p class="qs">Готово${streakTxt()}</p><p class="qq" style="font-size:22px">${score} от ${items.length}</p><p class="qe">${msg}<br>Утре ви чака нова игра — ще е различна!</p><button type="button" class="qn" data-again>Изиграй отново</button>`; };
+    $("quiz").innerHTML = `<h3>${title}</h3><p class="qs">Готово${streakTxt()}</p><p class="qq" style="font-size:22px">${score} верни от ${items.length}</p><p class="qe">${msg}<br>Утре ви чака нова игра — ще е различна!</p><button type="button" class="qn" data-again>Изиграй отново</button>`; };
   const show = () => { const [q, o] = items[qi];
     $("quiz").innerHTML = `<h3>${title}</h3><p class="qs">Въпрос ${qi + 1} от ${items.length} · точки ${score}${streakTxt()}</p><div class="qbar"><i style="width:${qi / items.length * 100}%"></i></div><p class="qq${mode === 2 ? " emo" : ""}">${esc(q)}</p><div class="qo">${o.map((x,i) => `<button type="button" data-i="${i}">${esc(x)}</button>`).join("")}</div><p class="qe" aria-live="polite"></p>`; };
   $("quiz").addEventListener("click", e => {
