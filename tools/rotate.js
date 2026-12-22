@@ -31,4 +31,4 @@ const now = imgs(), gone = [...before].filter(x => !now.has(x)), last = evK.map(
 console.log(`${D}: събития -${ev.length - evK.length} (остават ${evK.length}), новини -${nw.length - nwK.length} (остават ${nwK.length}), въпроси -${used.length}, снимки -${gone.length}`);
 console.log("Въпроси в пула (5 на седмица от вид):", Object.entries(left).map(([k, v]) => `${k} ${v} = ${Math.floor(v / 5)} седм.${v < 45 ? "  ← ДОБАВИ" : ""}`).join(" | "));
 console.log(last ? `Последно събитие: ${last}${day(last) - day(D) < 28 ? "  ← ТЪРСИ НОВИ СЪБИТИЯ" : ""}` : "НЯМА СЪБИТИЯ  ← ТЪРСИ НОВИ");
-if (!dry) { fs.writeFileSync("index.html", s); if (used.length) fs.appendFileSync("tools/used-questions.txt", used.join("\n") + "\n"); gone.forEach(g => fs.existsSync(g) && fs.unlinkSync(g)); }
+if (!dry) { fs.writeFileSync("index.html", s); console.log("Календари:", require(__dirname + "/ics.js")(s)); if (used.length) fs.appendFileSync("tools/used-questions.txt", used.join("\n") + "\n"); gone.forEach(g => fs.existsSync(g) && fs.unlinkSync(g)); }

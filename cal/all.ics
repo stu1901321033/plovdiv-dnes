@@ -1,0 +1,2355 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Plovdiv Dnes//BG
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Пловдив Днес · събития
+X-WR-TIMEZONE:Europe/Sofia
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Sofia
+BEGIN:DAYLIGHT
+DTSTART:19700329T030000
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0300
+TZNAME:EEST
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+DTSTART:19701025T040000
+TZOFFSETFROM:+0300
+TZOFFSETTO:+0200
+TZNAME:EET
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:3b898e27fa11aac7e1aa@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261113
+DTEND;VALUE=DATE:20270111
+TRANSP:TRANSPARENT
+SUMMARY:„Силата на визията“
+LOCATION:Галерия „Капана“ към ГХГ\, ул. „Ра
+ йко Даскалов“ 29\, Пловдив
+DESCRIPTION:Временна изложба в галерия „Капа
+ на“ към Градската художествена галери
+ я – Пловдив.\n\nПроверете часа при орган
+ изатора. Пловдив Днес: https://stu1901321033.github.io
+ /plovdiv-dnes/#events
+URL:https://www.galleryplovdiv.com/bg/izlojbi/silata-na-viziiata
+END:VEVENT
+BEGIN:VEVENT
+UID:1de316b9a2630ef4ec19@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20270104
+TRANSP:TRANSPARENT
+SUMMARY:„Коледа в Пловдив“ — базар и празн
+ ично село
+LOCATION:пл. „Централен“\, Пловдив
+DESCRIPTION:Всеки ден от 10:00 до 22:00 ч. Къщички\, 
+ светлини и безплатни концерти.\n\nПровер
+ ете часа при организатора. Пловдив Днес
+ : https://stu1901321033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:1e204bae654aef4a2210@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20270101
+TRANSP:TRANSPARENT
+SUMMARY:Изложба „Interstitium. Междинно простран
+ ство“ (Румен Читов)
+LOCATION:Временни изложбени зали на ГХГ\, ул.
+  „Княз Александър I“ 15\, Пловдив
+DESCRIPTION:Вход свободен. Ретроспективна жи
+ вописна изложба на пловдивския художни
+ к Румен Читов в залите на Градската худ
+ ожествена галерия.\n\nПроверете часа при
+  организатора. Пловдив Днес: https://stu190132103
+ 3.github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16129
+END:VEVENT
+BEGIN:VEVENT
+UID:9a9640387da87156bf00@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20270109
+TRANSP:TRANSPARENT
+SUMMARY:Изложба по рекламна графика на учен
+ ици от СУ „Св. св. Кирил и Методий“
+LOCATION:Къща „Клианти“\, Стария град\, Плов
+ див
+DESCRIPTION:Празнична изложба с графични тво
+ рби на ученици от специалност „Рекламн
+ а графика“\, част от зимната програма н
+ а Стария град.\n\nПроверете часа при орга
+ низатора. Пловдив Днес: https://stu1901321033.github.
+ io/plovdiv-dnes/#events
+URL:https://freeplovdivtour.com/blog/christmas-in-plovdiv/
+END:VEVENT
+BEGIN:VEVENT
+UID:0c8f7b46f695da4c5ae6@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20270105
+TRANSP:TRANSPARENT
+SUMMARY:„Дядо Коледа и приятели 2026“
+LOCATION:Зала за камерни изложби\, постоянна
+  експозиция „Мексиканска графика“ на 
+ ГХГ\, ул. „Артин Гидиков“ 11\, Пловдив
+DESCRIPTION:Вход свободен. Традиционната кол
+ една изложба на Градската художествена
+  галерия – Пловдив\, част от програмата 
+ „Светлина и надежда в Стария град“.\n\nП
+ роверете часа при организатора. Пловди
+ в Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.galleryplovdiv.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:234a136e1085b483bf61@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20270114
+TRANSP:TRANSPARENT
+SUMMARY:Годишна изложба и награди на ДПХ 2026
+LOCATION:Изложбена зала „2019“ (ГХГ)\, ул. „Гл
+ адстон“ 32\, Пловдив
+DESCRIPTION:Традиционната годишна изложба на
+  Дружеството на пловдивските художници
+  с номинираните и отличените автори за 2
+ 026 г.\n\nПроверете часа при организатора. 
+ Пловдив Днес: https://stu1901321033.github.io/plovdiv-dnes/#e
+ vents
+URL:https://galleryplovdiv.com/bg/izlojbi/godishna-izlojba-i-nagradi-na-d
+ ph
+END:VEVENT
+BEGIN:VEVENT
+UID:3e18ed168112d570473e@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20270201
+TRANSP:TRANSPARENT
+SUMMARY:Изложба с карикатури „Скици от жив
+ ота“ (Ириен Трендафилов)
+LOCATION:Регионален етнографски музей – Пл
+ овдив\, Пловдив
+DESCRIPTION:Самостоятелна изложба с карикату
+ ри на Ириен Трендафилов\, носител на отл
+ ичието „Баш майстор на карикатурата“ 
+ за 2025 г.\n\nПроверете часа при организато
+ ра. Пловдив Днес: https://stu1901321033.github.io/plovdiv-d
+ nes/#events
+URL:https://www.gustomedia.bg/articles/koledniyat-dukh-prevzema-plovdiv-s
+ -mnogobroini-subitiya-za-malki-i-golemi-28-11-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:6751385232ebfca3128d@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20270118
+TRANSP:TRANSPARENT
+SUMMARY:ICE PARK — ледена пързалка
+LOCATION:пл. „Централен“ 1\, Пловдив
+DESCRIPTION:Всеки ден. Кънки под наем и помощн
+ и тренажори за деца.\n\nПроверете часа пр
+ и организатора. Пловдив Днес: https://stu1901321
+ 033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:feba683f84e3edc7558d@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20270107
+TRANSP:TRANSPARENT
+SUMMARY:Коледна изложба „Иконопис“ на НХГ 
+ „Цанко Лавренов“
+LOCATION:Малка базилика от Филипопол\, Пловд
+ ив
+DESCRIPTION:Традиционна коледна експозиция с
+  икони\, създадени от ученици от специал
+ ност „Иконопис“ към НХГ „Цанко Лаврен
+ ов“.\n\nПроверете часа при организатора.
+  Пловдив Днес: https://stu1901321033.github.io/plovdiv-dnes/#
+ events
+URL:https://www.gustomedia.bg/articles/koledniyat-dukh-prevzema-plovdiv-s
+ -mnogobroini-subitiya-za-malki-i-golemi-28-11-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:963514000d383ee80c97@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261228
+TRANSP:TRANSPARENT
+SUMMARY:„Капана Фест“ — коледен базар
+LOCATION:Мостът над ул. „Гладстон“\, Пловди
+ в
+DESCRIPTION:Ръчно изработени подаръци\, храна
+  и топли напитки до Централния площад.\n\
+ nПроверете часа при организатора. Пловд
+ ив Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:a578f816c3f28364c720@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:„Коледна приказка“
+LOCATION:Драматичен театър Пловдив\, Пловди
+ в
+DESCRIPTION:Празничен спектакъл.\n\nПроверете 
+ часа при организатора. Пловдив Днес: https
+ ://stu1901321033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:6f9fe6799b828e5ac513@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261222T190000
+DTEND;TZID=Europe/Sofia:20261222T210000
+SUMMARY:„Арт“ от Ясмина Реза
+LOCATION:Драматичен театър Пловдив – Камер
+ на зала\, Пловдив
+DESCRIPTION:Постановка по известната съвреме
+ нна комедия на Ясмина Реза за приятелст
+ вото и изкуството.\n\nПроверете часа при 
+ организатора. Пловдив Днес: https://stu1901321033
+ .github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16119
+END:VEVENT
+BEGIN:VEVENT
+UID:044464c43da1506e5ca2@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261222T190000
+DTEND;TZID=Europe/Sofia:20261222T210000
+SUMMARY:Балет „Лешникотрошачката“ (Чайков
+ ски)
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Класическият коледен балет от Пь
+ отр Илич Чайковски в изпълнение на Държ
+ авна опера Пловдив. Цена: 14\,02–19\,02 € (по 
+ данни на организатора/продавача на бил
+ ети).\n\nПроверете часа при организатора.
+  Пловдив Днес: https://stu1901321033.github.io/plovdiv-dnes/#
+ events
+URL:https://www.eventim.bg/event/%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%
+ BD%D0%B0-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0-%D0%BF%D0%BB%D0%BE%D0%B2%D0%B4%D
+ 0%B8%D0%B2-%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B8-%D0%B4%D0%BE%D0%BC
+ -%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%D1%82%D0%B0-%D0
+ %B4%D0%BE%D0%BC-%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%
+ D1%82%D0%B0-%D0%B1%D0%BE%D1%80%D0%B8%D1%81-%D1%85%D1%80%D0%B8%D1%81%D1%8
+ 2%D0%BE%D0%B2-22367391/
+END:VEVENT
+BEGIN:VEVENT
+UID:0243eb7d38bdace9f5a4@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261223T190000
+DTEND;TZID=Europe/Sofia:20261223T210000
+SUMMARY:Коледен концерт на ансамбъл „Иглик
+ а“
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Фолклорният танцов ансамбъл към 
+ ЦПЛР – ОДК Пловдив празнува Коледа с ве
+ черен концерт.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+URL:https://domborishristov.bg/
+END:VEVENT
+BEGIN:VEVENT
+UID:7bc5334141eefb5e163c@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261224T120000
+DTEND;TZID=Europe/Sofia:20261224T140000
+SUMMARY:Коледен концерт на Духов оркестър 
+ — Пловдив
+LOCATION:Стълбите на „Каменица“\, Пловдив
+DESCRIPTION:Диригент Николай Гешев. Вход своб
+ оден.\n\nПроверете часа при организатора
+ . Пловдив Днес: https://stu1901321033.github.io/plovdiv-dnes/
+ #events
+END:VEVENT
+BEGIN:VEVENT
+UID:6e9a50e83105623d6380@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261225T120000
+DTEND;TZID=Europe/Sofia:20261225T140000
+SUMMARY:Празничен концерт на Биг Бенд Пловд
+ ив
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Традиционният коледен концерт\, д
+ иригент Николай Гешев.\n\nПроверете часа
+  при организатора. Пловдив Днес: https://stu19
+ 01321033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:008fddc50977a16fe097@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261225T170000
+DTEND;TZID=Europe/Sofia:20261225T190000
+SUMMARY:Коледен концерт на Стенли
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. Коледен концерт на
+  открито на обичания български изпълни
+ тел Стенли.\n\nПроверете часа при органи
+ затора. Пловдив Днес: https://stu1901321033.github.io/p
+ lovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:3bfa3aa4e2c76a23206a@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261225T230000
+DTEND;TZID=Europe/Sofia:20261226T010000
+SUMMARY:XMAS with Christian Craken\, Vasco UG & Chris Bau
+LOCATION:Plovdiv Event Center\, бул. „Санкт Петербург
+ “ 131\, Пловдив
+DESCRIPTION:Коледно електронно парти с DJ сето
+ ве на Christian Craken\, Vasco UG и Chris Bau.\n\nПроверет
+ е часа при организатора. Пловдив Днес: ht
+ tps://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://plovdiv.events/event/xmas-with-christian-craken-vasco-ug-and-
+ chris-bau-plovdiv-event-center-135
+END:VEVENT
+BEGIN:VEVENT
+UID:ff57978771a1381e9fde@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261226T120000
+DTEND;TZID=Europe/Sofia:20261226T140000
+SUMMARY:„Коледна магия“ – Art Voice Centre
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. Празничен концерт 
+ с млади солисти и групи от музикална шк
+ ола Art Voice Centre с ръководител Румяна Иван
+ ова.\n\nПроверете часа при организатора. 
+ Пловдив Днес: https://stu1901321033.github.io/plovdiv-dnes/#e
+ vents
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:76bd029ebe83c33d69ce@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261226T170000
+DTEND;TZID=Europe/Sofia:20261226T190000
+SUMMARY:Концерт на група „Mystic“ и балет „Ел
+ ектра“
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. Музикално-танцов с
+ пектакъл на открито с група „Mystic“ и ба
+ лет „Електра“.\n\nПроверете часа при ор
+ ганизатора. Пловдив Днес: https://stu1901321033.git
+ hub.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:c64ecccb692e6b082d50@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+TRANSP:TRANSPARENT
+SUMMARY:Борис Христов — концерт
+LOCATION:„Коледа в Пловдив“\, пл. „Централе
+ н“\, Пловдив
+DESCRIPTION:Вход свободен.\n\nПроверете часа п
+ ри организатора. Пловдив Днес: https://stu19013
+ 21033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:58887a7ddbd4e0191faf@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261227T110000
+DTEND;TZID=Europe/Sofia:20261227T130000
+SUMMARY:Празничен концерт на Духов оркестъ
+ р — Пловдив
+LOCATION:Стълбите на „Каменица“\, Пловдив
+DESCRIPTION:Вход свободен.\n\nПроверете часа п
+ ри организатора. Пловдив Днес: https://stu19013
+ 21033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:05a26b994a405b4e5904@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261227T120000
+DTEND;TZID=Europe/Sofia:20261227T140000
+SUMMARY:„Коледни чудеса в страната на тала
+ нтите“
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. Празничен детски к
+ онцерт с водеща Ася Антонова и млади из
+ пълнители от предаването „Ася в страна
+ та на талантите“.\n\nПроверете часа при 
+ организатора. Пловдив Днес: https://stu1901321033
+ .github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:2cf1ab65ff7f37e61dd3@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261227T170000
+DTEND;TZID=Europe/Sofia:20261227T190000
+SUMMARY:Концерт на Йордан Петев и One Band
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. Вечерен празничен 
+ концерт на откритата сцена на главната 
+ улица.\n\nПроверете часа при организатор
+ а. Пловдив Днес: https://stu1901321033.github.io/plovdiv-dne
+ s/#events
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:f805dfce58032b82f29a@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+TRANSP:TRANSPARENT
+SUMMARY:Hayes & Y
+LOCATION:Rock Bar Download\, Пловдив
+DESCRIPTION:Концерт.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:79a61f9ec4d466a207a8@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+TRANSP:TRANSPARENT
+SUMMARY:Български фолклор и танци
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Празнична фолклорна програма.\n\nП
+ роверете часа при организатора. Пловди
+ в Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:3888d6cede9c96d7ece4@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261228T120000
+DTEND;TZID=Europe/Sofia:20261228T140000
+SUMMARY:Концерт на Детската танцова школа к
+ ъм ансамбъл „Тракия“
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. Фолклорен концерт 
+ на Детската танцова школа при ансамбъл 
+ „Тракия“ с художествен ръководител Пе
+ тя Доневска.\n\nПроверете часа при орган
+ изатора. Пловдив Днес: https://stu1901321033.github.io
+ /plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:648f5b2e9230fdfd88dd@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261228T170000
+DTEND;TZID=Europe/Sofia:20261228T190000
+SUMMARY:Концерт на Атанас Паскалев – Начо П
+ аскал
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. Вечерен шоу концер
+ т с латино\, регетон и поп ритми на откри
+ тата сцена.\n\nПроверете часа при органи
+ затора. Пловдив Днес: https://stu1901321033.github.io/p
+ lovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:6061a037a5a547fcb3ce@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261229T134500
+DTEND;TZID=Europe/Sofia:20261229T154500
+SUMMARY:BTS World Tour 'Arirang': Live Viewing
+LOCATION:Cinema City Пловдив (Mall Plovdiv\, ул. „Перущи
+ ца“ 8)\, Пловдив
+DESCRIPTION:Специална кино прожекция (195 мин.) 
+ на концерт от световното турне 'Arirang' на 
+ южнокорейската група BTS.\n\nПроверете ча
+ са при организатора. Пловдив Днес: https://s
+ tu1901321033.github.io/plovdiv-dnes/#events
+URL:https://plovdiv.events/event/bts-world-tour-arirang-in-kaohsiung-live
+ -viewing-392
+END:VEVENT
+BEGIN:VEVENT
+UID:3713f5eb2fc41aa516ef@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261229T180000
+DTEND;TZID=Europe/Sofia:20261229T200000
+SUMMARY:НБЛ баскетбол: Локомотив Пловдив – 
+ Левски
+LOCATION:Зала „Сила“\, ул. „Тракия“ 50\, Плов
+ див
+DESCRIPTION:Домакински мач на Локомотив Плов
+ див срещу Левски от редовния сезон на Н
+ ационалната баскетболна лига за мъже.\n\
+ nПроверете часа при организатора. Пловд
+ ив Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://lokomotivbasketball.com/schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:947f7e6587c83f466ff0@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261230T190000
+DTEND;TZID=Europe/Sofia:20261230T210000
+SUMMARY:Новогодишен концерт „Стефан Илчев 
+ и приятели“
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Празничен новогодишен концерт („
+ Новогодишна наздравица със Стефан Илче
+ в“) с Държавна опера Пловдив. Цена: 8\,02–
+ 32\,02 € (по данни на организатора/продава
+ ча на билети).\n\nПроверете часа при орга
+ низатора. Пловдив Днес: https://stu1901321033.github.
+ io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%
+ BD%D0%B0-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0-%D0%BF%D0%BB%D0%BE%D0%B2%D0%B4%D
+ 0%B8%D0%B2-%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B8-%D0%B4%D0%BE%D0%BC
+ -%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%D1%82%D0%B0-%D0
+ %B4%D0%BE%D0%BC-%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%
+ D1%82%D0%B0-%D0%B1%D0%BE%D1%80%D0%B8%D1%81-%D1%85%D1%80%D0%B8%D1%81%D1%8
+ 2%D0%BE%D0%B2-22338860/
+END:VEVENT
+BEGIN:VEVENT
+UID:005ce510adc4793cbae0@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261231T220000
+DTEND;TZID=Europe/Sofia:20270101T000000
+SUMMARY:Новогодишна нощ: Б.Т.Р.\, D2 и „Молец“
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. 22:00 Б.Т.Р.\; 22:50 D2\; 23:35
+  ансамбъл „Тракия“\; 00:00 празнична заря
+ \; 00:05 ансамбъл „Тракия“\; 00:30–01:30 „Моле
+ ц“ (Крис Макаров и Юли Славчев). Водещ: Д
+ еян Славчев – Део.\n\nПроверете часа при 
+ организатора. Пловдив Днес: https://stu1901321033
+ .github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:4f72a1d2d075595fea27@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261231T230000
+DTEND;TZID=Europe/Sofia:20270101T010000
+SUMMARY:NYE 2027 — Pacho\, Pepo and friends
+LOCATION:Club CODE\, бул. „Княгиня Мария Луиза“ 1
+ \, Пловдив
+DESCRIPTION:Новогодишно клубно парти с елект
+ ронна музика от Pacho\, Pepo и гости до 06:00 ч. 
+ сутринта.\n\nПроверете часа при организа
+ тора. Пловдив Днес: https://stu1901321033.github.io/plovd
+ iv-dnes/#events
+URL:https://www.clubcode.bg/language/bg/
+END:VEVENT
+BEGIN:VEVENT
+UID:8aee0bb005601cafda99@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+TRANSP:TRANSPARENT
+SUMMARY:Новогодишен концерт
+LOCATION:„Коледа в Пловдив“\, пл. „Централе
+ н“\, Пловдив
+DESCRIPTION:Вход свободен.\n\nПроверете часа п
+ ри организатора. Пловдив Днес: https://stu19013
+ 21033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:20154a9b4d3ba36fbd23@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270208
+TRANSP:TRANSPARENT
+SUMMARY:„Алфонс Муха – тайните символи“
+LOCATION:Епископска базилика на Филипопол\, 
+ бул. „Княгиня Мария Луиза“ 2\, Пловдив
+DESCRIPTION:Изложба на Understanding Cultural Heritage с коп
+ ия на 12 емблематични плаката на Алфонс 
+ Муха.\n\nПроверете часа при организатора
+ . Пловдив Днес: https://stu1901321033.github.io/plovdiv-dnes/
+ #events
+URL:https://sofia.czechcentres.gov.cz/bg/program/v-plovdiv-shhe-biede-pok
+ azana-izlozbata-na-understanding-cultural-heritage-alfons-muxa-tainite-s
+ imvoli
+END:VEVENT
+BEGIN:VEVENT
+UID:a7bef6e4daa77925009a@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270107T190000
+DTEND;TZID=Europe/Sofia:20270107T210000
+SUMMARY:„Догодина по същото време“ (от Бър
+ нард Слейд)
+LOCATION:Драматичен театър Пловдив – Камер
+ на зала\, Пловдив
+DESCRIPTION:Романтична комедия по пиесата на 
+ Бърнард Слейд на Камерната сцена.\n\nПро
+ верете часа при организатора. Пловдив Д
+ нес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16136
+END:VEVENT
+BEGIN:VEVENT
+UID:88621475852ee4aa2b36@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270108T190000
+DTEND;TZID=Europe/Sofia:20270108T210000
+SUMMARY:„Бариерата“ (по Павел Вежинов)
+LOCATION:Драматичен театър Пловдив – Камер
+ на зала\, Пловдив
+DESCRIPTION:Драматичен спектакъл по известна
+ та повест на Павел Вежинов.\n\nПроверете 
+ часа при организатора. Пловдив Днес: https
+ ://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16136
+END:VEVENT
+BEGIN:VEVENT
+UID:41cf6f3d9a806b5b5157@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270108T190000
+DTEND;TZID=Europe/Sofia:20270108T210000
+SUMMARY:Монах Авел — концерт
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Концерт в Дома на културата.\n\nПро
+ верете часа при организатора. Пловдив Д
+ нес: https://stu1901321033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:0321a118f422b47812f1@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270108T200000
+DTEND;TZID=Europe/Sofia:20270108T220000
+SUMMARY:Николай Кузнецов — пиано
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Носителят на Гран-при от Монте Ка
+ рло. Билети в eventim.bg.\n\nПроверете часа пр
+ и организатора. Пловдив Днес: https://stu1901321
+ 033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:d463de65509b5c053c96@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270109T110000
+DTEND;TZID=Europe/Sofia:20270109T130000
+SUMMARY:„Лешникотрошачката“ за деца (11:00)
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Адаптирана детска балетна версия
+  на шедьовъра на Чайковски от Държавна 
+ опера Пловдив.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%
+ BD%D0%B0-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0-%D0%BF%D0%BB%D0%BE%D0%B2%D0%B4%D
+ 0%B8%D0%B2-%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B8-%D0%B4%D0%BE%D0%BC
+ -%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%D1%82%D0%B0-%D0
+ %B4%D0%BE%D0%BC-%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%
+ D1%82%D0%B0-%D0%B1%D0%BE%D1%80%D0%B8%D1%81-%D1%85%D1%80%D0%B8%D1%81%D1%8
+ 2%D0%BE%D0%B2-22426365/
+END:VEVENT
+BEGIN:VEVENT
+UID:575c092bba8ae984ee46@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270109T170000
+DTEND;TZID=Europe/Sofia:20270109T190000
+SUMMARY:„Лешникотрошачката“ за деца (17:00)
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Следобедно детско представление 
+ на балета „Лешникотрошачката“ от Държ
+ авна опера Пловдив. Цена: 16\,02 € (по данн
+ и на организатора/продавача на билети).\
+ n\nПроверете часа при организатора. Плов
+ див Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://eventail.bg/e/22046/%D0%BB%D0%B5%D1%88%D0%BD%D0%B8%D0%BA%D0%B
+ E%D1%82%D1%80%D0%BE%D1%88%D0%B0%D1%87%D0%BA%D0%B0%D1%82%D0%B0-%D1%87%D0%
+ B0%D0%B9%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8-%D0%B7%D0%B0-%D0%B4%D0%B5%D
+ 1%86%D0%B0
+END:VEVENT
+BEGIN:VEVENT
+UID:05870232a28a13b32350@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270109T180000
+DTEND;TZID=Europe/Sofia:20270109T200000
+SUMMARY:НБЛ баскетбол: Ботев Академик – Бал
+ кан
+LOCATION:Зала „Сила“\, ул. „Тракия“ 50\, Плов
+ див
+DESCRIPTION:Домакински мач на Ботев Академик 
+ срещу Балкан (Ботевград) от 12-ти кръг на 
+ Sesame НБЛ.\n\nПроверете часа при организат
+ ора. Пловдив Днес: https://stu1901321033.github.io/plovdiv
+ -dnes/#events
+URL:https://botevbasketball.bg/match/2027-01-09-balkan
+END:VEVENT
+BEGIN:VEVENT
+UID:7b0cd7f7e4a32f7da717@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270110T103000
+DTEND;TZID=Europe/Sofia:20270110T123000
+SUMMARY:„Принцесата и граховото зърно“ (пр
+ емиера)
+LOCATION:Държавен куклен театър Пловдив\, Пл
+ овдив
+DESCRIPTION:Премиерен куклен спектакъл по кл
+ асическата приказка. Датата още не е в п
+ рограмата на театъра — проверете\, пред
+ и да тръгнете.\n\nПроверете часа при орга
+ низатора. Пловдив Днес: https://stu1901321033.github.
+ io/plovdiv-dnes/#events
+URL:https://opoznaiplovdiv.bg/kakvo-da-pravim-dnes-v-plovdiv-21-noemvri-2
+ 026-g/
+END:VEVENT
+BEGIN:VEVENT
+UID:cd4d081ffe349e0619a4@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270110T110000
+DTEND;TZID=Europe/Sofia:20270110T130000
+SUMMARY:„Лече-Буболече“
+LOCATION:Театър „Хамелеон“\, ул. „Екзарх Йо
+ сиф“ 16\, Пловдив
+DESCRIPTION:от 7 €. Детско театрално представ
+ ление на Театър „Хамелеон“ в Пловдив.\n
+ \nПроверете часа при организатора. Плов
+ див Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://besttickets.bg/sabitie/leche-buboleche-plovdiv-2027-01-10/
+END:VEVENT
+BEGIN:VEVENT
+UID:468f98a85838ee21f8cc@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270111T190000
+DTEND;TZID=Europe/Sofia:20270111T210000
+SUMMARY:„Огледалце\, огледалце“ (Театър „А
+ ртвент“)
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Комедия от Леонор Конфино с режис
+ ьор Антон Угринов и участието на Маргит
+ а Гошева\, Иван Бърнев\, Лилия Маравиля и
+  Роберт Янакиев.\n\nПроверете часа при ор
+ ганизатора. Пловдив Днес: https://stu1901321033.git
+ hub.io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D0%BE%D0%B3%D0%BB%D0%B5%D0%B4%D0%B0%D0%
+ BB%D1%86%D0%B5-%D0%BE%D0%B3%D0%BB%D0%B5%D0%B4%D0%B0%D0%BB%D1%86%D0%B5-%D
+ 0%B4%D0%BE%D0%BC-%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0
+ %D1%82%D0%B0-%D0%B1%D0%BE%D1%80%D0%B8%D1%81-%D1%85%D1%80%D0%B8%D1%81%D1%
+ 82%D0%BE%D0%B2-22502937/
+END:VEVENT
+BEGIN:VEVENT
+UID:2d9990c03cd4ef032f70@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270111T190000
+DTEND;TZID=Europe/Sofia:20270111T210000
+SUMMARY:„Берлин\, Берлин“
+LOCATION:Драматичен театър Пловдив – Голям
+ а зала\, Пловдив
+DESCRIPTION:Комедиен спектакъл от Жералд Сиб
+ лерас и Патрик Одкьор на Голямата сцена
+ .\n\nПроверете часа при организатора. Пло
+ вдив Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16136
+END:VEVENT
+BEGIN:VEVENT
+UID:a877221d842fbd6fe5ca@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270111T190000
+DTEND;TZID=Europe/Sofia:20270111T210000
+SUMMARY:„Елизабет или кралицата девствени
+ ца“
+LOCATION:Драматичен театър Пловдив (Камерна
+  зала)\, ул. „Княз Александър I“ 38\, Пловд
+ ив
+DESCRIPTION:Спектакъл на Камерна зала (19:00–20:1
+ 5) с участието на Борис Кръстев\, Венелин
+  Методиев и Ивана Крумова.\n\nПроверете ч
+ аса при организатора. Пловдив Днес: https:/
+ /stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://kulturnomie.com/event/58212/elizabet-ili-kralitsata-devstveni
+ tsa
+END:VEVENT
+BEGIN:VEVENT
+UID:6dccbc57ac58a845b280@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270112T190000
+DTEND;TZID=Europe/Sofia:20270112T210000
+SUMMARY:„Код жълто“ (Театър „Артвент“)
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Гостуващ театрален спектакъл на 
+ продуцентска къща „Артвент“.\n\nПровер
+ ете часа при организатора. Пловдив Днес
+ : https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D0%BA%D0%BE%D0%B4-%D0%B6%D1%8A%D0%BB%D1
+ %82%D0%BE-%D0%B4%D0%BE%D0%BC-%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83
+ %D1%80%D0%B0%D1%82%D0%B0-%D0%B1%D0%BE%D1%80%D0%B8%D1%81-%D1%85%D1%80%D0%
+ B8%D1%81%D1%82%D0%BE%D0%B2-22501754/
+END:VEVENT
+BEGIN:VEVENT
+UID:dcdbf8308b536b4257b0@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270112T190000
+DTEND;TZID=Europe/Sofia:20270112T210000
+SUMMARY:„Едип и пророците“
+LOCATION:Драматичен театър Пловдив\, Пловди
+ в
+DESCRIPTION:По Софокъл.\n\nПроверете часа при о
+ рганизатора. Пловдив Днес: https://stu1901321033.g
+ ithub.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:a13b88cd2564d25849d1@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270112T190000
+DTEND;TZID=Europe/Sofia:20270112T210000
+SUMMARY:„Нирвана“
+LOCATION:Драматичен театър Пловдив (Камерна
+  зала)\, ул. „Княз Александър I“ 38\, Пловд
+ ив
+DESCRIPTION:Камерна постановка (19:00–20:10)\, вдъ
+ хновена от една нощ през 1913 г. и края на 
+ романтична българска любов.\n\nПроверет
+ е часа при организатора. Пловдив Днес: ht
+ tps://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://kulturnomie.com/event/58213/nirvana
+END:VEVENT
+BEGIN:VEVENT
+UID:23a0528f73ceb6ac7601@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270116
+TRANSP:TRANSPARENT
+SUMMARY:TRAVELX Forum 2027
+LOCATION:Конгресен център\, Международен па
+ наир Пловдив\, бул. „Цар Борис III Обедин
+ ител“ 37\, Пловдив
+DESCRIPTION:Четвъртото издание на туристичес
+ кия форум под надслов „Bulgaria: Europe's Next Touri
+ sm Success Story?“ с партньорството на Община 
+ Пловдив.\n\nПроверете часа при организат
+ ора. Пловдив Днес: https://stu1901321033.github.io/plovdiv
+ -dnes/#events
+URL:https://www.fair.bg/bg/news/novini/2026/travelx-forum-2027-sbira-v-pl
+ ovdiv-kliuchovi-figuri-v-turizma
+END:VEVENT
+BEGIN:VEVENT
+UID:7f480cba83d713560ab5@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270113T190000
+DTEND;TZID=Europe/Sofia:20270113T210000
+SUMMARY:„С най-голямо уважение“ (Камен Дон
+ ев)
+LOCATION:Драматичен театър Пловдив – Голям
+ а зала\, Пловдив
+DESCRIPTION:Авторски спектакъл на Камен Доне
+ в на Голямата сцена на Драматичен театъ
+ р Пловдив.\n\nПроверете часа при организ
+ атора. Пловдив Днес: https://stu1901321033.github.io/plo
+ vdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16136
+END:VEVENT
+BEGIN:VEVENT
+UID:f436b61b7197df814d25@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270113T190000
+DTEND;TZID=Europe/Sofia:20270113T210000
+SUMMARY:„Малко се отплеснахме“
+LOCATION:Градски дом на културата „Борис Хр
+ истов“\, ул. „Гладстон“ 15\, Пловдив
+DESCRIPTION:от 13\,02 €. Авторски комедиен трилъ
+ р на Елин Рахнев с музика на Георги Геор
+ гиев (група „Остава“).\n\nПроверете часа
+  при организатора. Пловдив Днес: https://stu19
+ 01321033.github.io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D0%BC%D0%B0%D0%BB%D0%BA%D0%BE-%D1%81%D0
+ %B5-%D0%BE%D1%82%D0%BF%D0%BB%D0%B5%D1%81%D0%BD%D0%B0%D1%85%D0%BC%D0%B5-%
+ D0%B4%D0%BE%D0%BC-%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B
+ 0%D1%82%D0%B0-%D0%B1%D0%BE%D1%80%D0%B8%D1%81-%D1%85%D1%80%D0%B8%D1%81%D1
+ %82%D0%BE%D0%B2-22504997/
+END:VEVENT
+BEGIN:VEVENT
+UID:da81de2b0df250401b55@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270114T190000
+DTEND;TZID=Europe/Sofia:20270114T210000
+SUMMARY:„Дама Пика“ (Куклен театър Пловдив
+ )
+LOCATION:Държавен куклен театър Пловдив\, Пл
+ овдив
+DESCRIPTION:Вечерно представление за възраст
+ ни за играта на карти и съдбата на сцена
+ та на Кукления театър.\n\nПроверете часа 
+ при организатора. Пловдив Днес: https://stu190
+ 1321033.github.io/plovdiv-dnes/#events
+URL:https://pptheatre.com/bg/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:8f70d0183de299a67926@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270114T190000
+DTEND;TZID=Europe/Sofia:20270114T210000
+SUMMARY:„Капан за самотен мъж“
+LOCATION:Драматичен театър Пловдив\, Пловди
+ в
+DESCRIPTION:Комедия.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:572d08453d2ea871aac6@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270114T190000
+DTEND;TZID=Europe/Sofia:20270114T210000
+SUMMARY:„Любовна магия – сезон втори“
+LOCATION:Епископска (Голяма) базилика\, бул. 
+ „Княгиня Мария Луиза“ 2\, Пловдив
+DESCRIPTION:от 13\,02 €. Концерт „Любовна магия 
+ 2“ в Епископската базилика на Филипопо
+ л.\n\nПроверете часа при организатора. Пл
+ овдив Днес: https://stu1901321033.github.io/plovdiv-dnes/#event
+ s
+URL:https://www.eventim.bg/event/%D0%BB%D1%8E%D0%B1%D0%BE%D0%B2%D0%BD%D0%
+ B0-%D0%BC%D0%B0%D0%B3%D0%B8%D1%8F-%D1%81%D0%B5%D0%B7%D0%BE%D0%BD-%D0%B2%
+ D1%82%D0%BE%D1%80%D0%B8-%D0%B5%D0%BF%D0%B8%D1%81%D0%BA%D0%BE%D0%BF%D1%81
+ %D0%BA%D0%B0-%D0%B3%D0%BE%D0%BB%D1%8F%D0%BC%D0%B0-%D0%B1%D0%B0%D0%B7%D0%
+ B8%D0%BB%D0%B8%D0%BA%D0%B0-22039877/
+END:VEVENT
+BEGIN:VEVENT
+UID:92adee5a639c979a2452@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270114T190000
+DTEND;TZID=Europe/Sofia:20270114T210000
+SUMMARY:„Влюбеният дирижабъл“
+LOCATION:Драматичен театър Пловдив (Голяма 
+ зала)\, ул. „Княз Александър I“ 38\, Пловд
+ ив
+DESCRIPTION:Представление на Голяма зала на Д
+ раматичен театър Пловдив.\n\nПроверете ч
+ аса при организатора. Пловдив Днес: https:/
+ /stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://kulturnomie.com/event/58217/vlyubeniyat-dirizhabal
+END:VEVENT
+BEGIN:VEVENT
+UID:a82623fdf29d0a018332@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270115T190000
+DTEND;TZID=Europe/Sofia:20270115T210000
+SUMMARY:„Евита“ (мюзикъл\, Държавна опера П
+ ловдив)
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Мюзикълът от Андрю Лойд Уебър и Т
+ им Райс с участието на Керана в постано
+ вка на Опера Пловдив.\n\nПроверете часа п
+ ри организатора. Пловдив Днес: https://stu19013
+ 21033.github.io/plovdiv-dnes/#events
+URL:https://operaplovdiv.bg/
+END:VEVENT
+BEGIN:VEVENT
+UID:adb2d049a90533927991@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270115T190000
+DTEND;TZID=Europe/Sofia:20270115T210000
+SUMMARY:„Коприна“ (по Алесандро Барико)
+LOCATION:Драматичен театър Пловдив – Голям
+ а зала\, Пловдив
+DESCRIPTION:Сценична адаптация по романа „Ко
+ прина“ на Алесандро Барико.\n\nПроверет
+ е часа при организатора. Пловдив Днес: ht
+ tps://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16136
+END:VEVENT
+BEGIN:VEVENT
+UID:382ba291d8a981b34803@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270116T103000
+DTEND;TZID=Europe/Sofia:20270116T123000
+SUMMARY:„Дядовата ръкавичка“ (Куклен теат
+ ър Пловдив)
+LOCATION:Държавен куклен театър Пловдив\, Пл
+ овдив
+DESCRIPTION:Любимата детска приказка за живо
+ тните в ръкавичката\; второ представлен
+ ие от 11:45 ч.\n\nПроверете часа при организ
+ атора. Пловдив Днес: https://stu1901321033.github.io/plo
+ vdiv-dnes/#events
+URL:https://pptheatre.com/bg/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:9f88516ed426f219df76@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270116T180000
+DTEND;TZID=Europe/Sofia:20270116T200000
+SUMMARY:НБЛ баскетбол: Локомотив Пловдив – 
+ ЦСКА
+LOCATION:Зала „Сила“\, ул. „Тракия“ 50\, Плов
+ див
+DESCRIPTION:Домакински мач на Локомотив Плов
+ див срещу ЦСКА от 13-ти кръг на редовния 
+ сезон на НБЛ.\n\nПроверете часа при орган
+ изатора. Пловдив Днес: https://stu1901321033.github.io
+ /plovdiv-dnes/#events
+URL:https://comps.basketball.bg/cal.php?action_date=2027-01-16
+END:VEVENT
+BEGIN:VEVENT
+UID:48af8a3b1ad9cca2fc1a@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270116T190000
+DTEND;TZID=Europe/Sofia:20270116T210000
+SUMMARY:„Лепило за брада“ (семеен мюзикъл\,
+  Опера Пловдив)
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Семеен детски мюзикъл по музика н
+ а Стефан Вълдобрев на сцената на Дома н
+ а културата.\n\nПроверете часа при орган
+ изатора. Пловдив Днес: https://stu1901321033.github.io
+ /plovdiv-dnes/#events
+URL:https://operaplovdiv.bg/
+END:VEVENT
+BEGIN:VEVENT
+UID:d5b3978dcde4ae11bb3f@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270116T210000
+DTEND;TZID=Europe/Sofia:20270116T230000
+SUMMARY:Candlelight: Coldplay и Imagine Dragons
+LOCATION:Военен клуб – Пловдив\, Пловдив
+DESCRIPTION:Песни на двете групи на светлинат
+ а на свещи. Билети от 36 €.\n\nПроверете ча
+ са при организатора. Пловдив Днес: https://s
+ tu1901321033.github.io/plovdiv-dnes/#events
+URL:https://feverup.com/m/552619/en
+END:VEVENT
+BEGIN:VEVENT
+UID:b2e1e6da5a84adfd2558@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270117T103000
+DTEND;TZID=Europe/Sofia:20270117T123000
+SUMMARY:„Принцесата и граховото зърно“
+LOCATION:Държавен куклен театър Пловдив\, Пл
+ овдив
+DESCRIPTION:Куклено представление за деца. Иг
+ рае се и в 11:45 ч.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+URL:https://pptheatre.com/bg/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:cb1316b6d33d65762e52@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270117T190000
+DTEND;TZID=Europe/Sofia:20270117T210000
+SUMMARY:„Запознай ме с Вашите“
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Комедия: Грег гостува без предупр
+ еждение на родителите на приятелката с
+ и и една малка лъжа обърква всичко. Биле
+ ти в центъра пред Община Пловдив и в Eventi
+ m.\n\nПроверете часа при организатора. Пл
+ овдив Днес: https://stu1901321033.github.io/plovdiv-dnes/#event
+ s
+URL:https://www.visitplovdiv.com/bg/node/16134
+END:VEVENT
+BEGIN:VEVENT
+UID:b3d8f19b77300e356833@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270118T190000
+DTEND;TZID=Europe/Sofia:20270118T210000
+SUMMARY:„Английски прозорец“
+LOCATION:Драматичен театър Пловдив – Голям
+ а зала\, Пловдив
+DESCRIPTION:Комедия от Рей Куни. Билети на кас
+ ата и на tickets.dtp.bg.\n\nПроверете часа при о
+ рганизатора. Пловдив Днес: https://stu1901321033.g
+ ithub.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16136
+END:VEVENT
+BEGIN:VEVENT
+UID:e1752b0103302d78cf43@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270118T190000
+DTEND;TZID=Europe/Sofia:20270118T210000
+SUMMARY:„Милионерът“
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Комедията на Йордан Йовков с Тонч
+ о Токмакчиев\, постановка на театъра в Я
+ мбол. Билети в центъра пред Община Плов
+ див и в Eventim.\n\nПроверете часа при органи
+ затора. Пловдив Днес: https://stu1901321033.github.io/p
+ lovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16146
+END:VEVENT
+BEGIN:VEVENT
+UID:881a761152c36dc79089@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270119T190000
+DTEND;TZID=Europe/Sofia:20270119T210000
+SUMMARY:„Без кръв“
+LOCATION:Драматичен театър Пловдив (Голяма 
+ зала)\, ул. „Княз Александър I“ 38\, Пловд
+ ив
+DESCRIPTION:Театрална адаптация (19:00–20:50) с уч
+ астието на Васил Зафирчев\, Георги Ваче
+ в и Елена Димитрова.\n\nПроверете часа пр
+ и организатора. Пловдив Днес: https://stu1901321
+ 033.github.io/plovdiv-dnes/#events
+URL:https://kulturnomie.com/event/58220/bez-krav
+END:VEVENT
+BEGIN:VEVENT
+UID:d26db0bf663c1d0f5026@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270119T190000
+DTEND;TZID=Europe/Sofia:20270119T210000
+SUMMARY:„Голям мръсник“
+LOCATION:Градски дом на културата „Борис Хр
+ истов“\, ул. „Гладстон“ 15\, Пловдив
+DESCRIPTION:от 13\,02 €. Френска комедия на сцен
+ ата на Дом на културата „Борис Христов
+ “.\n\nПроверете часа при организатора. П
+ ловдив Днес: https://stu1901321033.github.io/plovdiv-dnes/#eve
+ nts
+URL:https://www.eventim.bg/event/%D0%B3%D0%BE%D0%BB%D1%8F%D0%BC-%D0%BC%D1
+ %80%D1%8A%D1%81%D0%BD%D0%B8%D0%BA-%D0%B4%D0%BE%D0%BC-%D0%BD%D0%B0-%D0%BA
+ %D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%D1%82%D0%B0-%D0%B1%D0%BE%D1%80%D0%B
+ 8%D1%81-%D1%85%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2-22496306/
+END:VEVENT
+BEGIN:VEVENT
+UID:ab3f4b1bc4c4a90061d4@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270119T190000
+DTEND;TZID=Europe/Sofia:20270119T210000
+SUMMARY:„Арт“ от Ясмина Реза
+LOCATION:Драматичен театър Пловдив (Камерна
+  зала)\, ул. „Княз Александър I“ 38\, Пловд
+ ив
+DESCRIPTION:Представление на Камерна зала на 
+ Драматичен театър Пловдив.\n\nПроверете 
+ часа при организатора. Пловдив Днес: https
+ ://stu1901321033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:57719572438c851ee6af@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270120T190000
+DTEND;TZID=Europe/Sofia:20270120T210000
+SUMMARY:„Дреднаути. Пиеса за женска публик
+ а“
+LOCATION:Драматичен театър Пловдив (Камерна
+  зала)\, ул. „Княз Александър I“ 38\, Пловд
+ ив
+DESCRIPTION:Премиерна постановка по пиеса на 
+ Евгений Гришковец с участието на Краси
+ мир Василев.\n\nПроверете часа при орган
+ изатора. Пловдив Днес: https://stu1901321033.github.io
+ /plovdiv-dnes/#events
+URL:https://kulturnomie.com/event/58222/drednauti-piesa-za-zhenska-publik
+ a
+END:VEVENT
+BEGIN:VEVENT
+UID:aeddc620dc408997bf79@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270120T190000
+DTEND;TZID=Europe/Sofia:20270120T210000
+SUMMARY:„¡VIVA LA САРСУЕЛА!“
+LOCATION:Градски дом на културата „Борис Хр
+ истов“\, ул. „Гладстон“ 15\, Пловдив
+DESCRIPTION:Симфоничен/оперен концерт на Дър
+ жавна опера Пловдив в Дом на културата 
+ „Борис Христов“.\n\nПроверете часа при 
+ организатора. Пловдив Днес: https://stu1901321033
+ .github.io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%
+ BD%D0%B0-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0-%D0%BF%D0%BB%D0%BE%D0%B2%D0%B4%D
+ 0%B8%D0%B2-%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B8-%D0%B4%D0%BE%D0%BC
+ -%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%D1%82%D0%B0-%D0
+ %B4%D0%BE%D0%BC-%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%
+ D1%82%D0%B0-%D0%B1%D0%BE%D1%80%D0%B8%D1%81-%D1%85%D1%80%D0%B8%D1%81%D1%8
+ 2%D0%BE%D0%B2-22426504/
+END:VEVENT
+BEGIN:VEVENT
+UID:8545315c863f23922393@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270121T190000
+DTEND;TZID=Europe/Sofia:20270121T210000
+SUMMARY:„Ръкомахане в Спокан“
+LOCATION:Драматичен театър Пловдив – Камер
+ на зала\, Пловдив
+DESCRIPTION:Пиеса от Мартин Макдона. Билети н
+ а касата и на tickets.dtp.bg.\n\nПроверете часа 
+ при организатора. Пловдив Днес: https://stu190
+ 1321033.github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16136
+END:VEVENT
+BEGIN:VEVENT
+UID:dabc8fde4d8e787d82f0@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270121T190000
+DTEND;TZID=Europe/Sofia:20270121T210000
+SUMMARY:„Солунските съзаклятници“
+LOCATION:Драматичен театър Пловдив\, Пловди
+ в
+DESCRIPTION:Театрално представление.\n\nПрове
+ рете часа при организатора. Пловдив Дне
+ с: https://stu1901321033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:34791ac742b3658dd13f@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270121T190000
+DTEND;TZID=Europe/Sofia:20270121T210000
+SUMMARY:„Малкият принц“
+LOCATION:Държавен куклен театър Пловдив\, ул
+ . „Христо Г. Данов“ 14\, Пловдив
+DESCRIPTION:Спектакъл за възрастни с деца на 
+ сцената на Държавен куклен театър Плов
+ див.\n\nПроверете часа при организатора. 
+ Пловдив Днес: https://stu1901321033.github.io/plovdiv-dnes/#e
+ vents
+URL:https://pptheatre.com/bg/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:3612f9f26945dee3f474@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270122T190000
+DTEND;TZID=Europe/Sofia:20270122T210000
+SUMMARY:„Отблизо“
+LOCATION:Драматичен театър Пловдив – Камер
+ на зала\, Пловдив
+DESCRIPTION:Пиеса от Патрик Марбър. Билети на 
+ касата и на tickets.dtp.bg.\n\nПроверете часа пр
+ и организатора. Пловдив Днес: https://stu1901321
+ 033.github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16136
+END:VEVENT
+BEGIN:VEVENT
+UID:74843fb92f18938ec887@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270122T190000
+DTEND;TZID=Europe/Sofia:20270122T210000
+SUMMARY:„Сирано дьо Бержерак“
+LOCATION:Драматичен театър Пловдив\, Пловди
+ в
+DESCRIPTION:От Едмон Ростан.\n\nПроверете часа 
+ при организатора. Пловдив Днес: https://stu190
+ 1321033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:6a72ef6862ed652c9610@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270122T190000
+DTEND;TZID=Europe/Sofia:20270122T210000
+SUMMARY:„Вълшебната флейта“
+LOCATION:Градски дом на културата „Борис Хр
+ истов“\, ул. „Гладстон“ 15\, Пловдив
+DESCRIPTION:от 16 €. Операта на Моцарт в постан
+ овка на режисьора Диана Добрева\, предс
+ тавена от Държавна опера Пловдив.\n\nПро
+ верете часа при организатора. Пловдив Д
+ нес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://grabo.bg/opera-0nf35k
+END:VEVENT
+BEGIN:VEVENT
+UID:e06e77b381378f4be607@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270123T103000
+DTEND;TZID=Europe/Sofia:20270123T123000
+SUMMARY:„Доктор Дулитъл“
+LOCATION:Държавен куклен театър Пловдив\, ул
+ . „Христо Г. Данов“ 14\, Пловдив
+DESCRIPTION:Детски куклен спектакъл в Държав
+ ен куклен театър Пловдив.\n\nПроверете ч
+ аса при организатора. Пловдив Днес: https:/
+ /stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://pptheatre.com/bg/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:85ca6005dcfe60992a83@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270123T170000
+DTEND;TZID=Europe/Sofia:20270123T190000
+SUMMARY:НБЛ баскетбол: Локомотив Пловдив – 
+ Спартак Плевен
+LOCATION:Зала „Сила“\, ул. „Тракия“ 50\, Плов
+ див
+DESCRIPTION:Домакински мач на Локомотив при м
+ ъжете. Започва час по-рано от обичайнот
+ о.\n\nПроверете часа при организатора. Пл
+ овдив Днес: https://stu1901321033.github.io/plovdiv-dnes/#event
+ s
+URL:https://lokomotivbasketball.com/schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:07795cbe0f6e3451f3b2@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270123T170000
+DTEND;TZID=Europe/Sofia:20270123T190000
+SUMMARY:„Първите десет“
+LOCATION:Градски дом на културата „Борис Хр
+ истов“\, ул. „Гладстон“ 15\, Пловдив
+DESCRIPTION:Празнична вечер на Държавна опер
+ а Пловдив с вокалната и балетната група
+  от Академия на Госпожа Опера по повод 10
+ -годишнината ѝ.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%
+ BD%D0%B0-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0-%D0%BF%D0%BB%D0%BE%D0%B2%D0%B4%D
+ 0%B8%D0%B2-%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B8-%D0%B4%D0%BE%D0%BC
+ -%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%D1%82%D0%B0-%D0
+ %B4%D0%BE%D0%BC-%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%
+ D1%82%D0%B0-%D0%B1%D0%BE%D1%80%D0%B8%D1%81-%D1%85%D1%80%D0%B8%D1%81%D1%8
+ 2%D0%BE%D0%B2-22426974/
+END:VEVENT
+BEGIN:VEVENT
+UID:9d8d17a9a2511e785eb0@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270123T190000
+DTEND;TZID=Europe/Sofia:20270123T210000
+SUMMARY:Камен Донев — „За силата на словот
+ о“
+LOCATION:Драматичен театър Пловдив\, Пловди
+ в
+DESCRIPTION:Авторски спектакъл.\n\nПроверете ч
+ аса при организатора. Пловдив Днес: https:/
+ /stu1901321033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:29117989013918b07b04@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270215
+TRANSP:TRANSPARENT
+SUMMARY:Candlelight: „Четирите сезона“ на Вивал
+ ди
+LOCATION:Военен клуб – Пловдив\, Пловдив
+DESCRIPTION:Концерт на свещи\, около 60 минути. 
+ Билети от 30 € (Fever). Конкретните дати и ч
+ асове — в продажбата на билети. Над 8 г.\;
+  под 16 г. с придружител.\n\nПроверете часа
+  при организатора. Пловдив Днес: https://stu19
+ 01321033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:a991389f1b81efa1120b@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270124T103000
+DTEND;TZID=Europe/Sofia:20270124T123000
+SUMMARY:„Храбрият дървар“
+LOCATION:Държавен куклен театър Пловдив\, Пл
+ овдив
+DESCRIPTION:Куклено представление за деца. Иг
+ рае се и в 11:45 ч.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+URL:https://pptheatre.com/bg/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:680de4e3a97b1bc22d95@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270124T190000
+DTEND;TZID=Europe/Sofia:20270124T210000
+SUMMARY:„Свекърва“
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Комедия за свекърва\, която винаг
+ и знае най-добре. В главната роля е Мая Б
+ ежанска. Билети в центъра пред Община П
+ ловдив и в Eventim.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16140
+END:VEVENT
+BEGIN:VEVENT
+UID:aeb3eac153ee02dffae9@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270125T190000
+DTEND;TZID=Europe/Sofia:20270125T210000
+SUMMARY:„Укротяване на опърничавата“
+LOCATION:Драматичен театър Пловдив – Голям
+ а зала\, Пловдив
+DESCRIPTION:Комедията на Уилям Шекспир. Билет
+ и на касата и на tickets.dtp.bg.\n\nПроверете ча
+ са при организатора. Пловдив Днес: https://s
+ tu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16136
+END:VEVENT
+BEGIN:VEVENT
+UID:dbe31ff0c0f70680459a@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270125T190000
+DTEND;TZID=Europe/Sofia:20270125T210000
+SUMMARY:„Нирвана“
+LOCATION:Драматичен театър Пловдив – Камер
+ на зала\, Пловдив
+DESCRIPTION:Пиеса от Константин Илиев. Билети
+  на касата и на tickets.dtp.bg.\n\nПроверете час
+ а при организатора. Пловдив Днес: https://stu
+ 1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16136
+END:VEVENT
+BEGIN:VEVENT
+UID:83f003eeb06fa53a779f@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270126T190000
+DTEND;TZID=Europe/Sofia:20270126T210000
+SUMMARY:„Записки по българските въстания“
+LOCATION:Драматичен театър Пловдив – Голям
+ а зала\, Пловдив
+DESCRIPTION:Спектакъл по книгата на Захари Ст
+ оянов. Билети на касата и на tickets.dtp.bg.\n\nП
+ роверете часа при организатора. Пловди
+ в Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16136
+END:VEVENT
+BEGIN:VEVENT
+UID:fd382e6d0a0f40af413a@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270126T190000
+DTEND;TZID=Europe/Sofia:20270126T210000
+SUMMARY:„Цигуларката на Бога“
+LOCATION:Драматичен театър Пловдив – Камер
+ на зала\, Пловдив
+DESCRIPTION:Пиеса от Стефан Цанев. Билети на к
+ асата и на tickets.dtp.bg.\n\nПроверете часа при
+  организатора. Пловдив Днес: https://stu190132103
+ 3.github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16136
+END:VEVENT
+BEGIN:VEVENT
+UID:64b6ed1513352dacd9b7@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270126T190000
+DTEND;TZID=Europe/Sofia:20270126T210000
+SUMMARY:„Хорови оперни шедьоври“
+LOCATION:Епископска (Голяма) базилика\, бул. 
+ „Княгиня Мария Луиза“ 2\, Пловдив
+DESCRIPTION:11\,02 €. Концерт на Държавна опера 
+ Пловдив в Епископската базилика.\n\nПров
+ ерете часа при организатора. Пловдив Дн
+ ес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%
+ BD%D0%B0-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0-%D0%BF%D0%BB%D0%BE%D0%B2%D0%B4%D
+ 0%B8%D0%B2-%D0%B5%D0%BF%D0%B8%D1%81%D0%BA%D0%BE%D0%BF%D1%81%D0%BA%D0%B0-
+ %D0%B3%D0%BE%D0%BB%D1%8F%D0%BC%D0%B0-%D0%B1%D0%B0%D0%B7%D0%B8%D0%BB%D0%B
+ 8%D0%BA%D0%B0-%D0%B5%D0%BF%D0%B8%D1%81%D0%BA%D0%BE%D0%BF%D1%81%D0%BA%D0%
+ B0-%D0%B3%D0%BE%D0%BB%D1%8F%D0%BC%D0%B0-%D0%B1%D0%B0%D0%B7%D0%B8%D0%BB%D
+ 0%B8%D0%BA%D0%B0-22427069/
+END:VEVENT
+BEGIN:VEVENT
+UID:877d202b9c41598095f8@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270127T190000
+DTEND;TZID=Europe/Sofia:20270127T210000
+SUMMARY:„Уют“
+LOCATION:Драматичен театър Пловдив – Голям
+ а зала\, Пловдив
+DESCRIPTION:Авторски спектакъл на Камен Доне
+ в. Билети на касата и на tickets.dtp.bg.\n\nПрове
+ рете часа при организатора. Пловдив Дне
+ с: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16136
+END:VEVENT
+BEGIN:VEVENT
+UID:8fbed605c3984f1ee5c0@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270128T190000
+DTEND;TZID=Europe/Sofia:20270128T210000
+SUMMARY:„Дебелянов и ангелите“
+LOCATION:Драматичен театър Пловдив – Голям
+ а зала\, Пловдив
+DESCRIPTION:Спектакъл от Александър Секулов. 
+ Билети на касата и на tickets.dtp.bg.\n\nПровере
+ те часа при организатора. Пловдив Днес: 
+ https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16136
+END:VEVENT
+BEGIN:VEVENT
+UID:641bf94333700b4c26e5@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270128T190000
+DTEND;TZID=Europe/Sofia:20270128T210000
+SUMMARY:„Мартин\, Данчо и майка им“
+LOCATION:Драматичен театър Пловдив – Камер
+ на зала\, Пловдив
+DESCRIPTION:Камен Донев е автор и режисьор на 
+ спектакъла. Билети на касата и на tickets.dtp
+ .bg.\n\nПроверете часа при организатора. П
+ ловдив Днес: https://stu1901321033.github.io/plovdiv-dnes/#eve
+ nts
+URL:https://www.visitplovdiv.com/bg/node/16136
+END:VEVENT
+BEGIN:VEVENT
+UID:0b55e13b562b096bf0a4@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270128T190000
+DTEND;TZID=Europe/Sofia:20270128T210000
+SUMMARY:„Пук“
+LOCATION:Държавен куклен театър Пловдив\, Пл
+ овдив
+DESCRIPTION:Вечерно представление на Куклени
+ я театър.\n\nПроверете часа при организа
+ тора. Пловдив Днес: https://stu1901321033.github.io/plovd
+ iv-dnes/#events
+URL:https://pptheatre.com/bg/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:0a30f6128980002086f5@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270129T190000
+DTEND;TZID=Europe/Sofia:20270129T210000
+SUMMARY:„Одисей“
+LOCATION:Драматичен театър Пловдив\, ул. „Кн
+ яз Александър I“ 38\, Пловдив
+DESCRIPTION:Спектакъл по Омир от Александър С
+ екулов на Драматичен театър Пловдив.\n\n
+ Проверете часа при организатора. Пловд
+ ив Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://tickets.dtp.bg/
+END:VEVENT
+BEGIN:VEVENT
+UID:9ca4954fe0a6c0b7b97d@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270129T190000
+DTEND;TZID=Europe/Sofia:20270129T210000
+SUMMARY:„Пепеляшка“
+LOCATION:Градски дом на културата „Борис Хр
+ истов“\, ул. „Гладстон“ 15\, Пловдив
+DESCRIPTION:от 15 €. Премиерната оперна постан
+ овка от Росини на Държавна опера Пловди
+ в.\n\nПроверете часа при организатора. Пл
+ овдив Днес: https://stu1901321033.github.io/plovdiv-dnes/#event
+ s
+URL:https://grabo.bg/pepeliashka-0twdth
+END:VEVENT
+BEGIN:VEVENT
+UID:1b45d48c09445ad09c55@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270129T190000
+DTEND;TZID=Europe/Sofia:20270129T210000
+SUMMARY:„Чудесата в нас“ с Меги Димчева и Н
+ еделя Щонова
+LOCATION:Международен панаир Пловдив\, бул. 
+ „Цар Борис III Обединител“ 37\, Пловдив
+DESCRIPTION:33\,02 €. Събитие на сцена с Меги Дим
+ чева и Неделя Щонова.\n\nПроверете часа п
+ ри организатора. Пловдив Днес: https://stu19013
+ 21033.github.io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D1%87%D1%83%D0%B4%D0%B5%D1%81%D0%B0%D1%
+ 82%D0%B0-%D0%B2-%D0%BD%D0%B0%D1%81-%D1%81-%D0%BC%D0%B5%D0%B3%D0%B8-%D0%B
+ 4%D0%B8%D0%BC%D1%87%D0%B5%D0%B2%D0%B0-%D0%B8-%D0%BD%D0%B5%D0%B4%D0%B5%D0
+ %BB%D1%8F-%D1%89%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0-%D0%BC%D0%B5%D0%B6%D0%B4%
+ D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%B5%D0%BD-%D0%BF%D0%B0%D0%BD%D0%B0
+ %D0%B8%D1%80-%D0%BF%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2-22444094/
+END:VEVENT
+BEGIN:VEVENT
+UID:88511f9b9ccbfea23a80@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270130T103000
+DTEND;TZID=Europe/Sofia:20270130T123000
+SUMMARY:„Мечо Пух“
+LOCATION:Държавен куклен театър Пловдив\, Пл
+ овдив
+DESCRIPTION:Куклено представление за деца. Иг
+ рае се и в 11:45 ч.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+URL:https://pptheatre.com/bg/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:f68fc553849f5fb20b09@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270130T180000
+DTEND;TZID=Europe/Sofia:20270130T200000
+SUMMARY:НБЛ баскетбол: Локомотив Пловдив – 
+ Берое
+LOCATION:Зала „Сила“\, ул. „Тракия“ 50\, Плов
+ див
+DESCRIPTION:Домакински мач на Локомотив при м
+ ъжете срещу отбора на Стара Загора.\n\nПр
+ оверете часа при организатора. Пловдив 
+ Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://lokomotivbasketball.com/schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:360bfae18ff9b5c7658e@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270130T190000
+DTEND;TZID=Europe/Sofia:20270130T210000
+SUMMARY:„Помощ\, жена ми е луда!“
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Френска комедия за шефа на голяма
+  фирма и бъркотиите у дома и в работата. 
+ Играят Христо Гърбов\, Петя Венелинова 
+ и други. Билети в центъра пред Община Пл
+ овдив и в Eventim.\n\nПроверете часа при орга
+ низатора. Пловдив Днес: https://stu1901321033.github.
+ io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16150
+END:VEVENT
+BEGIN:VEVENT
+UID:a61472e0c91798cf1dd7@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+TRANSP:TRANSPARENT
+SUMMARY:„Истината“
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Театрална постановка на сцената 
+ на Дома на културата. В афиша на залата 
+ не е посочен начален час — проверете го
+ \, когато купувате билет.\n\nПроверете ча
+ са при организатора. Пловдив Днес: https://s
+ tu1901321033.github.io/plovdiv-dnes/#events
+URL:https://domborishristov.bg/
+END:VEVENT
+BEGIN:VEVENT
+UID:2aa609b16e96ecb1729d@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270131T103000
+DTEND;TZID=Europe/Sofia:20270131T123000
+SUMMARY:„Невидимият Тонино“
+LOCATION:Държавен куклен театър Пловдив\, Пл
+ овдив
+DESCRIPTION:Куклено представление за деца. Иг
+ рае се и в 11:45 ч.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+URL:https://pptheatre.com/bg/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:0f5a5f9d2e183537c899@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270201T190000
+DTEND;TZID=Europe/Sofia:20270201T210000
+SUMMARY:„Грешката е вярна“ (премиера)
+LOCATION:Градски дом на културата „Борис Хр
+ истов“\, ул. „Гладстон“ 15\, Пловдив
+DESCRIPTION:от 19\,02 €. Романтична комедия на „
+ Break a leg“ от Биляна Тодорова и Ангел Кале
+ в с Филип Буков\, Гергана Спиридонова\, Ж
+ аклин Дочева и Даниел Пеев-Дънди.\n\nПров
+ ерете часа при организатора. Пловдив Дн
+ ес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D0%B3%D1%80%D0%B5%D1%88%D0%BA%D0%B0%D1%
+ 82%D0%B0-%D0%B5-%D0%B2%D1%8F%D1%80%D0%BD%D0%B0-%D0%B4%D0%BE%D0%BC-%D0%BD
+ %D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%D1%82%D0%B0-%D0%B1%D0%
+ BE%D1%80%D0%B8%D1%81-%D1%85%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2-22509045
+ /
+END:VEVENT
+BEGIN:VEVENT
+UID:0809607526d098d1fbbd@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270202T190000
+DTEND;TZID=Europe/Sofia:20270202T210000
+SUMMARY:„Банкерът от Мумбай“
+LOCATION:Драматичен театър Пловдив\, ул. „Кн
+ яз Александър I“ 38\, Пловдив
+DESCRIPTION:Гостуваща френска комедия (19:00–20:
+ 30)\, носител на награда „Молиер“\, с Мих
+ аил Билалов\, Кръстю Лафазанов и Йоана М
+ инчева.\n\nПроверете часа при организато
+ ра. Пловдив Днес: https://stu1901321033.github.io/plovdiv-d
+ nes/#events
+URL:https://kulturnomie.com/event/58236/bankerat-ot-mumbay
+END:VEVENT
+BEGIN:VEVENT
+UID:35ef5c21cb0bca30a2db@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270203T190000
+DTEND;TZID=Europe/Sofia:20270203T210000
+SUMMARY:Симфоничен концерт със зрелостници
+  на НУМТИ
+LOCATION:Градски дом на културата „Борис Хр
+ истов“\, ул. „Гладстон“ 15\, Пловдив
+DESCRIPTION:Симфоничен концерт на Държавна о
+ пера Пловдив със зрелостници на НУМТИ.\n
+ \nПроверете часа при организатора. Плов
+ див Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%
+ BD%D0%B0-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0-%D0%BF%D0%BB%D0%BE%D0%B2%D0%B4%D
+ 0%B8%D0%B2-%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B8-%D0%B4%D0%BE%D0%BC
+ -%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%D1%82%D0%B0-%D0
+ %B4%D0%BE%D0%BC-%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%
+ D1%82%D0%B0-%D0%B1%D0%BE%D1%80%D0%B8%D1%81-%D1%85%D1%80%D0%B8%D1%81%D1%8
+ 2%D0%BE%D0%B2-22544492/?inApp=true
+END:VEVENT
+BEGIN:VEVENT
+UID:48ed533e2ef45c2da2c4@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270204T190000
+DTEND;TZID=Europe/Sofia:20270204T210000
+SUMMARY:Hubris – Live in Plovdiv
+LOCATION:Bee Bop Café\, ул. „Гладстон“ 1\, Пловдив
+DESCRIPTION:Концерт на живо в Bee Bop Café\, Пловди
+ в.\n\nПроверете часа при организатора. Пл
+ овдив Днес: https://stu1901321033.github.io/plovdiv-dnes/#event
+ s
+URL:https://bilet.bg/bg/venues/bee-bop-cafe-179
+END:VEVENT
+BEGIN:VEVENT
+UID:3b0c3c49ca8d4ed011fb@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270206T170000
+DTEND;TZID=Europe/Sofia:20270206T190000
+SUMMARY:„Синът на маймуните“ (балет)
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Историята за Тарзан\, разказана с 
+ танц от Опера Пловдив и подходяща и за д
+ еца. Билети на касата и в Eventim.\n\nПровере
+ те часа при организатора. Пловдив Днес: 
+ https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://operaplovdiv.bg/bg/performance/details?id=545
+END:VEVENT
+BEGIN:VEVENT
+UID:99bc22b647580f3e3790@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270206T180000
+DTEND;TZID=Europe/Sofia:20270206T200000
+SUMMARY:НБЛ баскетбол: Ботев Академик – Бот
+ ев 2012 Враца
+LOCATION:Зала „Сила“\, ул. „Тракия“ 50\, Плов
+ див
+DESCRIPTION:Домакински мач на Ботев Академик 
+ при мъжете\, кръг 16 на лигата.\n\nПроверет
+ е часа при организатора. Пловдив Днес: ht
+ tps://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://botevbasketball.bg/match/2027-02-06-botev-2012-vratsa
+END:VEVENT
+BEGIN:VEVENT
+UID:2303d9f7dd8292b4349d@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270207T190000
+DTEND;TZID=Europe/Sofia:20270207T210000
+SUMMARY:„Петата стъпка“
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Пиеса от Дейвид Айърланд за довер
+ ието между двама мъже\, които се борят с 
+ алкохола. Играят Юлиан Вергов и Бойко К
+ ръстанов. Билети в центъра пред Община 
+ Пловдив и в Eventim.\n\nПроверете часа при ор
+ ганизатора. Пловдив Днес: https://stu1901321033.git
+ hub.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/bg/node/16148
+END:VEVENT
+BEGIN:VEVENT
+UID:6fcab415545d62c3492c@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270209T190000
+DTEND;TZID=Europe/Sofia:20270209T210000
+SUMMARY:„Голямата печалба“
+LOCATION:Градски дом на културата „Борис Хр
+ истов“\, ул. „Гладстон“ 15\, Пловдив
+DESCRIPTION:от 13\,02 €. Комедия по Марсел Берки
+ е-Мариние.\n\nПроверете часа при организ
+ атора. Пловдив Днес: https://stu1901321033.github.io/plo
+ vdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D0%B3%D0%BE%D0%BB%D1%8F%D0%BC%D0%B0%D1%
+ 82%D0%B0-%D0%BF%D0%B5%D1%87%D0%B0%D0%BB%D0%B1%D0%B0-%D0%B4%D0%BE%D0%BC-%
+ D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%D1%82%D0%B0-%D0%B
+ 1%D0%BE%D1%80%D0%B8%D1%81-%D1%85%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2-225
+ 19266/
+END:VEVENT
+BEGIN:VEVENT
+UID:fdd96c27b80b493dd585@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270210T180000
+DTEND;TZID=Europe/Sofia:20270210T200000
+SUMMARY:НБЛ баскетбол: Локомотив Пловдив – 
+ Рилски спортист
+LOCATION:Зала „Сила“\, ул. „Тракия“ 50\, Плов
+ див
+DESCRIPTION:Домакински мач на Локомотив при м
+ ъжете срещу тима от Самоков\, този път в 
+ сряда вечер.\n\nПроверете часа при орган
+ изатора. Пловдив Днес: https://stu1901321033.github.io
+ /plovdiv-dnes/#events
+URL:https://lokomotivbasketball.com/schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:33a335a0ff36e232b1b4@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270211T190000
+DTEND;TZID=Europe/Sofia:20270211T210000
+SUMMARY:Симфоничен концерт: Берлиоз\, Рихар
+ д Щраус\, Респиги
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Опера Пловдив с диригент Григор П
+ аликаров: увертюрата „Бенвенуто Челин
+ и“\, Вторият концерт за валдхорна на Щр
+ аус и „Пиниите на Рим“. Гост е валдхорн
+ истът Виктор Теодосиев.\n\nПроверете час
+ а при организатора. Пловдив Днес: https://stu
+ 1901321033.github.io/plovdiv-dnes/#events
+URL:https://operaplovdiv.bg/bg/performance/details?id=562
+END:VEVENT
+BEGIN:VEVENT
+UID:8004aa164ece3acf4e99@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270211T200000
+DTEND;TZID=Europe/Sofia:20270211T220000
+SUMMARY:TAMIKREST [desert blues\, Mali] – Live in Plovdiv
+LOCATION:Bee Bop Café\, ул. „Гладстон“ 1\, Пловдив
+DESCRIPTION:Трето гостуване на desert blues групат
+ а TAMIKREST (Мали) в Пловдив (20:00–23:30) с елект
+ рически и акустичен състав.\n\nПроверете
+  часа при организатора. Пловдив Днес: http
+ s://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://epaygo.bg/3976088207
+END:VEVENT
+BEGIN:VEVENT
+UID:f00831bceef98c803cdc@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270212T200000
+DTEND;TZID=Europe/Sofia:20270212T220000
+SUMMARY:ABYSMATIC + THIS BURNING DAY
+LOCATION:Bee Bop Café\, ул. „Гладстон“ 1\, Пловдив
+DESCRIPTION:от 10 €. Рок/метъл концерт в Bee Bop Caf
+ é (врати 20:00\, начало 21:00\; Early Bird 10 € до 28.12
+ .2026\, Regular 12 €\, в деня 15 €).\n\nПроверете ча
+ са при организатора. Пловдив Днес: https://s
+ tu1901321033.github.io/plovdiv-dnes/#events
+URL:https://bilet.bg/bg/events/1202-abysmatic-this-burning-day-at-bee-bop
+ -cafe-plovdiv-9394
+END:VEVENT
+BEGIN:VEVENT
+UID:23a7a172b0225f3a8070@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270213T180000
+DTEND;TZID=Europe/Sofia:20270213T200000
+SUMMARY:НБЛ баскетбол: Ботев Академик – Ямб
+ ол
+LOCATION:Зала „Сила“\, ул. „Тракия“ 50\, Плов
+ див
+DESCRIPTION:Домакински мач на Ботев Академик 
+ при мъжете\, кръг 18 на лигата.\n\nПроверет
+ е часа при организатора. Пловдив Днес: ht
+ tps://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://botevbasketball.bg/match/2027-02-13-yambol
+END:VEVENT
+BEGIN:VEVENT
+UID:6b32fb50f1fd9d6294b5@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270213T190000
+DTEND;TZID=Europe/Sofia:20270213T210000
+SUMMARY:„Царицата на чардаша“ (оперета)
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Оперетата на Имре Калман\, една от
+  новите постановки на Опера Пловдив за 
+ сезона. Билети на касата и в Eventim.\n\nПров
+ ерете часа при организатора. Пловдив Дн
+ ес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://operaplovdiv.bg/bg/performance/details?id=553
+END:VEVENT
+BEGIN:VEVENT
+UID:a655e55187dabf1b6ee8@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270213T200000
+DTEND;TZID=Europe/Sofia:20270213T220000
+SUMMARY:МЕДИ (първа дата)
+LOCATION:Спортна зала „Колодрум Пловдив“\, 
+ бул. „Асеновградско шосе“ 8\, Пловдив
+DESCRIPTION:от 20 €. Концерт на Меди под мотото
+  „Историята продължава… Този път в Пло
+ вдив!“.\n\nПроверете часа при организато
+ ра. Пловдив Днес: https://stu1901321033.github.io/plovdiv-d
+ nes/#events
+URL:https://kupibileti.bg/en/events/medi-66434/
+END:VEVENT
+BEGIN:VEVENT
+UID:72b04a579c858c666c98@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270214T200000
+DTEND;TZID=Europe/Sofia:20270214T220000
+SUMMARY:МЕДИ (втора дата)
+LOCATION:Спортна зала „Колодрум Пловдив“\, 
+ бул. „Асеновградско шосе“ 8\, Пловдив
+DESCRIPTION:от 40 €. Втора концертна дата на Ме
+ ди в „Колодрум Пловдив“\, посветена на 
+ Деня на любовта.\n\nПроверете часа при ор
+ ганизатора. Пловдив Днес: https://stu1901321033.git
+ hub.io/plovdiv-dnes/#events
+URL:https://kolodrumplovdiv.com/bg/sybitia/medi-vtora-data-koncert-kolodr
+ um-plovdiv-14-fevruari-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:ae21d65279b4b2e4c5c2@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270214T200000
+DTEND;TZID=Europe/Sofia:20270214T220000
+SUMMARY:Константинос Аргирос в Пловдив
+LOCATION:Комплекс С.И.Л.А. (Зала СИЛА)\, ул. „Т
+ ракия“ 50\, Пловдив
+DESCRIPTION:от 56\,02 €. Концерт на гръцкия изпъ
+ лнител Константинос Аргирос.\n\nПровере
+ те часа при организатора. Пловдив Днес: 
+ https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%
+ BD%D1%82%D0%B8%D0%BD%D0%BE%D1%81-%D0%B0%D1%80%D0%B3%D0%B8%D1%80%D0%BE%D1
+ %81-%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81-%D1%81-%D0%B8-%D0%B
+ B-%D0%B0-22285146/
+END:VEVENT
+BEGIN:VEVENT
+UID:0b8a97c0b41eb505e8e6@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270216T190000
+DTEND;TZID=Europe/Sofia:20270216T210000
+SUMMARY:„Евита“ (мюзикъл)
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Мюзикълът на Андрю Лойд Уебър и Т
+ им Райс се връща месец след януарското 
+ представление на Опера Пловдив. Билети 
+ на касата и в Eventim.\n\nПроверете часа при 
+ организатора. Пловдив Днес: https://stu1901321033
+ .github.io/plovdiv-dnes/#events
+URL:https://operaplovdiv.bg/bg/performance/details?id=198
+END:VEVENT
+BEGIN:VEVENT
+UID:c36f39d0d6019227d6c6@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270216T200000
+DTEND;TZID=Europe/Sofia:20270216T220000
+SUMMARY:„Хейтъросексуален“ – Николаос Ци
+ тиридис
+LOCATION:Plovdiv Event Center\, бул. „Санкт Петербург
+ “ 131\, Пловдив
+DESCRIPTION:23\,02 €. Стендъп комеди шоу на Нико
+ лаос Цитиридис\, организирано от „Артв
+ ент“.\n\nПроверете часа при организатор
+ а. Пловдив Днес: https://stu1901321033.github.io/plovdiv-dne
+ s/#events
+URL:https://www.eventim.bg/event/%D1%85%D0%B5%D0%B8%D1%82%D1%8A%D1%80%D0%
+ BE%D1%81%D0%B5%D0%BA%D1%81%D1%83%D0%B0%D0%BB%D0%B5%D0%BD-%D0%BD%D0%B8%D0
+ %BA%D0%BE%D0%BB%D0%B0%D0%BE%D1%81-%D1%86%D0%B8%D1%82%D0%B8%D1%80%D0%B8%D
+ 0%B4%D0%B8%D1%81-plovdiv-event-center-22444808/
+END:VEVENT
+BEGIN:VEVENT
+UID:b56be965137b360fbf35@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270217T180000
+DTEND;TZID=Europe/Sofia:20270217T200000
+SUMMARY:„Тих обет“ (премиера)
+LOCATION:Градски дом на културата „Борис Хр
+ истов“\, ул. „Гладстон“ 15\, Пловдив
+DESCRIPTION:25 €. Премиерен музикално-сцениче
+ н киноспектакъл на Фондация „ПератумЪ
+ “\, съчетаващ филм\, театър и музика.\n\nП
+ роверете часа при организатора. Пловди
+ в Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://grabo.bg/kontzertspektakal-05gzqu
+END:VEVENT
+BEGIN:VEVENT
+UID:f4957c3d02e94ade367c@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270217T190000
+DTEND;TZID=Europe/Sofia:20270217T210000
+SUMMARY:„Всяка първа сряда“
+LOCATION:Държавен куклен театър Пловдив\, ул
+ . „Христо Г. Данов“ 14\, Пловдив
+DESCRIPTION:15 €. Комедия от Щефан Фьогел (16+) с 
+ Емил Марков и Керана за сделка\, която н
+ еочаквано се превръща в разговор за бли
+ зостта и любовта.\n\nПроверете часа при о
+ рганизатора. Пловдив Днес: https://stu1901321033.g
+ ithub.io/plovdiv-dnes/#events
+URL:https://grabo.bg/na-teatar-0vkg39m
+END:VEVENT
+BEGIN:VEVENT
+UID:11c52b699fb90d2fca71@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270219T190000
+DTEND;TZID=Europe/Sofia:20270219T210000
+SUMMARY:„Пепеляшка“
+LOCATION:Градски дом на културата „Борис Хр
+ истов“\, ул. „Гладстон“ 15\, Пловдив
+DESCRIPTION:Операта „Пепеляшка“ от Росини н
+ а Държавна опера Пловдив.\n\nПроверете ч
+ аса при организатора. Пловдив Днес: https:/
+ /stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%
+ BD%D0%B0-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0-%D0%BF%D0%BB%D0%BE%D0%B2%D0%B4%D
+ 0%B8%D0%B2-%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B8-%D0%B4%D0%BE%D0%BC
+ -%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%D1%82%D0%B0-%D0
+ %B4%D0%BE%D0%BC-%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%
+ D1%82%D0%B0-%D0%B1%D0%BE%D1%80%D0%B8%D1%81-%D1%85%D1%80%D0%B8%D1%81%D1%8
+ 2%D0%BE%D0%B2-22545745/
+END:VEVENT
+BEGIN:VEVENT
+UID:3408affef2655af76a18@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270220T190000
+DTEND;TZID=Europe/Sofia:20270220T210000
+SUMMARY:Candlelight: ABBA и още
+LOCATION:Военен клуб – Пловдив\, Пловдив
+DESCRIPTION:Любими песни на светлината на све
+ щи. Билети от 29\,90 €.\n\nПроверете часа пр
+ и организатора. Пловдив Днес: https://stu1901321
+ 033.github.io/plovdiv-dnes/#events
+URL:https://feverup.com/m/473296/en
+END:VEVENT
+BEGIN:VEVENT
+UID:8caaa0f8096c15b1c606@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270220T190000
+DTEND;TZID=Europe/Sofia:20270220T210000
+SUMMARY:„Чамкория“
+LOCATION:Градски дом на културата „Борис Хр
+ истов“\, ул. „Гладстон“ 15\, Пловдив
+DESCRIPTION:от 20 €. Театрално представление в
+  Дом на културата „Борис Христов“ (в Even
+ tim от 21\,02 € с такса\; в Grabo – 20 €).\n\nПрове
+ рете часа при организатора. Пловдив Дне
+ с: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D1%87%D0%B0%D0%BC%D0%BA%D0%BE%D1%80%D0%
+ B8%D1%8F-%D0%B4%D0%BE%D0%BC-%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%
+ D1%80%D0%B0%D1%82%D0%B0-%D0%B1%D0%BE%D1%80%D0%B8%D1%81-%D1%85%D1%80%D0%B
+ 8%D1%81%D1%82%D0%BE%D0%B2-22496856/
+END:VEVENT
+BEGIN:VEVENT
+UID:00b2dd798df99151360a@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270220T200000
+DTEND;TZID=Europe/Sofia:20270220T220000
+SUMMARY:„И това ще мине“
+LOCATION:Plovdiv Event Center\, бул. „Санкт Петербург
+ “ 131\, Пловдив
+DESCRIPTION:19\,02 €. Спектакъл в Plovdiv Event Center.\n\nП
+ роверете часа при организатора. Пловди
+ в Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D0%B8-%D1%82%D0%BE%D0%B2%D0%B0-%D1%89%D
+ 0%B5-%D0%BC%D0%B8%D0%BD%D0%B5-plovdiv-event-center-22400822/
+END:VEVENT
+BEGIN:VEVENT
+UID:a1491e1917c62cfb7add@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270220T210000
+DTEND;TZID=Europe/Sofia:20270220T230000
+SUMMARY:Candlelight: Ханс Цимер
+LOCATION:Военен клуб – Пловдив\, Пловдив
+DESCRIPTION:Филмова музика на светлината на с
+ вещи\, около 60 минути. Билети от 35 €.\n\nПр
+ оверете часа при организатора. Пловдив 
+ Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://feverup.com/m/437223/en
+END:VEVENT
+BEGIN:VEVENT
+UID:48a52ffa3d888503a06b@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270221T190000
+DTEND;TZID=Europe/Sofia:20270221T210000
+SUMMARY:„БГ Гурме“ (премиера)
+LOCATION:Комплекс С.И.Л.А.\, ул. „Тракия“ 50\, П
+ ловдив
+DESCRIPTION:от 11\,02 €. Сатирична комедия от Ив
+ о Сиромахов (реж. Златомир Молдовански) 
+ с Ненчо Балабанов\, Стефани Ивайло и Ник
+ ол Карабинова.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D0%B1%D0%B3-%D0%B3%D1%83%D1%80%D0%BC%D0
+ %B5-%D0%BF%D1%80%D0%B5%D0%BC%D0%B8%D0%B5%D1%80%D0%B0-%D0%BA%D0%BE%D0%BC%
+ D0%BF%D0%BB%D0%B5%D0%BA%D1%81-%D1%81-%D0%B8-%D0%BB-%D0%B0-22517684/
+END:VEVENT
+BEGIN:VEVENT
+UID:9f5592e89d6fd0de1280@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270221T190000
+DTEND;TZID=Europe/Sofia:20270221T210000
+SUMMARY:„Подаръкът“
+LOCATION:Градски дом на културата „Борис Хр
+ истов“\, ул. „Гладстон“ 15\, Пловдив
+DESCRIPTION:от 14\,02 €. Британска комедия на те
+ атър „Артвент“ (реж. Васил Дуев-Тайг) с 
+ Юлиан Вергов\, Пламен Димов и Дария Симе
+ онова.\n\nПроверете часа при организатор
+ а. Пловдив Днес: https://stu1901321033.github.io/plovdiv-dne
+ s/#events
+URL:https://www.eventim.bg/event/%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D1%8A%D0%
+ BA%D1%8A%D1%82-%D0%B4%D0%BE%D0%BC-%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%
+ D1%83%D1%80%D0%B0%D1%82%D0%B0-%D0%B1%D0%BE%D1%80%D0%B8%D1%81-%D1%85%D1%8
+ 0%D0%B8%D1%81%D1%82%D0%BE%D0%B2-22499525/
+END:VEVENT
+BEGIN:VEVENT
+UID:33a5bfe1d3c42ca6bce8@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270228
+TRANSP:TRANSPARENT
+SUMMARY:АГРА\, ВИНАРИЯ и ФУДТЕХ 2027
+LOCATION:Международен панаир Пловдив\, бул. 
+ „Цар Борис III Обединител“ 37\, Пловдив
+DESCRIPTION:Мегафорум за земеделие\, лозарств
+ о\, винарство и хранителна индустрия на 
+ Международен панаир Пловдив.\n\nПровере
+ те часа при организатора. Пловдив Днес: 
+ https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.fair.bg/
+END:VEVENT
+BEGIN:VEVENT
+UID:6537e62643cb3cdd0b2c@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270306T180000
+DTEND;TZID=Europe/Sofia:20270306T200000
+SUMMARY:НБЛ баскетбол: Локомотив Пловдив – 
+ Балкан
+LOCATION:Зала „Сила“\, ул. „Тракия“ 50\, Плов
+ див
+DESCRIPTION:Домакински мач на Локомотив при м
+ ъжете срещу отбора на Ботевград.\n\nПров
+ ерете часа при организатора. Пловдив Дн
+ ес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://lokomotivbasketball.com/schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:4c133e828a2a72707c80@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270313T180000
+DTEND;TZID=Europe/Sofia:20270313T200000
+SUMMARY:НБЛ баскетбол: Ботев Академик – Спа
+ ртак Плевен
+LOCATION:Зала „Сила“\, ул. „Тракия“ 50\, Плов
+ див
+DESCRIPTION:Домакински мач на Ботев Академик 
+ при мъжете\, кръг 20 на лигата.\n\nПроверет
+ е часа при организатора. Пловдив Днес: ht
+ tps://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://botevbasketball.bg/match/2027-03-13-spartak-pleven
+END:VEVENT
+BEGIN:VEVENT
+UID:a823c7a16ded954fafe1@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270317T180000
+DTEND;TZID=Europe/Sofia:20270317T200000
+SUMMARY:НБЛ баскетбол: Локомотив Пловдив – 
+ Ботев Академик
+LOCATION:Зала „Сила“\, ул. „Тракия“ 50\, Плов
+ див
+DESCRIPTION:Пловдивско дерби в сряда вечер. П
+ о програма домакин на мача е Локомотив.\
+ n\nПроверете часа при организатора. Плов
+ див Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://lokomotivbasketball.com/schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:3015e1df948d18143472@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270320T180000
+DTEND;TZID=Europe/Sofia:20270320T200000
+SUMMARY:НБЛ баскетбол: Ботев Академик – Пол
+ итехника
+LOCATION:Зала „Сила“\, ул. „Тракия“ 50\, Плов
+ див
+DESCRIPTION:Домакински мач на Ботев Академик 
+ при мъжете\, кръг 22 на лигата.\n\nПроверет
+ е часа при организатора. Пловдив Днес: ht
+ tps://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://botevbasketball.bg/match/2027-03-20-politehnika
+END:VEVENT
+BEGIN:VEVENT
+UID:4dddbefe89074fe01ca2@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270320T190000
+DTEND;TZID=Europe/Sofia:20270320T210000
+SUMMARY:Candlelight: Майкъл Джексън
+LOCATION:Военен клуб – Пловдив\, Пловдив
+DESCRIPTION:Струнен квартет свири хитове на М
+ айкъл Джексън на свещи\, 60 минути. Билет
+ и от 32 €.\n\nПроверете часа при организат
+ ора. Пловдив Днес: https://stu1901321033.github.io/plovdiv
+ -dnes/#events
+URL:https://feverup.com/m/859804/en
+END:VEVENT
+BEGIN:VEVENT
+UID:256a8f1e16c951f59bb3@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270323T200000
+DTEND;TZID=Europe/Sofia:20270323T220000
+SUMMARY:Chris Norman
+LOCATION:Спортна зала „Колодрум Пловдив“\, 
+ бул. „Асеновградско шосе“ 8\, Пловдив
+DESCRIPTION:Концерт на Крис Норман. Билети от 
+ 45 € плюс такса.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+URL:https://bilet.bg/events/chris-norman-live-plovdiv-8276
+END:VEVENT
+BEGIN:VEVENT
+UID:92526247470db65294ff@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270327T180000
+DTEND;TZID=Europe/Sofia:20270327T200000
+SUMMARY:НБЛ баскетбол: Локомотив Пловдив – 
+ Ботев 2012 Враца
+LOCATION:Зала „Сила“\, ул. „Тракия“ 50\, Плов
+ див
+DESCRIPTION:Домакински мач на Локомотив при м
+ ъжете срещу отбора на Враца.\n\nПроверет
+ е часа при организатора. Пловдив Днес: ht
+ tps://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://lokomotivbasketball.com/schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:f326cb9ac4ffed220cf8@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270405
+TRANSP:TRANSPARENT
+SUMMARY:Изложение „Флауър“
+LOCATION:Международен панаир Пловдив\, Плов
+ див
+DESCRIPTION:Цветя\, декоративни растения и гр
+ адинска техника. Отворено е и за гражда
+ ни. Датите са от международен справочни
+ к за изложения — проверете ги на fair.bg.\n\n
+ Проверете часа при организатора. Пловд
+ ив Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.tradefairdates.com/Flower-M8999/Plovdiv.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2ee8d3e9701b31bcb986@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270405
+TRANSP:TRANSPARENT
+SUMMARY:Изложение „Природа\, лов\, риболов“
+LOCATION:Международен панаир Пловдив\, Плов
+ див
+DESCRIPTION:Всичко за лов\, риболов и почивка 
+ сред природата. Отворено е и за граждан
+ и. Датите са от международен справочник
+  за изложения — проверете ги на fair.bg.\n\nП
+ роверете часа при организатора. Пловди
+ в Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.tradefairdates.com/Nature+Hunting+Fishing-M9002/Plovdiv.h
+ tml
+END:VEVENT
+BEGIN:VEVENT
+UID:e9d1e8d556e6668f8016@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270403T180000
+DTEND;TZID=Europe/Sofia:20270403T200000
+SUMMARY:НБЛ баскетбол: Ботев Академик – Чер
+ но море
+LOCATION:Зала „Сила“\, ул. „Тракия“ 50\, Плов
+ див
+DESCRIPTION:Домакински мач на Ботев Академик 
+ при мъжете срещу варненския тим\, кръг 24
+  на лигата.\n\nПроверете часа при организ
+ атора. Пловдив Днес: https://stu1901321033.github.io/plo
+ vdiv-dnes/#events
+URL:https://botevbasketball.bg/match/2027-04-03-cherno-more
+END:VEVENT
+BEGIN:VEVENT
+UID:88d2bdff3751c344fb09@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270410T133000
+DTEND;TZID=Europe/Sofia:20270410T153000
+SUMMARY:„Живите динозаври: В търсене на яйц
+ ето“
+LOCATION:Комплекс С.И.Л.А.\, ул. „Тракия“ 50\, П
+ ловдив
+DESCRIPTION:Семейно шоу с говорещи динозаври\
+ , 70 минути\, за деца над 3 години. Билети о
+ т 10\,50 до 41\,70 € плюс такса.\n\nПроверете ч
+ аса при организатора. Пловдив Днес: https:/
+ /stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://bilet.bg/bg/events/zhivi-dinozavri-v-tursene-na-aytseto-plovd
+ iv-7915
+END:VEVENT
+BEGIN:VEVENT
+UID:295609c769a3b0ca94f1@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270410T180000
+DTEND;TZID=Europe/Sofia:20270410T200000
+SUMMARY:НБЛ баскетбол: Локомотив Пловдив – 
+ Ямбол
+LOCATION:Зала „Сила“\, ул. „Тракия“ 50\, Плов
+ див
+DESCRIPTION:Последният домакински мач на Лок
+ омотив при мъжете в обявената досега пр
+ ограма.\n\nПроверете часа при организато
+ ра. Пловдив Днес: https://stu1901321033.github.io/plovdiv-d
+ nes/#events
+URL:https://lokomotivbasketball.com/schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:665659f6a3bff983985b@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270419
+TRANSP:TRANSPARENT
+SUMMARY:Маратон Plovdiv Run 2027
+LOCATION:Гребна база\, Пловдив
+DESCRIPTION:Петък: откриване и стартови пакет
+ и\; събота: бягане на 5 км\, фирмена щафет
+ а и семейни бягания\; неделя: 10 км\, полум
+ аратон и маратон. Стартът и финалът са н
+ а Гребната база.\n\nПроверете часа при ор
+ ганизатора. Пловдив Днес: https://stu1901321033.git
+ hub.io/plovdiv-dnes/#events
+URL:https://bgtourism.bg/plovdiv-run/
+END:VEVENT
+BEGIN:VEVENT
+UID:a50b9accd7282ae087c1@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270416T190000
+DTEND;TZID=Europe/Sofia:20270416T210000
+SUMMARY:„Одисей“
+LOCATION:Драматичен театър Пловдив\, Пловди
+ в
+DESCRIPTION:Спектакъл от Александър Секулов 
+ по Омир. Билети на касата и на tickets.dtp.bg.\n\
+ nПроверете часа при организатора. Пловд
+ ив Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://tickets.dtp.bg/
+END:VEVENT
+BEGIN:VEVENT
+UID:48e8599eed60a97f0eee@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270417T180000
+DTEND;TZID=Europe/Sofia:20270417T200000
+SUMMARY:НБЛ баскетбол: Ботев Академик – Шум
+ ен
+LOCATION:Зала „Сила“\, ул. „Тракия“ 50\, Плов
+ див
+DESCRIPTION:Домакински мач на Ботев Академик 
+ при мъжете\, кръг 26 на лигата.\n\nПроверет
+ е часа при организатора. Пловдив Днес: ht
+ tps://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://botevbasketball.bg/match/2027-04-17-shumen
+END:VEVENT
+BEGIN:VEVENT
+UID:e8ce2fda2d27ca67dd63@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270627
+TRANSP:TRANSPARENT
+SUMMARY:Изложение GoElectric Expo 2027
+LOCATION:Международен панаир Пловдив\, Плов
+ див
+DESCRIPTION:Електромобили\, соларна енергия\, 
+ батерии и зарядни станции\, с възможнос
+ т за пробно шофиране. Щандовете са отво
+ рени и за граждани.\n\nПроверете часа при
+  организатора. Пловдив Днес: https://stu190132103
+ 3.github.io/plovdiv-dnes/#events
+URL:https://www.fair.bg/en/event/2027/goelectric-expo-2027
+END:VEVENT
+END:VCALENDAR

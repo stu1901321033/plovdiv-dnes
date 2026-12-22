@@ -1,0 +1,308 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Plovdiv Dnes//BG
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Пловдив Днес · за деца
+X-WR-TIMEZONE:Europe/Sofia
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Sofia
+BEGIN:DAYLIGHT
+DTSTART:19700329T030000
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0300
+TZNAME:EEST
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+DTSTART:19701025T040000
+TZOFFSETFROM:+0300
+TZOFFSETTO:+0200
+TZNAME:EET
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:6751385232ebfca3128d@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20270118
+TRANSP:TRANSPARENT
+SUMMARY:ICE PARK — ледена пързалка
+LOCATION:пл. „Централен“ 1\, Пловдив
+DESCRIPTION:Всеки ден. Кънки под наем и помощн
+ и тренажори за деца.\n\nПроверете часа пр
+ и организатора. Пловдив Днес: https://stu1901321
+ 033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:a578f816c3f28364c720@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:„Коледна приказка“
+LOCATION:Драматичен театър Пловдив\, Пловди
+ в
+DESCRIPTION:Празничен спектакъл.\n\nПроверете 
+ часа при организатора. Пловдив Днес: https
+ ://stu1901321033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:05a26b994a405b4e5904@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261227T120000
+DTEND;TZID=Europe/Sofia:20261227T140000
+SUMMARY:„Коледни чудеса в страната на тала
+ нтите“
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. Празничен детски к
+ онцерт с водеща Ася Антонова и млади из
+ пълнители от предаването „Ася в страна
+ та на талантите“.\n\nПроверете часа при 
+ организатора. Пловдив Днес: https://stu1901321033
+ .github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:3888d6cede9c96d7ece4@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261228T120000
+DTEND;TZID=Europe/Sofia:20261228T140000
+SUMMARY:Концерт на Детската танцова школа к
+ ъм ансамбъл „Тракия“
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. Фолклорен концерт 
+ на Детската танцова школа при ансамбъл 
+ „Тракия“ с художествен ръководител Пе
+ тя Доневска.\n\nПроверете часа при орган
+ изатора. Пловдив Днес: https://stu1901321033.github.io
+ /plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:d463de65509b5c053c96@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270109T110000
+DTEND;TZID=Europe/Sofia:20270109T130000
+SUMMARY:„Лешникотрошачката“ за деца (11:00)
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Адаптирана детска балетна версия
+  на шедьовъра на Чайковски от Държавна 
+ опера Пловдив.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+URL:https://www.eventim.bg/event/%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%
+ BD%D0%B0-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0-%D0%BF%D0%BB%D0%BE%D0%B2%D0%B4%D
+ 0%B8%D0%B2-%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B8-%D0%B4%D0%BE%D0%BC
+ -%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%D1%82%D0%B0-%D0
+ %B4%D0%BE%D0%BC-%D0%BD%D0%B0-%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0%
+ D1%82%D0%B0-%D0%B1%D0%BE%D1%80%D0%B8%D1%81-%D1%85%D1%80%D0%B8%D1%81%D1%8
+ 2%D0%BE%D0%B2-22426365/
+END:VEVENT
+BEGIN:VEVENT
+UID:575c092bba8ae984ee46@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270109T170000
+DTEND;TZID=Europe/Sofia:20270109T190000
+SUMMARY:„Лешникотрошачката“ за деца (17:00)
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Следобедно детско представление 
+ на балета „Лешникотрошачката“ от Държ
+ авна опера Пловдив. Цена: 16\,02 € (по данн
+ и на организатора/продавача на билети).\
+ n\nПроверете часа при организатора. Плов
+ див Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://eventail.bg/e/22046/%D0%BB%D0%B5%D1%88%D0%BD%D0%B8%D0%BA%D0%B
+ E%D1%82%D1%80%D0%BE%D1%88%D0%B0%D1%87%D0%BA%D0%B0%D1%82%D0%B0-%D1%87%D0%
+ B0%D0%B9%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8-%D0%B7%D0%B0-%D0%B4%D0%B5%D
+ 1%86%D0%B0
+END:VEVENT
+BEGIN:VEVENT
+UID:7b0cd7f7e4a32f7da717@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270110T103000
+DTEND;TZID=Europe/Sofia:20270110T123000
+SUMMARY:„Принцесата и граховото зърно“ (пр
+ емиера)
+LOCATION:Държавен куклен театър Пловдив\, Пл
+ овдив
+DESCRIPTION:Премиерен куклен спектакъл по кл
+ асическата приказка. Датата още не е в п
+ рограмата на театъра — проверете\, пред
+ и да тръгнете.\n\nПроверете часа при орга
+ низатора. Пловдив Днес: https://stu1901321033.github.
+ io/plovdiv-dnes/#events
+URL:https://opoznaiplovdiv.bg/kakvo-da-pravim-dnes-v-plovdiv-21-noemvri-2
+ 026-g/
+END:VEVENT
+BEGIN:VEVENT
+UID:cd4d081ffe349e0619a4@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270110T110000
+DTEND;TZID=Europe/Sofia:20270110T130000
+SUMMARY:„Лече-Буболече“
+LOCATION:Театър „Хамелеон“\, ул. „Екзарх Йо
+ сиф“ 16\, Пловдив
+DESCRIPTION:от 7 €. Детско театрално представ
+ ление на Театър „Хамелеон“ в Пловдив.\n
+ \nПроверете часа при организатора. Плов
+ див Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://besttickets.bg/sabitie/leche-buboleche-plovdiv-2027-01-10/
+END:VEVENT
+BEGIN:VEVENT
+UID:382ba291d8a981b34803@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270116T103000
+DTEND;TZID=Europe/Sofia:20270116T123000
+SUMMARY:„Дядовата ръкавичка“ (Куклен теат
+ ър Пловдив)
+LOCATION:Държавен куклен театър Пловдив\, Пл
+ овдив
+DESCRIPTION:Любимата детска приказка за живо
+ тните в ръкавичката\; второ представлен
+ ие от 11:45 ч.\n\nПроверете часа при организ
+ атора. Пловдив Днес: https://stu1901321033.github.io/plo
+ vdiv-dnes/#events
+URL:https://pptheatre.com/bg/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:48af8a3b1ad9cca2fc1a@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270116T190000
+DTEND;TZID=Europe/Sofia:20270116T210000
+SUMMARY:„Лепило за брада“ (семеен мюзикъл\,
+  Опера Пловдив)
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Семеен детски мюзикъл по музика н
+ а Стефан Вълдобрев на сцената на Дома н
+ а културата.\n\nПроверете часа при орган
+ изатора. Пловдив Днес: https://stu1901321033.github.io
+ /plovdiv-dnes/#events
+URL:https://operaplovdiv.bg/
+END:VEVENT
+BEGIN:VEVENT
+UID:b2e1e6da5a84adfd2558@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270117T103000
+DTEND;TZID=Europe/Sofia:20270117T123000
+SUMMARY:„Принцесата и граховото зърно“
+LOCATION:Държавен куклен театър Пловдив\, Пл
+ овдив
+DESCRIPTION:Куклено представление за деца. Иг
+ рае се и в 11:45 ч.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+URL:https://pptheatre.com/bg/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:34791ac742b3658dd13f@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270121T190000
+DTEND;TZID=Europe/Sofia:20270121T210000
+SUMMARY:„Малкият принц“
+LOCATION:Държавен куклен театър Пловдив\, ул
+ . „Христо Г. Данов“ 14\, Пловдив
+DESCRIPTION:Спектакъл за възрастни с деца на 
+ сцената на Държавен куклен театър Плов
+ див.\n\nПроверете часа при организатора. 
+ Пловдив Днес: https://stu1901321033.github.io/plovdiv-dnes/#e
+ vents
+URL:https://pptheatre.com/bg/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:e06e77b381378f4be607@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270123T103000
+DTEND;TZID=Europe/Sofia:20270123T123000
+SUMMARY:„Доктор Дулитъл“
+LOCATION:Държавен куклен театър Пловдив\, ул
+ . „Христо Г. Данов“ 14\, Пловдив
+DESCRIPTION:Детски куклен спектакъл в Държав
+ ен куклен театър Пловдив.\n\nПроверете ч
+ аса при организатора. Пловдив Днес: https:/
+ /stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://pptheatre.com/bg/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:a991389f1b81efa1120b@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270124T103000
+DTEND;TZID=Europe/Sofia:20270124T123000
+SUMMARY:„Храбрият дървар“
+LOCATION:Държавен куклен театър Пловдив\, Пл
+ овдив
+DESCRIPTION:Куклено представление за деца. Иг
+ рае се и в 11:45 ч.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+URL:https://pptheatre.com/bg/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:88511f9b9ccbfea23a80@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270130T103000
+DTEND;TZID=Europe/Sofia:20270130T123000
+SUMMARY:„Мечо Пух“
+LOCATION:Държавен куклен театър Пловдив\, Пл
+ овдив
+DESCRIPTION:Куклено представление за деца. Иг
+ рае се и в 11:45 ч.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+URL:https://pptheatre.com/bg/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:2aa609b16e96ecb1729d@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270131T103000
+DTEND;TZID=Europe/Sofia:20270131T123000
+SUMMARY:„Невидимият Тонино“
+LOCATION:Държавен куклен театър Пловдив\, Пл
+ овдив
+DESCRIPTION:Куклено представление за деца. Иг
+ рае се и в 11:45 ч.\n\nПроверете часа при орг
+ анизатора. Пловдив Днес: https://stu1901321033.githu
+ b.io/plovdiv-dnes/#events
+URL:https://pptheatre.com/bg/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:3b0c3c49ca8d4ed011fb@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270206T170000
+DTEND;TZID=Europe/Sofia:20270206T190000
+SUMMARY:„Синът на маймуните“ (балет)
+LOCATION:Дом на културата „Борис Христов“\,
+  Пловдив
+DESCRIPTION:Историята за Тарзан\, разказана с 
+ танц от Опера Пловдив и подходяща и за д
+ еца. Билети на касата и в Eventim.\n\nПровере
+ те часа при организатора. Пловдив Днес: 
+ https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://operaplovdiv.bg/bg/performance/details?id=545
+END:VEVENT
+BEGIN:VEVENT
+UID:88d2bdff3751c344fb09@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20270410T133000
+DTEND;TZID=Europe/Sofia:20270410T153000
+SUMMARY:„Живите динозаври: В търсене на яйц
+ ето“
+LOCATION:Комплекс С.И.Л.А.\, ул. „Тракия“ 50\, П
+ ловдив
+DESCRIPTION:Семейно шоу с говорещи динозаври\
+ , 70 минути\, за деца над 3 години. Билети о
+ т 10\,50 до 41\,70 € плюс такса.\n\nПроверете ч
+ аса при организатора. Пловдив Днес: https:/
+ /stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://bilet.bg/bg/events/zhivi-dinozavri-v-tursene-na-aytseto-plovd
+ iv-7915
+END:VEVENT
+END:VCALENDAR

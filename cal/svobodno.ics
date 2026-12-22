@@ -1,0 +1,257 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Plovdiv Dnes//BG
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Пловдив Днес · безплатно
+X-WR-TIMEZONE:Europe/Sofia
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Sofia
+BEGIN:DAYLIGHT
+DTSTART:19700329T030000
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0300
+TZNAME:EEST
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+DTSTART:19701025T040000
+TZOFFSETFROM:+0300
+TZOFFSETTO:+0200
+TZNAME:EET
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:1de316b9a2630ef4ec19@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20270104
+TRANSP:TRANSPARENT
+SUMMARY:„Коледа в Пловдив“ — базар и празн
+ ично село
+LOCATION:пл. „Централен“\, Пловдив
+DESCRIPTION:Всеки ден от 10:00 до 22:00 ч. Къщички\, 
+ светлини и безплатни концерти.\n\nПровер
+ ете часа при организатора. Пловдив Днес
+ : https://stu1901321033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:1e204bae654aef4a2210@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20270101
+TRANSP:TRANSPARENT
+SUMMARY:Изложба „Interstitium. Междинно простран
+ ство“ (Румен Читов)
+LOCATION:Временни изложбени зали на ГХГ\, ул.
+  „Княз Александър I“ 15\, Пловдив
+DESCRIPTION:Вход свободен. Ретроспективна жи
+ вописна изложба на пловдивския художни
+ к Румен Читов в залите на Градската худ
+ ожествена галерия.\n\nПроверете часа при
+  организатора. Пловдив Днес: https://stu190132103
+ 3.github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16129
+END:VEVENT
+BEGIN:VEVENT
+UID:0c8f7b46f695da4c5ae6@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20270105
+TRANSP:TRANSPARENT
+SUMMARY:„Дядо Коледа и приятели 2026“
+LOCATION:Зала за камерни изложби\, постоянна
+  експозиция „Мексиканска графика“ на 
+ ГХГ\, ул. „Артин Гидиков“ 11\, Пловдив
+DESCRIPTION:Вход свободен. Традиционната кол
+ една изложба на Градската художествена
+  галерия – Пловдив\, част от програмата 
+ „Светлина и надежда в Стария град“.\n\nП
+ роверете часа при организатора. Пловди
+ в Днес: https://stu1901321033.github.io/plovdiv-dnes/#events
+URL:https://www.galleryplovdiv.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:7bc5334141eefb5e163c@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261224T120000
+DTEND;TZID=Europe/Sofia:20261224T140000
+SUMMARY:Коледен концерт на Духов оркестър 
+ — Пловдив
+LOCATION:Стълбите на „Каменица“\, Пловдив
+DESCRIPTION:Диригент Николай Гешев. Вход своб
+ оден.\n\nПроверете часа при организатора
+ . Пловдив Днес: https://stu1901321033.github.io/plovdiv-dnes/
+ #events
+END:VEVENT
+BEGIN:VEVENT
+UID:008fddc50977a16fe097@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261225T170000
+DTEND;TZID=Europe/Sofia:20261225T190000
+SUMMARY:Коледен концерт на Стенли
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. Коледен концерт на
+  открито на обичания български изпълни
+ тел Стенли.\n\nПроверете часа при органи
+ затора. Пловдив Днес: https://stu1901321033.github.io/p
+ lovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:ff57978771a1381e9fde@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261226T120000
+DTEND;TZID=Europe/Sofia:20261226T140000
+SUMMARY:„Коледна магия“ – Art Voice Centre
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. Празничен концерт 
+ с млади солисти и групи от музикална шк
+ ола Art Voice Centre с ръководител Румяна Иван
+ ова.\n\nПроверете часа при организатора. 
+ Пловдив Днес: https://stu1901321033.github.io/plovdiv-dnes/#e
+ vents
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:76bd029ebe83c33d69ce@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261226T170000
+DTEND;TZID=Europe/Sofia:20261226T190000
+SUMMARY:Концерт на група „Mystic“ и балет „Ел
+ ектра“
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. Музикално-танцов с
+ пектакъл на открито с група „Mystic“ и ба
+ лет „Електра“.\n\nПроверете часа при ор
+ ганизатора. Пловдив Днес: https://stu1901321033.git
+ hub.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:c64ecccb692e6b082d50@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+TRANSP:TRANSPARENT
+SUMMARY:Борис Христов — концерт
+LOCATION:„Коледа в Пловдив“\, пл. „Централе
+ н“\, Пловдив
+DESCRIPTION:Вход свободен.\n\nПроверете часа п
+ ри организатора. Пловдив Днес: https://stu19013
+ 21033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:58887a7ddbd4e0191faf@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261227T110000
+DTEND;TZID=Europe/Sofia:20261227T130000
+SUMMARY:Празничен концерт на Духов оркестъ
+ р — Пловдив
+LOCATION:Стълбите на „Каменица“\, Пловдив
+DESCRIPTION:Вход свободен.\n\nПроверете часа п
+ ри организатора. Пловдив Днес: https://stu19013
+ 21033.github.io/plovdiv-dnes/#events
+END:VEVENT
+BEGIN:VEVENT
+UID:05a26b994a405b4e5904@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261227T120000
+DTEND;TZID=Europe/Sofia:20261227T140000
+SUMMARY:„Коледни чудеса в страната на тала
+ нтите“
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. Празничен детски к
+ онцерт с водеща Ася Антонова и млади из
+ пълнители от предаването „Ася в страна
+ та на талантите“.\n\nПроверете часа при 
+ организатора. Пловдив Днес: https://stu1901321033
+ .github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:2cf1ab65ff7f37e61dd3@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261227T170000
+DTEND;TZID=Europe/Sofia:20261227T190000
+SUMMARY:Концерт на Йордан Петев и One Band
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. Вечерен празничен 
+ концерт на откритата сцена на главната 
+ улица.\n\nПроверете часа при организатор
+ а. Пловдив Днес: https://stu1901321033.github.io/plovdiv-dne
+ s/#events
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:3888d6cede9c96d7ece4@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261228T120000
+DTEND;TZID=Europe/Sofia:20261228T140000
+SUMMARY:Концерт на Детската танцова школа к
+ ъм ансамбъл „Тракия“
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. Фолклорен концерт 
+ на Детската танцова школа при ансамбъл 
+ „Тракия“ с художествен ръководител Пе
+ тя Доневска.\n\nПроверете часа при орган
+ изатора. Пловдив Днес: https://stu1901321033.github.io
+ /plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:648f5b2e9230fdfd88dd@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261228T170000
+DTEND;TZID=Europe/Sofia:20261228T190000
+SUMMARY:Концерт на Атанас Паскалев – Начо П
+ аскал
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. Вечерен шоу концер
+ т с латино\, регетон и поп ритми на откри
+ тата сцена.\n\nПроверете часа при органи
+ затора. Пловдив Днес: https://stu1901321033.github.io/p
+ lovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:005ce510adc4793cbae0@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Sofia:20261231T220000
+DTEND;TZID=Europe/Sofia:20270101T000000
+SUMMARY:Новогодишна нощ: Б.Т.Р.\, D2 и „Молец“
+LOCATION:Открита сцена\, пл. „Стефан Стамбол
+ ов“\, Пловдив
+DESCRIPTION:Вход свободен. 22:00 Б.Т.Р.\; 22:50 D2\; 23:35
+  ансамбъл „Тракия“\; 00:00 празнична заря
+ \; 00:05 ансамбъл „Тракия“\; 00:30–01:30 „Моле
+ ц“ (Крис Макаров и Юли Славчев). Водещ: Д
+ еян Славчев – Део.\n\nПроверете часа при 
+ организатора. Пловдив Днес: https://stu1901321033
+ .github.io/plovdiv-dnes/#events
+URL:https://www.visitplovdiv.com/en/node/16125
+END:VEVENT
+BEGIN:VEVENT
+UID:8aee0bb005601cafda99@plovdiv-dnes
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+TRANSP:TRANSPARENT
+SUMMARY:Новогодишен концерт
+LOCATION:„Коледа в Пловдив“\, пл. „Централе
+ н“\, Пловдив
+DESCRIPTION:Вход свободен.\n\nПроверете часа п
+ ри организатора. Пловдив Днес: https://stu19013
+ 21033.github.io/plovdiv-dnes/#events
+END:VEVENT
+END:VCALENDAR
