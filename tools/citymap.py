@@ -129,6 +129,12 @@ for f in sorted(ov, key=lambda f: -f["properties"]["confidence"]):
     if not a and not p.get("phones"): continue
     if len(n) > 60 or BAD.search(n) or re.search(r"[؀-ۿ一-鿿]|\bкв\.? ?м|обяви|продава", n, re.I): continue
     lo, la = f["geometry"]["coordinates"]; add(n, ty, la, lo, a, phone((p.get("phones") or [""])[0]), web((p.get("websites") or [""])[0]), "", "ov")
+# безименните гледки се наричат по най-близкото тепе или място от нашите
+HILL = [("Небет тепе","Небет тепе"),("Сахат тепе и Часовниковата кула","Сахат тепе"),("Паметникът „Альоша“","Бунарджика"),("Младежки хълм","Младежки хълм"),("Античен театър","Античния театър"),("Гребна база","Гребната база")]
+for x in out:
+    if x["t"] == "viewpoint" and not x["n"]:
+        d, h = min((dist((x["la"], x["lo"]), CO[a][:2]), b) for a, b in HILL if a in CO)
+        if d < 450: x["n"] = f"Гледка при {h}"
 gi = {g[0]: i for i, g in enumerate(G)}; used = [k for k in T if any(x["t"] == k for x in out)]; ti = {k: i for i, k in enumerate(used)}
 rows = []
 for x in sorted(out, key=lambda x: (ti[x["t"]], x["n"])):
