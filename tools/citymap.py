@@ -82,6 +82,7 @@ def web(u):
     u = (u or "").strip().split(";")[0]
     if not u or re.search(r"[\s<>\"']", u): return ""
     if not re.match(r"https?://", u): u = "https://" + u
+    if "internazionale" in u.lower(): return "" # изтекъл домейн
     return u.split("?")[0] if len(u) < 110 else ""
 # граници на районите
 ray = []
@@ -93,7 +94,7 @@ def rayon(la, lo):
         if sum((a[0] > la) != (b[0] > la) and lo < (b[1]-a[1])*(la-a[0])/(b[0]-a[0]) + a[1] for a, b in S) % 2: return i
     return -1
 S = open(f"{R}/index.html", encoding="utf8").read(); CO = json.loads(re.search(r"const COORDS = (\{.*?\});", S)[1]); ours = [(key(n), v[:2]) for n, v in CO.items()]
-BAD = re.compile(r"car wash|автомивк|електромобил|estate|имоти|coworking|нейлз|nails|дентал|dental|ltd\b|eоod\b|еоод|ремонт|курсове|академия по", re.I)
+BAD = re.compile(r"car wash|автомивк|електромобил|estate|имоти|coworking|нейлз|nails|дентал|dental|ltd\b|eоod\b|еоод|ремонт|курсове|академия по|зоопарк", re.I)
 grid = collections.defaultdict(list); out = []; stat = collections.Counter()
 def near(la, lo, r=1): a, b = int(la*900), int(lo*670); return [x for i in range(-r, r+1) for j in range(-r, r+1) for x in grid[a+i, b+j]]
 def add(n, ty, la, lo, ad, ph, wb, hr, src):
