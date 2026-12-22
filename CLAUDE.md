@@ -31,7 +31,7 @@
 - Нови места: JSON с полетата на `PX` + `n c h lat lng coordSource` → скрипт като в git историята; после пусни `citymap.py`, за да няма повторения.
 - `manifest.webmanifest` + `icon-*.png`: сайтът се слага на началния екран (само на github.io).
 - 📲 `cal/*.ics`: календари за абонамент от `EVENTS`; прави ги `rotate.js`, а след ръчна промяна на събития — `node tools/ics.js`.
-- Адреси: `#home #news #events #places #map #walks #trips #free #transport #useful …`. Външни снимки са блокирани → всичко е в `img/` (до ~300 KB, 1200 px).
+- Адреси: `#home #news #events #places #map #walks #trips #povod #novo #guide #free #transport #useful …`. Външни снимки са блокирани → всичко е в `img/` (до ~300 KB, 1200 px).
 - Цветът за текст в теракота е `--tt` (четим в двете теми), `--terra` е само за фон. Всичко се гледа и в тъмна тема: собственикът я ползва.
 - GitHub Pages се обновява за 1–2 мин.; телефонът пази старото до 10 мин. — кажи му да опресни.
 

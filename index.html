@@ -130,7 +130,7 @@ header nav a:hover{background:var(--terra2)}
     <details open><summary>📰 Новини</summary><a href="#news">Всички новини</a><a href="#city">🏙️ Пловдив</a><a href="#roads">🚗 Пътища и транспорт</a><a href="#orig">💡 Наши анализи</a><a href="#pol">🇧🇬 България</a><a href="#sport">⚽ Спорт</a><a href="#show">📺 Шоу и ТВ</a></details>
     <details><summary>📅 Какво да правим</summary><a href="#events">🎉 Събития</a><a href="#map">🗺️ Карта</a><a href="#sights">🏛️ Какво да видим</a><a href="#museums">🖼️ Музеи</a><a href="#parks">🌳 Паркове</a><a href="#kids">🧸 За деца</a><a href="#fitness">🏋️ Спорт и фитнес</a></details>
     <details><summary>🍔 Храна и пазаруване</summary><a href="#restaurants">🍽️ Ресторанти</a><a href="#cafes">☕ Кафенета и барове</a><a href="#shopping">🛍️ Пазаруване</a></details>
-    <details><summary>🏠 Живот в Пловдив</summary><a href="#guide">👋 Първи път в Пловдив</a><a href="#faq">❓ Въпроси</a><a href="#walks">🚶 Маршрути</a><a href="#trips">🚗 Около Пловдив</a><a href="#novo">🆕 Ново в града</a><a href="#useful">📞 Полезно</a><a href="#transport">🚌 Транспорт</a><a href="#free">🆓 Безплатно</a><a href="#suggest">💡 Предложи място/събитие</a></details>
+    <details><summary>🏠 Живот в Пловдив</summary><a href="#guide">👋 Първи път в Пловдив</a><a href="#faq">❓ Въпроси</a><a href="#walks">🚶 Маршрути</a><a href="#trips">🚗 Около Пловдив</a><a href="#povod">🎯 За всеки повод</a><a href="#novo">🆕 Ново в града</a><a href="#useful">📞 Полезно</a><a href="#transport">🚌 Транспорт</a><a href="#free">🆓 Безплатно</a><a href="#suggest">💡 Предложи място/събитие</a></details>
     <div class="hoods"><b>ТВОЯТ КВАРТАЛ</b><div id="hoodChips"></div></div>
     <p class="about">„Пловдив Днес“ е независим гид за града — новини, събития и места, написани ясно и без реклами.</p>
   </div>
@@ -470,6 +470,14 @@ a.pl{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
     <p class="sugi">Готови подредби на места от сайта — тръгнете от първото и вървете в реда. Времената са ориентировъчни и зависят от темпото ви и от това колко музея влизате.</p>
     <p class="noprint"><button type="button" class="btn" id="walkPrint">🖨️ Принтирай маршрутите</button> <span class="note" id="walkPrintN"></span></p>
     <div id="walkList"></div>
+  </div>
+</section>
+<section id="povod" data-view="povod">
+  <div class="wrap">
+    <h2>🎯 За всеки повод</h2>
+    <p class="lead">Къде за закуска, къде с гледка, къде до късно — кратки списъци с причина защо.</p>
+    <div class="cats" id="poF" role="group" aria-label="Повод"></div>
+    <div class="plan" id="poL"></div>
   </div>
 </section>
 <section id="novo" data-view="novo">
@@ -2029,6 +2037,19 @@ const HOL = /^(1\.1|3\.3|1\.5|6\.5|24\.5|6\.9|22\.9|2[4-6]\.12)$/;
 const EASTER = {2027:[5,2],2028:[4,16],2029:[4,8],2030:[4,28]};
 const isHol = n => { if (HOL.test(n.getDate() + "." + (n.getMonth() + 1))) return true; const e = EASTER[n.getFullYear()]; if (!e) return false; const d = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(n.getFullYear(), e[0] - 1, e[1])) / 864e5); return d >= -2 && d <= 1; };
 const openNow = p => { if (p.tclosed) return false; const n = new Date(); if (isHol(n) && !/^денонощно|00:00–24:00/i.test(p.hrs || "")) return null; return parseHrs(p.hrs, n); };
+/* 🎯 за всеки повод: подбрани на ръка [име, защо]; затворените отпадат сами */
+{ const LI = [
+  ["🥐 Закуска", [["Daglov Bakeshop","Кроасани и хляб с квас, отваря в 6:00 в делник"],["Freyja Bakery","Скандинавска пекарна: канелени кифлички и спешълти кафе"],["UTRŌ Brunch Lounge","Шакшука, тостове с бурата и авокадо"],["Casa Petraglia","Италианска закуска от 8:00 до Цар-Симеоновата градина"],["Cinderella’s Cakes","Торти, матча и брънч в Кършияка, от 8:00"],["Хлебарница Капана","Хляб от пещ на дърва и кроасани с бадемов крем"],["Énya atelier","Късна закуска с билки и диви плодове"],["Dealicious Coffee & Food","Меню, което се сменя всяка седмица, и кафе, печено на място"],["Torro Grande","Работи от 7:30, има място и за голяма компания"]]],
+  ["🌅 С гледка", [["Victoria — терасата на Марково тепе","Голяма тераса към Бунарджика и „Альоша“"],["Rahat Tepe","Скара на върха на Стария град, целият Пловдив отдолу"],["The Whisky Library","Панорамният етаж на хотел Radisson и над 350 вида уиски"],["Bar The Post","Балкон над площада и Римския форум"],["Филипополис","Тераса и градина над покривите на Капана"],["Сладкарница „Стената“","Тих двор с поглед към тепето"],["Небет тепе","Безплатно и най-хубаво 20–30 минути преди залез"],["Паметникът „Альоша“","Панорама към целия град и Родопите"],["Сахат тепе и Часовниковата кула","Спокойна гледка на две крачки от Главната"]]],
+  ["🎷 Жива музика", [["Джаз клуб „В Джаза“","Само джаз на живо, обикновено от четвъртък до събота"],["Bee Bop Café","Джаз клубът на Пловдив от 2013 г."],["Lo/Hi Craft Space","Акустични концерти и крафт бира"],["Rock Bar Download","Рок и метъл сцена с концерти и диджеи"],["Пивоварница FRIK&S","Концерти в стара пивоварна, бира от собствен казан"],["Plovdiv Event Center","Голямата зала за рок, поп и рап в Източните казарми"],["Musoni","Често с пиано — попитайте в кои вечери"],["Hemingway","Вечеря, понякога с пиано на живо"]]],
+  ["🧸 С деца", [["ASADO","Детски кът със шест зони, батути и нинджа трасе"],["Рибарника","Два къта с аниматори и езерца в градината"],["Касапи","Голям детски кът и градина в Коматево"],["Note di Vino","Голяма градина, детски кът и безплатен паркинг"],["Рандеву","Лятна градина с площадка в Кючук Париж"],["Just Cakes","Сладкарница с детски кът в Тракия"],["Caramello Kids (ресторант с детски център)","Ресторант и детски център в едно"]]],
+  ["🌙 До късно", [["Но сенс клуб","Капана"],["СандъкЪ Whisky & Gin bar","Капана"],["The Trap","Капана"],["Rock Bar Download","Център"],["Bar The Post","Център"],["Бар „Железарията“","Капана"],["Миконос","Рибен ресторант край Гребната база"],["Касапи","За месо до 1:00"],["Porto Greco","До 1:00 в петък и събота, Тракия"]], 1],
+  ["🕯️ Специална вечер", [["Бистро „Блян“","Едно дегустационно меню за всички, само с резервация"],["Филипополис","Авторска кухня във виенски интериор"],["Hemingway","Съвременна европейска кухня в центъра"],["Бистро „Петел“","Френска кухня срещу Халите"],["Molé","Тухлени стени и вътрешна градина"],["d'Asti Osteria Italiana","Италианска остерия с малък закътан двор"],["Pizzeria Reggiano","При повод подреждат маса със свещи"]]],
+  ["🌱 Веган", [["Veggic","Изцяло веган: бургери, пици, хумус"],["Brunch & Munch","Вегетариански и веган брънч в Каменица"],["Green Library","Сурови торти, фрешове и смути купи"],["Just Cakes","Торти без глутен, без захар и веган"],["Pizza Lab","Има веган и безглутенови пици"],["Skapto Burgers, Beers and Fries","Веган бургери и крафт бира"]]]]; let f = 0;
+  const dr = () => { const [, L, hr] = LI[f]; $("poF").innerHTML = LI.map(([n], i) => `<button type="button" data-i="${i}" aria-pressed="${i === f}">${n}</button>`).join("");
+    $("poL").innerHTML = L.map(([n, w]) => [PLACES.find(x => x.n === n), w]).filter(([p]) => p && !p.closed && !p.tclosed).map(([p, w]) => `<a class="st" href="#${p.id}">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : `<i>${CAT_EMOJI[p.c] || "📍"}</i>`}<span><b>${esc(p.n.split(" — ")[0])}</b><small>${esc(w)}${hr && p.hrs ? "<br>🕒 " + esc(p.hrs) : hr ? "" : " · " + esc(p.h)}${openNow(p) === true ? ' · <b style="display:inline;color:#2fa36b">отворено сега</b>' : ""}</small></span></a>`).join(""); };
+  $("poF").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { f = +b.dataset.i; dr(); } }); dr();
+  LI.forEach(l => l[1].forEach(([n]) => { if (!PLACES.some(x => x.n === n)) console.error("план: няма", n); })); }
 const openChip = p => { const o = openNow(p), n = new Date(); return o === null ? (p.hrs && isHol(n) ? `<span class="opn n">📅 Празник — проверете часовете</span>` : "") : `<span class="opn ${o ? "y" : "n"}">${o ? "🟢 Отворено сега" : "🔴 Затворено сега"}</span>`; };
 
 /* места */
@@ -2173,7 +2194,7 @@ const C = [
   ["parks","🌳","Паркове",`${pc("Паркове")} места`,"#3fa34d"],
   ["kids","🧸","За деца",`${pc("За деца")} места`,"#f2b705"],
   ["pets","🐾","Домашни любимци",`${pc("Домашни любимци")} места`,"#8d6e63"],
-  ["schools","🏫","Училища и градини",`${pc("Училища и градини")} места`,"#3d6fb4"],
+  ["povod","🎯","За всеки повод","Закуска, гледка, до късно","#c2185b"],
   ["free","🆓","Безплатно","Места и събития","#e07a2e"],
   ["fitness","🏋️","Спорт и фитнес",`${pc("Спорт")} места`,"#1e88a8"],
   ["shopping","🛍️","Пазаруване",`${pc("Пазаруване")} места`,"#d6457f"],
