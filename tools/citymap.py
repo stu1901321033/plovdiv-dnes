@@ -82,7 +82,7 @@ def web(u):
     u = (u or "").strip().split(";")[0]
     if not u or re.search(r"[\s<>\"']", u): return ""
     if not re.match(r"https?://", u): u = "https://" + u
-    if "internazionale" in u.lower(): return "" # изтекъл домейн
+    if re.search(r"internazionale|memorybg\.net|marmalad\.bg|gustobg", u.lower()): return "" # изтекли или чужди домейни
     return u.split("?")[0] if len(u) < 110 else ""
 # граници на районите
 ray = []
