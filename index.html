@@ -334,7 +334,7 @@ a.ev{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
     <div class="evv" id="evV" role="group" aria-label="Изглед"><button type="button" data-v="list" aria-pressed="true">☰ Списък</button><button type="button" data-v="cal" aria-pressed="false">📅 Календар</button></div>
     <div class="cal" id="evCal" hidden></div>
     <div class="evs" id="evList"></div>
-    <p class="note" id="evNote">Последна проверка: 17.12.2026.</p>
+    <p class="note" id="evNote">Последна проверка: 22.12.2026.</p>
   </div>
 </section>
 
@@ -453,6 +453,7 @@ a.pl{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
 .mapnote a{font-weight:800;color:var(--tt)}
 .mapbar #mapPark{background:#1e6fe0}.mapbar #mapPark[aria-pressed="true"]{outline:3px solid #8fc0ff}.parkleg{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:.93rem;line-height:1.5}.parkleg i{display:inline-block;width:22px;height:6px;border-radius:3px;background:#1e6fe0;opacity:.7;vertical-align:middle;margin-right:6px}.parkleg b.g{color:#1f8a4c}.parkleg small{display:block;opacity:.75;margin-top:6px}.pkb ul{margin:6px 0 0;padding-left:18px}
 
+.mapbar #mapCity{background:#7a5cc7}.mapbar #mapCity[aria-pressed="true"]{outline:3px solid #cdbcff}#cityL .ci{display:flex;gap:10px;align-items:center;width:100%;text-align:start;font:inherit;color:inherit;padding:10px 12px;margin:0 0 8px;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer}#map [hidden]{display:none!important}#cityL .ci b,#cityL .ci small{display:block}#cityL .ci small{color:var(--soft)}#cityL .ci>span:first-child{font-size:22px}.cpin{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #7a5cc7;font-size:16px;box-shadow:0 1px 5px #0006}.cclu{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#7a5cc7;color:#fff;font:800 13px sans-serif;border:3px solid #ffffffb0;box-shadow:0 1px 6px #0006}
 .mapbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .mapbar button{font:inherit;font-weight:800;min-height:44px;padding:0 16px;border-radius:99px;border:0;background:#2b7bb9;color:#fff;cursor:pointer}
 #mapDet{margin:14px 0;border:2px solid var(--terra);border-radius:18px;background:var(--bg);overflow:clip}#mapDet .mdhd{display:flex;justify-content:flex-end;padding:10px 12px;background:var(--card,#fff);position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}#mapDet .mdhd button{border:0;background:var(--terra,#b4472a);color:#fff;border-radius:999px;padding:11px 22px;min-height:44px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 2px 8px #0003}#mapDet .mdbody{padding:0 14px 14px}
@@ -464,11 +465,13 @@ a.pl{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s
   <div class="wrap">
     <a class="sback" href="#" data-back>← Назад</a>
     <h2>🗺️ Карта на Пловдив</h2>
-    <p class="lead">Всички места и събития на една карта. Изберете категория или натиснете „Къде съм“ — ще ви предложим най-добрите места наоколо, като отчитаме и оценката, и разстоянието. По-големите точки са по-високо оценени, а 🏆 със златен кант са топ изборите.</p>
+    <p class="lead">Нашите проверени места и събитията за месеца. <b>🏙️ Целият град</b> добавя още над 1800 заведения, гледки, паркове, музеи и аптеки.</p>
     <div class="cats" id="mapF" role="group" aria-label="Категории на картата"></div>
-    <div class="mapbar"><button type="button" id="mapPark" aria-pressed="false">🅿️ Паркиране</button><button type="button" id="mapMe">📍 Къде съм</button><span id="mapTrk"></span></div>
+    <div class="mapbar"><button type="button" id="mapPark" aria-pressed="false">🅿️ Паркиране</button><button type="button" id="mapCity" aria-pressed="false">🏙️ Целият град</button><button type="button" id="mapMe">📍 Къде съм</button><span id="mapTrk"></span></div>
+    <div id="cityP" hidden><input class="evq" id="cityQ" type="search" placeholder="🔍 Име, улица или вид, напр. пицария" aria-label="Търсене в целия град"><div class="cats" id="cityG" role="group" aria-label="Видове места в целия град"></div></div>
     <div class="mapw"><div id="mapEl" role="application" aria-label="Карта"></div><div class="mapnote" id="mapNote" hidden></div></div>
     <div class="parkleg" id="parkLeg" hidden></div>
+    <div id="cityL" hidden></div>
     <div id="mapDet" hidden></div>
     <div class="nearhd"><h3 id="nearH">📍 Най-близо до центъра</h3>
       <div class="cats nearm" id="nearM" role="group" aria-label="Подредба"><button type="button" data-m="best" aria-pressed="true">⭐ Най-добри наблизо</button><button type="button" data-m="near" aria-pressed="false">📍 Най-близо</button></div></div>
@@ -757,7 +760,6 @@ const EVENTS = [
   {t:"Candlelight: „Четирите сезона“ на Вивалди", from:"2027-01-24", to:"2027-02-14", place:"Военен клуб – Пловдив", hood:"Център", info:"Концерт на свещи, около 60 минути. Билети от 30 € (Fever). Конкретните дати и часове — в продажбата на билети. Над 8 г.; под 16 г. с придружител."},
   {t:"„Коледа в Пловдив“ — базар и празнично село", from:"2026-11-20", to:"2027-01-03", place:"пл. „Централен“", hood:"Център", info:"Всеки ден от 10:00 до 22:00 ч. Къщички, светлини и безплатни концерти."},
   {t:"ICE PARK — ледена пързалка", from:"2026-12-11", to:"2027-01-17", place:"пл. „Централен“ 1", hood:"Център", info:"Всеки ден. Кънки под наем и помощни тренажори за деца."},
-  {t:"„INTERSTITIUM. Междинно пространство“", from:"2026-12-01", to:"2026-12-22", place:"Градска художествена галерия", hood:"Център", info:"Временна изложба."},
   {t:"„Коледна приказка“", from:"2026-12-22", place:"Драматичен театър Пловдив", hood:"Център", info:"Празничен спектакъл."},
   {t:"Коледен концерт на Духов оркестър — Пловдив", from:"2026-12-24", time:"12:00", place:"Стълбите на „Каменица“", hood:"Център", info:"Диригент Николай Гешев. Вход свободен."},
   {t:"Празничен концерт на Биг Бенд Пловдив", from:"2026-12-25", time:"12:00", place:"Открита сцена, пл. „Стефан Стамболов“", hood:"Център", info:"Традиционният коледен концерт, диригент Николай Гешев."},
@@ -1479,27 +1481,36 @@ const evKind = e => { const x = (e.t + " " + e.place + " " + e.info).toLowerCase
   if (/пързал|ice park/.test(x)) return "ice";
   if (/базар|фест|коледа в пловдив“ —|село/.test(x)) return "fair";
   if (/куклен/.test(x)) return "kids";
-  if (/театър|опера|дом на културата|базилика|галерия|постановк|ирини/.test(x)) return "hall";
-  if (/bar|café|кафе|бар/i.test(x)) return "club";
   if (/крос|бяган/.test(x)) return "run";
-  return "open"; };
+  if (/изложени|експо|форум|агра|винария/.test(e.t.toLowerCase())) return "expo";
+  if (/баскетбол|волейбол|футбол|нбл|шампионат|турнир| срещу /.test(x)) return "sport";
+  if (/изложба|експозиц|музей|галерия/.test(x)) return "show";
+  if (/театър|опера|дом на културата|базилика|постановк|ирини|candlelight/.test(x)) return "hall";
+  if (/(^|[^а-яa-z])(bar|club|event center|café|caffe|кафе|бар|клуб)([^а-яa-z]|$)|парти/.test(e.place.toLowerCase().replace("военен клуб", "") + " " + e.t.toLowerCase())) return "club";
+  if (/стълбите|на открито|открита(та)? сцена|площад|(^|[^а-я])пл\. |градина|парк |главната/.test(x)) return "open";
+  return "hall"; };
 const EV_TIPS = {
   fair:["Целия ден, но най-оживено е вечер след 18:00 ч. и в събота и неделя.","За спокойна разходка с деца — делничен ден преди обед. За светлините и атмосферата — след залез (около 17:00 ч.)."],
   ice:["Най-много хора има следобед и вечер, особено в събота и неделя и по празниците.","Ако сте начинаещи или с малки деца — пробвайте делник сутрин, когато ледът е по-свободен."],
-  kids:["Залата е малка и коледните представления за деца се пълнят бързо.","Купете билети предварително и елате 15 мин. по-рано — малките зрители сядат отпред."],
+  kids:["Залата е малка и представленията в събота и неделя се пълнят бързо.","Купете билети предварително и елате 15 мин. по-рано — малките зрители сядат отпред."],
   hall:["Местата са с билети — купете предварително, особено за премиери и уикенди.","Елате 15–20 мин. по-рано за гардероба и местата."],
   open:["Пред сцената се събират много хора точно преди началото.","Елате 20–30 мин. по-рано за добро място; облечете се топло — събитието е на открито."],
   ny:["Най-многолюдната нощ в годината — центърът е пълен още от 22:00 ч.","Уговорете се къде да се срещнете, ако се изгубите; пазете децата близо до вас; не се качвайте с кола в центъра."],
   club:["Клубните концерти се пълнят около началото; капацитетът е ограничен.","Проверете дали има предварителна продажба или резервация."],
+  sport:["Най-много хора влизат в последните 20–30 минути преди началото.","Проверете часа в деня на мача — програмата понякога се мести."],
+  show:["Най-спокойно е в делничен ден; в деня на откриването има най-много хора.","Проверете работното време на залата — повечето галерии и музеи не работят в понеделник."],
+  expo:["Най-много хора има в събота и неделя.","За спокойно разглеждане изберете делничен ден сутрин."],
   run:["Елате поне 30 мин. по-рано за записване и загрявка.","Облечете детето на пластове — сутрин е студено."]};
-const EV_WHO = {fair:"За всички — семейства, деца, приятели, туристи.", ice:"За всички възрасти; има помощни тренажори за малките.", kids:"За деца (най-вече 3–10 г.) и родители.", hall:"За възрастни и по-големи деца.", open:"За всички — събитие на открито.", ny:"За всички, но с малки деца бъдете внимателни в тълпата.", club:"За възрастни.", run:"За деца, с родители."};
+const EV_WHO = {sport:"За фенове и семейства.", show:"За всички, които обичат изкуство и история.", expo:"За всички — и за специалисти, и за любители.", fair:"За всички — семейства, деца, приятели, туристи.", ice:"За всички възрасти; има помощни тренажори за малките.", kids:"За деца (най-вече 3–10 г.) и родители.", hall:"За възрастни и по-големи деца.", open:"За всички — събитие на открито.", ny:"За всички, но с малки деца бъдете внимателни в тълпата.", club:"За възрастни.", run:"За деца, с родители."};
 const evPrice = e => { const x = e.t + " " + e.info;
   if (/вход свободен|безплатн/i.test(x)) return ["🆓 Вход свободен.", 1];
   if (/ice park|пързал/i.test(x)) return ["Платено — билет за пързаляне и отделно кънки под наем. Текущата цена проверете на касата на място.", 0];
+  const eur = e.info.match(/(?:от |до )?\d+(?:[.,]\d+)?(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?\s*(?:€|евро|EUR)/i);
+  if (eur) return [`🎟️ ${eur[0]} — проверете текущата цена при организатора.`, 0];
   if (/крос/i.test(x)) return ["Проверете условията за участие при организатора (Община Пловдив).", 0];
   return ["Не сме потвърдили цената — проверете при организатора или в сайтовете за билети.", 0]; };
 const evPage = e => {
-  const f = parse(e.from), k = evKind(e), [price, free] = evPrice(e), tips = /до запълване/.test(e.info) ? ["Входът е свободен, но местата са ограничени — влиза се до запълване на залата.","Елате 20–30 мин. по-рано, за да сте сигурни, че ще има място."] : EV_TIPS[k];
+  const f = parse(e.from), k = evKind(e), [price, free] = evPrice(e), tips = /до запълване/.test(e.info) ? ["Входът е свободен, но местата са ограничени — влиза се до запълване на залата.","Елате 20–30 мин. по-рано, за да сте сигурни, че ще има място."] : free && k === "hall" ? ["Входът е свободен — местата се заемат по реда на идване.","Елате 15–20 мин. по-рано за по-добро място."] : EV_TIPS[k];
   const when = e.to ? `${full.format(f)} – ${full.format(parse(e.to))}` : full.format(f) + (e.time ? `, от ${e.time} ч.` : "");
   const center = e.hood === "Център" || e.hood === "Капана" || e.hood === "Старият град";
   const vn = venue(e);
@@ -1514,7 +1525,7 @@ const evPage = e => {
   const tix = "https://www.google.com/search?q=" + encodeURIComponent(e.t.replace(/[„“]/g, "") + " Пловдив билети");
   const sc = /🎄|⛸️/.test(evEmoji(e)) ? scene("xmas") : "";
   const others = evs.filter(x => x !== e).slice(0, 4);
-  return `${sc || `<div class="banner" style="background:linear-gradient(135deg,${({hall:"#7a5cc7,#d6453d",kids:"#e07a2e,#e8b923",open:"#2b7bb9,#2e9e6b",club:"#1d1b3a,#b4472a",ny:"#1d1b3a,#7a5cc7",run:"#2e9e6b,#e8b923"})[k] || "#b4472a,#e9a63b"})"><span class="a-bob" style="filter:drop-shadow(0 4px 10px #0004)">${evEmoji(e)}</span><i></i><i></i></div>`}
+  return `${sc || `<div class="banner" style="background:linear-gradient(135deg,${({hall:"#7a5cc7,#d6453d",sport:"#1e88a8,#2e9e6b",show:"#7e57c2,#c75b39",expo:"#2b7bb9,#7a5cc7",kids:"#e07a2e,#e8b923",open:"#2b7bb9,#2e9e6b",club:"#1d1b3a,#b4472a",ny:"#1d1b3a,#7a5cc7",run:"#2e9e6b,#e8b923"})[k] || "#b4472a,#e9a63b"})"><span class="a-bob" style="filter:drop-shadow(0 4px 10px #0004)">${evEmoji(e)}</span><i></i><i></i></div>`}
   <span class="k k-city">📅 Събитие</span> ${free ? '<span class="free">🆓 Безплатно</span>' : ""}
   <h1>${esc(e.t)}</h1><p class="lede">${esc(e.info)}</p>${e.url ? `<p class="note">📎 Източник: <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc((e.url.match(/^https?:\/\/(?:www\.)?([^/]+)/) || [,"линк"])[1])}</a></p>` : ""}
   <div class="evd">
@@ -1522,7 +1533,7 @@ const evPage = e => {
     <div class="t" style="--c:#d6453d"><span>📍</span><div><b>Къде</b><p>${esc(e.place)}${e.hood ? ` · ${esc(e.hood)}` : ""}</p>${vn ? `<p>🏠 ${esc(vn[1])}</p>` : ""}<div class="evb"><a href="${maps}" target="_blank" rel="noopener">🗺️ Отвори в Карти</a>${vn ? `<a class="alt" href="${vn[2]}" target="_blank" rel="noopener">🌐 Организатор</a>` : ""}${pl ? `<a class="alt" href="#${pl.id}">📍 За мястото</a>` : ""}</div></div></div>
     <div class="t" style="--c:#2e9e6b"><span>💶</span><div><b>Вход</b><p>${esc(price)}</p>${free ? "" : `<div class="evb"><a class="alt" href="${tix}" target="_blank" rel="noopener">🎟️ Търси билети</a></div>`}</div></div>
     <div class="t" style="--c:#7a5cc7"><span>👥</span><div><b>Кога е най-оживено</b><p>${esc(tips[0])}</p><p>${esc(tips[1])}</p></div></div>
-    <div class="t" style="--c:#e07a2e"><span>🧸</span><div><b>За кого</b><p>${esc(EV_WHO[k])}</p></div></div>
+    <div class="t" style="--c:#e07a2e"><span>🧸</span><div><b>За кого</b><p>${esc(EV_WHO[k === "hall" && /динозав|за деца|детск|приказк|семеен/i.test(e.t + e.info) ? "kids" : k])}</p></div></div>
     <div class="t" style="--c:#2b7bb9"><span>🚶</span><div><b>Как да стигнем</b><p>${center ? "В центъра е — най-лесно пеша или с градски транспорт. Паркирането наоколо е в Синя или Зелена зона и по празниците е трудно." : "Проверете маршрута в Карти; оставете време за паркиране."}</p></div></div>
   </div>
   <p class="note">ℹ️ Часовете и програмата може да се променят. „Наш съвет“ е нашата редакционна препоръка, не информация от организатора.</p>
@@ -1588,7 +1599,7 @@ const PLACE_ROUTES = {restaurants:"Ресторанти", cafes:"Кафенет�
 ];
   const byN = n => PLACES.find(x => x.n === n);
   $("walkList").innerHTML = WALKS.map(([em, t, m, c, ns, d]) => { const ps = ns.map(byN).filter(x => x && !x.closed);
-    return `<article class="walk" style="--c:${c}"><h3>${em} ${esc(t)}</h3><p class="wm">${esc(m)} · ${ps.length} спирки</p><p>${esc(d)}</p><ol>${ps.map(x => `<li><a href="#${x.id}">${CAT_EMOJI[x.c] || "📍"} ${esc(x.n)}</a>${x.tclosed ? " <small>⚠️ временно затворено</small>" : ""}</li>`).join("")}</ol></article>`; }).join(""); }
+    return `<article class="walk" style="--c:${c}"><h3>${em} ${esc(t)}</h3><p class="wm">${esc(m)} · ${ps.length} спирки</p><p>${esc(d)}</p><ol>${ps.map(x => `<li><a href="#${x.id}">${CAT_EMOJI[x.c] || "📍"} ${esc(x.n)}</a>${x.tclosed ? " <small>⚠️ временно затворено</small>" : ""}</li>`).join("")}</ol>${(L => L.length > 1 ? `<p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${L[0]}&destination=${L[L.length - 1]}${L.length > 2 ? "&waypoints=" + L.slice(1, -1).slice(0, 9).join("%7C") : ""}">🗺️ Пусни маршрута в Карти</a></p>` : "")(ps.map(x => COORDS[x.n]).filter(Boolean).map(c => c[0] + "," + c[1]))}</article>`; }).join(""); }
 const route = () => {
   const h = location.hash.slice(1);
   if (NEWS.some(x => x.id === h) || EVENTS.some(x => x.id === h) || PLACES.some(x => x.id === h)) { showReader(); return; }
@@ -1681,7 +1692,7 @@ const initMap = () => { if (!PARK.lines.length && !PARK.lots.length) $("mapPark"
       const t = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(lmap);
       t.on("tileload", () => { ok = true; }); t.on("tileerror", () => { if (!ok && ++bad > 3) blockedNote(); });
       setTimeout(() => { if (!ok) blockedNote(); }, 6000);
-      mlayer = L.layerGroup().addTo(lmap); drawPins(); lmap.on("click", parkClick); drawPark();
+      mlayer = L.layerGroup().addTo(lmap); drawPins(); lmap.on("click", parkClick); lmap.on("moveend", () => { if (cityOn) drawCity(); }); if (cityOn) { mlayer.remove(); drawCity(); } drawPark();
     } catch (e) { blockedNote(); } };
   if (window.L) return go();
   const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"; document.head.appendChild(css);
@@ -1704,6 +1715,33 @@ document.addEventListener("click", e => { const nl = e.target.closest("#nearL [d
   const a = e.target.closest("[data-det]"); if (a && $("map").contains(a) || a && a.closest(".leaflet-popup")) { if (showMapDet(a.dataset.det)) e.preventDefault(); return; }
   if (e.target.closest("#mdX")) { $("mapDet").hidden = true; $("mapDet").innerHTML = ""; $("mapEl").scrollIntoView({behavior:"smooth", block:"center"}); }}, true);
 addEventListener("hashchange", () => { if (location.hash !== "#map") { $("mapDet").hidden = true; $("mapDet").innerHTML = ""; } });
+/* 🏙️ целият град: data/city.js (OpenStreetMap + Overture), зарежда се само при нужда; прави се от tools/citymap.py */
+let cityOn = false, cityG = 0, cityLayer = null, cityP = null;
+const loadCity = () => cityP ||= new Promise((ok, no) => { const j = document.createElement("script"); j.src = "data/city.js"; j.onload = () => ok(window.CITY); j.onerror = () => { cityP = null; no(); }; document.head.appendChild(j); });
+const cName = p => p[0] || CITY.t[p[1]][1];
+const cityFind = (q, n) => { const w = q.toLowerCase().replace(/[„“"]/g, "").split(/\s+/).filter(Boolean);
+  return CITY.p.filter(p => { const x = (p[0] + " " + CITY.t[p[1]][1] + " " + (p[5] || "") + " " + CITY.r[p[4]]).toLowerCase().replace(/[„“"]/g, ""); return w.every(k => x.includes(k)); }).slice(0, n || 9999); };
+const cityCard = p => { const t = CITY.t[p[1]], o = p[8] ? parseHrs(p[8], new Date()) : null, go = `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${p[2]},${p[3]}`;
+  return `<b>${t[2]} ${esc(cName(p))}</b><br><small>${esc(t[1])} · район ${esc(CITY.r[p[4]])}</small>${p[5] ? `<br>🏠 ${esc(p[5])}` : ""}${p[8] ? `<br>🕒 ${esc(p[8])}${o === true ? " · <b>отворено сега</b>" : ""}` : ""}${p[6] ? `<br>📞 <a href="tel:${p[6].replace(/\s/g, "")}">${esc(p[6])}</a>` : ""}<br><a href="${go}" target="_blank" rel="noopener">🚶 Упътване</a>${p[7] ? ` · <a href="${esc(p[7])}" target="_blank" rel="noopener">🌐 Сайт</a>` : ""}<br><small>По данни от отворени карти — проверете, преди да тръгнете.</small>`; };
+const citySel = () => { const q = $("cityQ").value.trim(); return q.length > 1 ? cityFind(q) : CITY.p.filter(p => CITY.t[p[1]][0] === cityG); };
+const drawCity = () => { if (cityLayer) { cityLayer.remove(); cityLayer = null; }
+  $("cityP").hidden = $("cityL").hidden = !cityOn; $("mapF").hidden = cityOn; document.querySelector("#map .nearhd").hidden = $("nearX").hidden = $("nearL").hidden = cityOn; $("mapCity").setAttribute("aria-pressed", cityOn); if (!cityOn || !window.CITY) return;
+  const q = $("cityQ").value.trim().length > 1, all = citySel(), from = meLL || (lmap ? [lmap.getCenter().lat, lmap.getCenter().lng] : [42.1442, 24.7498]);
+  $("cityG").innerHTML = CITY.g.map((g, i) => `<button type="button" data-g="${i}" aria-pressed="${!q && i === cityG}">${g[1]} ${esc(g[2])}</button>`).join("");
+  const L1 = all.map(p => [p, dist(from, [p[2], p[3]])]).sort((a, b) => a[1] - b[1]);
+  $("cityL").innerHTML = `<p class="nearx">${all.length ? `<b>${all.length}</b> ${all.length === 1 ? "място" : "места"} · най-близките до ${meLL ? "вас" : "центъра на картата"}:` : "Няма съвпадение — опитайте с друга дума."}</p>` + L1.slice(0, 8).map(([p, d]) => { const t = CITY.t[p[1]]; return `<button type="button" class="ci" data-ci="${CITY.p.indexOf(p)}"><span>${t[2]}</span><span><b>${esc(cName(p))}</b><small>${esc(p[0] ? t[1] : "район " + CITY.r[p[4]])} · ${fmtKm(d)}${p[5] ? " · " + esc(p[5]) : ""}</small></span></button>`; }).join("") + '<p class="note">© OpenStreetMap contributors (ODbL), Overture Maps. Данните не са проверени от нас — нашите проверени места са на „Места“.</p>';
+  if (!lmap) return; cityLayer = L.layerGroup().addTo(lmap); const z = lmap.getZoom(), b = lmap.getBounds().pad(.15), cell = {};
+  all.forEach(p => { if (!b.contains([p[2], p[3]])) return; const k = lmap.project([p[2], p[3]], z), id = z >= 17 ? cell.n = (cell.n || 0) + 1 : (k.x / 58 | 0) + "_" + (k.y / 58 | 0); if (z >= 17) cell["s" + id] = [p]; else (cell[id] ||= []).push(p); }); delete cell.n;
+  Object.values(cell).forEach(c => { if (c.length === 1) { const p = c[0]; L.marker([p[2], p[3]], {title:cName(p), icon:L.divIcon({className:"", html:`<span class="cpin">${CITY.t[p[1]][2]}</span>`, iconSize:[30,30]})}).bindPopup(cityCard(p)).addTo(cityLayer); }
+    else { const la = c.reduce((a, p) => a + p[2], 0) / c.length, lo = c.reduce((a, p) => a + p[3], 0) / c.length; L.marker([la, lo], {title:c.length + " места", icon:L.divIcon({className:"", html:`<span class="cclu">${c.length}</span>`, iconSize:[38,38]})}).on("click", () => lmap.setView([la, lo], Math.min(18, z + 2))).addTo(cityLayer); } }); };
+const cityShow = (on, q) => { cityOn = on; if (q != null) $("cityQ").value = q; if (mlayer && lmap) on ? mlayer.remove() : mlayer.addTo(lmap); if (!on) return drawCity();
+  return loadCity().then(drawCity).catch(() => { cityOn = false; drawCity(); if (mlayer && lmap) mlayer.addTo(lmap); mapNote("Списъкът с местата не се зареди — проверете връзката и опитайте пак."); }); };
+$("mapCity").addEventListener("click", () => cityShow(!cityOn));
+$("cityG").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cityG = +b.dataset.g; $("cityQ").value = ""; drawCity(); });
+{ let tm = 0; $("cityQ").addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(drawCity, 250); }); }
+$("cityL").addEventListener("click", e => { const b = e.target.closest("[data-ci]"); if (!b) return; const p = CITY.p[+b.dataset.ci];
+  if (!lmap) { window.open(`https://www.google.com/maps/search/?api=1&query=${p[2]},${p[3]}`, "_blank", "noopener"); return; }
+  $("mapEl").scrollIntoView({behavior:"smooth", block:"center"}); lmap.setView([p[2], p[3]], 17); L.popup({offset:[0,-8]}).setLatLng([p[2], p[3]]).setContent(cityCard(p)).openOn(lmap); });
 let watchId = null, firstFix = true, lastDraw = 0;
 const stopTrack = () => { if (watchId != null) navigator.geolocation.clearWatch(watchId); watchId = null; $("mapTrk").textContent = ""; $("mapMe").textContent = "📍 Къде съм"; };
 const toMapTop = smooth => { const h = (document.querySelector("header") || {}).offsetHeight || 60;
@@ -1950,7 +1988,12 @@ const doSearch = q => {
   $("sInfo").textContent = `„${q}“ — ${r.length} резултата`;
   $("sList").innerHTML = r.join("") || '<div class="empty">Нищо не намерихме. Опитайте с друга дума.</div>';
   location.hash = "search";
+  /* и в целия град */
+  loadCity().then(() => { const f = cityFind(q); if (!f.length || !$("sInfo").textContent.startsWith(`„${q}“`)) return; if (!r.length) $("sList").innerHTML = "";
+    $("sInfo").textContent = `„${q}“ — ${r.length} в сайта, ${f.length} на картата на града`;
+    $("sList").insertAdjacentHTML("afterbegin", `<article class="ni"><span class="k k-orig">🏙️ Целият град</span><h3><a href="#map" data-cityq="${esc(q)}">Виж ${f.length} ${f.length === 1 ? "място" : "места"} на картата →</a></h3><p class="sm">${f.slice(0, 5).map(p => esc(cName(p))).join(" · ")}${f.length > 5 ? "…" : ""}</p></article>`); }).catch(() => {});
 };
+$("sList").addEventListener("click", e => { const a = e.target.closest("[data-cityq]"); if (a) cityShow(true, a.dataset.cityq); });
 if (now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 7)) {
   $("lights").classList.add("on");
   $("lights").querySelector("svg").insertAdjacentHTML("beforeend", Array.from({length:16}, (_, i) => { const x = 12 + i*25; return `<circle cx="${x}" cy="${4 + 10*Math.sin(Math.PI*((x%200)/200))}" r="3.4" fill="${["#ff5e5b","#ffd23f","#3ecf6e","#4f8ef7"][i%4]}"/>`; }).join(""));
