@@ -1,0 +1,3 @@
+{"name":"Пловдив Днес","short_name":"Пловдив Днес","description":"Места, карта, разходки и събития в Пловдив","lang":"bg","start_url":"./","scope":"./","display":"standalone","background_color":"#13292b","theme_color":"#b4472a",
+"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}],
+"shortcuts":[{"name":"Карта","url":"./#map"},{"name":"Места","url":"./#places"},{"name":"Разходки","url":"./#walks"}]}

@@ -26,8 +26,10 @@
   - `EVENTS` `{t, from, to?, time?, place, hood, info, url?}` · `NEWS` `{d, tm, k, t, s, b[], src, ph?, keep?, upto?}`
   - `PLACES` `{n,c,h,d}` + `PX` (JSON на един ред, ключ = точното име: `tel addr url hrs gr gn img credit photoSrc tclosed closed more tip src…`) + `COORDS` `{име:[lat,lng,"exact"|"approx"]}`
   - игра: `QUIZ` и `EMO` `[въпрос,[отговори],индекс на верния,обяснение]`, `TF` `[твърдение,true/false,обяснение]`; `PHOTO` `[точно име на място,[2 грешни отговора]]` (снимката идва от `PX`); `FACTS` `[емоджи,текст]`; `HIST` `[месец,ден,година,емоджи,текст]`
-- 🏙️ „Целият град“ (`#map`): `data/city.js` — 1855 места от OpenStreetMap и Overture, зарежда се при нужда. Прави се с `python3 tools/citymap.py <папка> --fetch`; кои видове влизат се решава в `KEEP`.
+- 🏙️ „Целият град“ (`#map`): `data/city.js` — над 1800 места от OpenStreetMap и Overture, зарежда се при нужда. Прави се с `python3 tools/citymap.py <папка> --fetch`; кои видове влизат се решава в `KEEP`.
 - Игра на деня: 7 вида по дата (`DAY0`), 5 въпроса, всеки се пада веднъж (`POOL0`). За друга игра днес премести `DAY0`; не пипай `POOL0` на ръка. Използваните са в `tools/used-questions.txt` — не ги връщай.
+- Нови места: JSON с полетата на `PX` + `n c h lat lng coordSource` → скрипт като в git историята; после пусни `citymap.py`, за да няма повторения.
+- `manifest.webmanifest` + `icon-*.png`: сайтът се слага на началния екран (само на github.io).
 - Адреси: `#home #news #events #places #map #free #transport #useful …`. Външни снимки са блокирани → всичко е в `img/` (до ~300 KB, 1200 px).
 - Цветът за текст в теракота е `--tt` (четим в двете теми), `--terra` е само за фон. Всичко се гледа и в тъмна тема: собственикът я ползва.
 - GitHub Pages се обновява за 1–2 мин.; телефонът пази старото до 10 мин. — кажи му да опресни.
