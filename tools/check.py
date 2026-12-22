@@ -48,7 +48,7 @@ async def main():
             if "Въпрос 1" in await g.inner_text("#quiz"):
                 for r in range(5):
                     qs.append(await g.evaluate("(document.querySelector('#quiz .qph')||{}).src||document.querySelector('#quiz .qq').innerText")); await g.locator("#quiz button").first.click(); await g.locator("#quiz .qn").click(); await g.wait_for_timeout(80)
-                if "верни от 5" not in await g.inner_text("#quiz"): bad(d, "играта не свърши")
+                if "Верни отговори" not in await g.inner_text("#quiz"): bad(d, "играта не свърши")
             print("  ", d, title); await g.close()
         if len(set(qs)) != len(qs): bad("повторени въпроси за 14 дни", [q for q in qs if qs.count(q) > 1][:3])
         print("Бъдещи дати")
